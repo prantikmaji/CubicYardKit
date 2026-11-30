@@ -36,6 +36,10 @@ import {
   ClipboardList,
   Printer,
   Copy,
+  Home,
+  Footprints,
+  Car,
+  Waves,
 } from 'lucide-react';
 
 type TabMode = 'takeoff' | 'layers' | 'procurement' | 'budget';
@@ -420,7 +424,7 @@ Estimated on CubicYardKit.com`;
             <span className="text-[10px] font-bold tracking-wider uppercase text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
               Quick Application Presets
             </span>
-            <h3 className="text-sm font-bold text-slate-900 mt-1">Select Project Application</h3>
+            <h2 className="text-sm font-bold text-slate-900 mt-1">Select Project Application</h2>
           </div>
           <span className="text-xs text-slate-500">Applies typical base depths & pattern rules</span>
         </div>
@@ -428,25 +432,27 @@ Estimated on CubicYardKit.com`;
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
           {(
             [
-              { type: 'patio', label: 'Backyard Patio', base: '4" Base · Running Bond', icon: '🏡' },
-              { type: 'walkway', label: 'Walkway / Path', base: '4" Base · Edged Sides', icon: '🚶' },
-              { type: 'driveway', label: 'Vehicular Driveway', base: '8" Base · 45° Herringbone', icon: '🚗' },
-              { type: 'pool-deck', label: 'Pool Deck Surround', base: '4" Base · 4-Side Restraint', icon: '🏊' },
+              { type: 'patio', label: 'Backyard Patio', base: '4" Base · Running Bond', Icon: Home },
+              { type: 'walkway', label: 'Walkway / Path', base: '4" Base · Edged Sides', Icon: Footprints },
+              { type: 'driveway', label: 'Vehicular Driveway', base: '8" Base · 45° Herringbone', Icon: Car },
+              { type: 'pool-deck', label: 'Pool Deck Surround', base: '4" Base · 4-Side Restraint', Icon: Waves },
             ] as const
-          ).map((item) => (
+          ).map(({ type, label, base, Icon }) => (
             <button
-              key={item.type}
+              key={type}
               type="button"
-              onClick={() => handleProjectTypeSelect(item.type)}
+              onClick={() => handleProjectTypeSelect(type)}
               className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
-                projectType === item.type
+                projectType === type
                   ? 'bg-emerald-50 border-emerald-500 ring-2 ring-emerald-500/20 text-emerald-950 font-bold'
                   : 'bg-slate-50/70 border-slate-200/80 hover:bg-slate-100/80 text-slate-700'
               }`}
             >
-              <div className="text-lg mb-1">{item.icon}</div>
-              <div className="text-xs font-bold leading-tight">{item.label}</div>
-              <div className="text-[10px] text-slate-500 mt-0.5 truncate">{item.base}</div>
+              <div className="w-7 h-7 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center mb-2">
+                <Icon className="w-4 h-4 text-emerald-700" aria-hidden="true" />
+              </div>
+              <div className="text-xs font-bold leading-tight">{label}</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 truncate">{base}</div>
             </button>
           ))}
         </div>
@@ -699,7 +705,7 @@ Estimated on CubicYardKit.com`;
                                 className="w-20 text-xs px-2 py-1.5 rounded border border-slate-300 bg-white font-mono-numbers"
                                 placeholder="Length"
                               />
-                              <span className="text-xs text-slate-400">×</span>
+                              <span className="text-xs text-slate-600">×</span>
                               <input
                                 type="number"
                                 min="0"
@@ -728,7 +734,7 @@ Estimated on CubicYardKit.com`;
                                 className="w-16 text-xs px-2 py-1.5 rounded border border-slate-300 bg-white font-mono-numbers"
                                 placeholder="Wall ft"
                               />
-                              <span className="text-[11px] text-slate-400">ft</span>
+                              <span className="text-[11px] text-slate-600">ft</span>
                             </div>
                           </>
                         ) : (
@@ -769,9 +775,9 @@ Estimated on CubicYardKit.com`;
               {/* Paver Size & Unit Specs */}
               <div className="border-t border-slate-200/80 pt-5">
                 <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
                     Paver Product Specifications
-                  </h4>
+                  </h3>
                   <span className="text-[11px] text-slate-500">Module accounts for joint spacer</span>
                 </div>
 
@@ -835,7 +841,7 @@ Estimated on CubicYardKit.com`;
                         onChange={(e) => setWastePercent(parseInt(e.target.value, 10))}
                         className="w-full accent-emerald-600"
                       />
-                      <span className="text-[11px] text-slate-400 w-10 text-right">
+                      <span className="text-[11px] text-slate-600 w-10 text-right">
                         {LAYING_PATTERNS[patternId]?.recommendedWastePercent || 10}% rec
                       </span>
                     </div>
@@ -1162,9 +1168,9 @@ Estimated on CubicYardKit.com`;
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <div>
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-900">
-                    Comprehensive Bill of Materials (BOM)
-                  </h4>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900">
+                    Complete Bill of Materials (BOM)
+                  </h3>
                   <p className="text-xs text-slate-500">Supplier order quantities with packaging and procurement units</p>
                 </div>
                 <div className="flex items-center gap-2">
@@ -1397,7 +1403,6 @@ Estimated on CubicYardKit.com`;
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Paver Count & Pallets (Hero Card) */}
         <div className="sm:col-span-2 bg-slate-900 text-white rounded-2xl p-5 border border-slate-800 relative overflow-hidden shadow-md">
-          <div className="absolute -top-10 -right-10 w-44 h-44 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
           <div className="relative">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2 py-0.5 rounded border border-emerald-500/30">
@@ -1432,7 +1437,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 2: Surface Area */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Paved Surface Area</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Paved Surface Area</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {formatNumber(result.netPavedAreaSqFt, 0)} <span className="text-xs font-normal text-slate-500">sq ft</span>
             </div>
@@ -1449,7 +1454,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 3: Base Stone (Tons) */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Base Aggregate (#21A)</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Base Aggregate (#21A)</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {result.baseWeightTons.toFixed(2)} <span className="text-xs font-normal text-slate-500">tons</span>
             </div>
@@ -1466,7 +1471,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 4: Bedding Sand */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Bedding Sand (ASTM C33)</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Bedding Sand (ASTM C33)</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {result.beddingWeightTons.toFixed(2)} <span className="text-xs font-normal text-slate-500">tons</span>
             </div>
@@ -1483,7 +1488,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 5: Polymeric Sand Bags */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Polymeric Joint Sand</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Polymeric Joint Sand</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {result.jointSandBags50lb} <span className="text-xs font-normal text-slate-500">bags (50-lb)</span>
             </div>
@@ -1500,7 +1505,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 6: Edge Restraint Sticks */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Edge Restraints</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Edge Restraints</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {result.edgeRestraintSectionsNeeded} <span className="text-xs font-normal text-slate-500">sticks</span>
             </div>
@@ -1517,7 +1522,7 @@ Estimated on CubicYardKit.com`;
         {/* Card 7: Geotextile Fabric */}
         <div className="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-2xs flex flex-col justify-between">
           <div>
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Geotextile Underlay</span>
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">Geotextile Underlay</span>
             <div className="text-2xl font-black text-slate-900 font-mono-numbers mt-1.5">
               {formatNumber(result.geotextileTotalSqFt, 0)} <span className="text-xs font-normal text-slate-500">sq ft</span>
             </div>

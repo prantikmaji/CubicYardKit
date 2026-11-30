@@ -94,6 +94,14 @@ const materialCalculators = [
     iconColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
     type: 'paver',
   },
+  {
+    href: '/rebar-calculator/',
+    label: 'Rebar & BBS Takeoff',
+    badge: 'Weight & Spacing',
+    desc: 'ASTM A615 / IS 1786 rebar weight, slab grids, stock bars & preliminary BBS',
+    iconColor: 'bg-sky-100 text-sky-800 border-sky-200',
+    type: 'rebar',
+  },
 ];
 
 const isMaterialActive = materialCalculators.some((m) => m.href === currentPath);
@@ -148,7 +156,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
             aria-expanded="false"
           >
             <span>Calculators</span>
-            <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-700 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
             </svg>
           </button>
@@ -156,9 +164,9 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
           <!-- Dropdown Panel (with invisible bridge to prevent hover loss) -->
           <div class="absolute top-full left-0 pt-1.5 w-84 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 z-50">
             <div class="bg-white rounded-xl shadow-xl border border-slate-200/90 py-2 ring-1 ring-slate-900/5">
-              <div class="px-3.5 py-1.5 border-b border-slate-100 text-[10px] font-bold text-slate-400 uppercase tracking-wider flex items-center justify-between">
+              <div class="px-3.5 py-1.5 border-b border-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center justify-between">
                 <span>Material Calculators</span>
-                <span class="text-[9px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200/60">{materialCalculators.length} Tools</span>
+                <span class="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/60">{materialCalculators.length} Tools</span>
               </div>
 
               <div class="p-1 space-y-0.5">
@@ -241,13 +249,18 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
                             <rect x="3" y="16" width="8" height="5" rx="0.5" stroke-width="2"/>
                           </svg>
                         )}
+                        {item.type === 'rebar' && (
+                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>
+                          </svg>
+                        )}
                       </div>
                       <div class="flex-1 min-w-0">
                         <div class="flex items-center justify-between gap-1">
                           <span class="text-xs font-bold text-slate-900 group-hover/item:text-emerald-700 transition-colors">
                             {item.label}
                           </span>
-                          <span class="text-[9px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
+                          <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
                             {item.badge}
                           </span>
                         </div>
@@ -274,7 +287,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
           aria-current={currentPath === '/planner/' ? 'page' : undefined}
         >
           <span>Patio Planner</span>
-          <span class="text-[9px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300/60">
+          <span class="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300/60">
             Multi-Layer
           </span>
         </a>
@@ -369,7 +382,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
       
       <!-- Section 1: Universal Hub -->
       <div>
-        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
           Universal Hub
         </div>
         <a
@@ -390,15 +403,15 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
               <div class="text-[11px] text-slate-500">Universal L × W × D formula</div>
             </div>
           </div>
-          <span class="text-xs text-slate-400">→</span>
+          <span class="text-xs text-slate-600">→</span>
         </a>
       </div>
 
       <!-- Section 2: Material-Specific Calculators -->
       <div>
-        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
+        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center justify-between">
           <span>Material Calculators</span>
-          <span class="text-[9px] text-emerald-700 font-bold">{materialCalculators.length} Tools</span>
+          <span class="text-[11px] text-emerald-700 font-bold">{materialCalculators.length} Tools</span>
         </div>
         <div class="space-y-1.5">
           {materialCalculators.map((item) => {
@@ -480,11 +493,16 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
                       <rect x="3" y="16" width="8" height="5" rx="0.5" stroke-width="2"/>
                     </svg>
                   )}
+                  {item.type === 'rebar' && (
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>
+                    </svg>
+                  )}
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between">
                     <span class="text-xs font-bold text-slate-900">{item.label}</span>
-                    <span class="text-[9px] text-slate-500 font-medium bg-slate-100 px-1 py-0.2 rounded">
+                    <span class="text-[11px] text-slate-500 font-medium bg-slate-100 px-1 py-0.2 rounded">
                       {item.badge}
                     </span>
                   </div>
@@ -498,7 +516,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
 
       <!-- Section 3: Project Planning & Pricing -->
       <div>
-        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-2">
+        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
           Project Tools
         </div>
         <div class="space-y-1.5">
@@ -515,7 +533,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
               <div class="text-xs font-bold text-slate-900">Patio Material Planner</div>
               <div class="text-[11px] text-slate-500">Sub-base stone, bedding sand & edging</div>
             </div>
-            <span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
               Multi-Layer
             </span>
           </a>
@@ -533,7 +551,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
               <div class="text-xs font-bold text-slate-900">Supplier Quote Comparison</div>
               <div class="text-[11px] text-slate-500">Normalize bulk yards, tons & bags</div>
             </div>
-            <span class="text-xs text-slate-400">→</span>
+            <span class="text-xs text-slate-600">→</span>
           </a>
         </div>
       </div>
@@ -551,7 +569,7 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
         </svg>
       </a>
-      <div class="text-center text-[10px] text-slate-400">
+      <div class="text-center text-[11px] text-slate-600">
         ASTM, ACI & NCMA Industry Standards
       </div>
     </div>

@@ -7,7 +7,7 @@ import RelatedCalculators from '../components/layout/RelatedCalculators.astro';
 const seo = {
   title: 'Paver Calculator | Paver Count, Base, Sand & Cost Estimator | CubicYardKit',
   description:
-    'Calculate how many pavers you need for a patio, walkway, or driveway. Includes piece counts, pallets, crushed stone base tons, bedding sand, polymeric joint sand, edging, and project costs.',
+    'Calculate pavers, pallets, crushed stone base tons, ASTM C33 bedding sand, polymeric joint sand, edging, and project costs for patios and driveways.',
   canonicalUrl: 'https://cubicyardkit.com/paver-calculator/',
 };
 
@@ -72,12 +72,10 @@ const faqs = [
 
     <!-- Hero Banner — Architectural Emerald / Construction Slate -->
     <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 lg:py-10 mb-8 sm:mb-10 text-white shadow-md">
-      <div class="absolute -top-12 -right-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative flex flex-wrap items-end justify-between gap-6 lg:gap-8">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-bold text-emerald-300 mb-3.5 sm:mb-4 shadow-xs">
-            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]"></span>
             ICPI / CMHA Installation Standards · ASTM C33 Bedding Sand · ASTM C29 Base Densities
           </div>
 
@@ -116,18 +114,18 @@ const faqs = [
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
         <div class="space-y-4">
           <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-            Mathematical Precision
+            Takeoff Method
           </span>
           <h2 class="text-2xl font-black text-slate-900 tracking-tight">
             How to Calculate Pavers, Base Aggregate & Bedding Sand
           </h2>
           <p class="text-sm text-slate-600 leading-relaxed">
-            Estimating an interlocking concrete or clay paver project requires more than a simple surface area division. Because pavers include perimeter joint spacers, cutting waste, and independent geotechnical strata (sub-base aggregate, screeded bedding sand, and polymeric joint sealers), each layer must be reconciled independently using verified ASTM and ICPI standards.
+            Accurate paver ordering requires more than dividing surface area by brick size. Perimeter joint spacing, cutting waste, compacted aggregate sub-base, screeded bedding sand, and polymeric joint sand each follow separate ASTM and ICPI takeoff rules.
           </p>
 
           <div class="space-y-3 pt-2">
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <h4 class="text-xs font-bold text-slate-900 mb-1">1. Installed Face Module Formula</h4>
+              <h3 class="text-xs font-bold text-slate-900 mb-1">1. Installed Face Module Formula</h3>
               <p class="text-xs text-slate-600 font-mono-numbers leading-relaxed">
                 Module Area (sq ft) = [ (Length in + Joint in) × (Width in + Joint in) ] ÷ 144
               </p>
@@ -139,7 +137,7 @@ const faqs = [
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <h4 class="text-xs font-bold text-slate-900 mb-1">2. Crushed Aggregate Base Formula with Compaction</h4>
+              <h3 class="text-xs font-bold text-slate-900 mb-1">2. Crushed Aggregate Base Formula with Compaction</h3>
               <p class="text-xs text-slate-600 font-mono-numbers leading-relaxed">
                 Base Tonnage = [ (Paved Area + Shoulder Area) × (Base Depth ÷ 12) ÷ 27 ] × 1.15 × 1.35 tons/yd³
               </p>
@@ -149,7 +147,7 @@ const faqs = [
             </div>
 
             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-              <h4 class="text-xs font-bold text-slate-900 mb-1">3. Bedding Sand Layer (ASTM C33)</h4>
+              <h3 class="text-xs font-bold text-slate-900 mb-1">3. Bedding Sand Layer (ASTM C33)</h3>
               <p class="text-xs text-slate-600 font-mono-numbers leading-relaxed">
                 Bedding Tonnage = [ Paved Area × (1.0 inch ÷ 12) ÷ 27 ] × 1.05 × 1.35 tons/yd³
               </p>
@@ -166,7 +164,7 @@ const faqs = [
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded">
               Worked Example Take-off
             </span>
-            <span class="text-xs text-slate-400 font-mono-numbers">12' × 16' Patio</span>
+            <span class="text-xs text-slate-600 font-mono-numbers">12' × 16' Patio</span>
           </div>
 
           <h3 class="text-base font-bold text-slate-900">
@@ -187,7 +185,7 @@ const faqs = [
             </div>
             <div class="pt-2 flex justify-between">
               <span class="text-slate-600">Order Quantity (+10% cutting waste):</span>
-              <span class="font-bold text-emerald-700 font-mono-numbers">937 pieces</span>
+              <span class="font-bold text-emerald-700 font-mono-numbers">936 pieces</span>
             </div>
             <div class="pt-2 flex justify-between">
               <span class="text-slate-600">Pallets Needed (432 pcs/pallet):</span>
@@ -199,7 +197,7 @@ const faqs = [
             </div>
             <div class="pt-2 flex justify-between">
               <span class="text-slate-600">Coarse Bedding Sand (ASTM C33 @ 1.0"):</span>
-              <span class="font-bold text-slate-900 font-mono-numbers">1.01 tons (or 34 × 50-lb bags)</span>
+              <span class="font-bold text-slate-900 font-mono-numbers">0.84 tons (0.62 cu yds · 34 × 50-lb bags)</span>
             </div>
             <div class="pt-2 flex justify-between">
               <span class="text-slate-600">Polymeric Joint Sand:</span>
@@ -294,14 +292,14 @@ const faqs = [
       <!-- Section 3: ICPI Cross-Section Installation Architecture -->
       <div class="p-6 sm:p-8 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-6">
         <div>
-          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded border border-emerald-500/30">
-            Geotechnical Strata
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400 bg-emerald-950/80 px-2.5 py-0.5 rounded border border-emerald-500/30">
+            Pavement Layers
           </span>
           <h3 class="text-xl font-bold text-white mt-2">
             The 5 Layers of a Long-Lasting Interlocking Paver Assembly
           </h3>
           <p class="text-xs sm:text-sm text-slate-300 mt-1 max-w-2xl leading-relaxed">
-            A durable paver installation is a multi-layer geotechnical pavement designed to drain surface water, flex during seasonal freeze-thaw cycles, and prevent settling.
+            A durable paver patio relies on distinct structural layers to drain surface water, handle freeze-thaw movement, and prevent settling.
           </p>
         </div>
 
@@ -358,11 +356,11 @@ const faqs = [
         </div>
       </div>
 
-      <!-- Section 4: Comprehensive Frequently Asked Questions -->
+      <!-- Section 4: Frequently Asked Questions -->
       <div class="space-y-6 pt-4">
         <div>
           <span class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
-            Expert Guidance
+            Common Questions
           </span>
           <h3 class="text-2xl font-black text-slate-900 tracking-tight mt-1">
             Frequently Asked Questions About Paver Takeoffs

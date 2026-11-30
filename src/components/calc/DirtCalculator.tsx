@@ -122,7 +122,7 @@ export default function DirtCalculator() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-white tracking-tight">Fill Dirt & Soil Calculator</h2>
-              <Badge variant="success" className="text-[10px] py-0 px-2 bg-amber-600 hover:bg-amber-600 text-white border-none">
+              <Badge variant="success" className="text-[10px] py-0 px-2 bg-amber-700 hover:bg-amber-700 text-white border-none">
                 Excavation & Regrading
               </Badge>
             </div>
@@ -134,10 +134,10 @@ export default function DirtCalculator() {
 
         <Tabs value={shape} onValueChange={(val) => setShape(val as 'rectangle' | 'circle')}>
           <TabsList className="bg-slate-800 border-slate-700 text-slate-300">
-            <TabsTrigger value="rectangle" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+            <TabsTrigger value="rectangle" className="data-[state=active]:bg-amber-700 data-[state=active]:text-white">
               Rectangular Lot / Trench
             </TabsTrigger>
-            <TabsTrigger value="circle" className="data-[state=active]:bg-amber-600 data-[state=active]:text-white">
+            <TabsTrigger value="circle" className="data-[state=active]:bg-amber-700 data-[state=active]:text-white">
               Circular / Mound
             </TabsTrigger>
           </TabsList>
@@ -259,7 +259,7 @@ export default function DirtCalculator() {
                     {p.label}
                   </button>
                 ))}
-                <span className="text-[10px] text-slate-400 self-center ml-1">or enter custom →</span>
+                <span className="text-[11px] text-slate-600 self-center ml-1">or enter custom →</span>
               </div>
 
               <div className="flex rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden focus-within:ring-2 focus-within:ring-amber-600 focus-within:border-amber-600">
@@ -420,8 +420,6 @@ export default function DirtCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card with warm earth amber/emerald glow */}
           <div className="relative overflow-hidden rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/60 via-white to-amber-50/30 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-amber-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-400/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -434,13 +432,13 @@ export default function DirtCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.compactedAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-xl font-semibold text-slate-400">yd³</span>
+                <span className="text-xl font-semibold text-slate-500">yd³</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Net excavation: <strong className="text-slate-800">{formatNumber(result.cubicYards, 2)} yd³</strong> ({formatNumber(result.cubicFeet, 0)} ft³) + {formatNumber(result.compactedAdjustedCubicYards - result.cubicYards, 2)} yd³ compaction
               </p>
             </div>
@@ -449,60 +447,60 @@ export default function DirtCalculator() {
           {/* Haulage Bento Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.estimatedDumpTruckloads}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">truckloads</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">10-yd Dumps</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">truckloads</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">10-yd Dumps</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.totalTons, 2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">tons</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Weight ({formatNumber(result.totalPounds, 0)} lbs)</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">tons</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Weight ({formatNumber(result.totalPounds, 0)} lbs)</div>
             </div>
-            <div className="bg-amber-600 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-white tabular-nums">
+            <div className="bg-amber-700 rounded-xl p-2.5 sm:p-3 text-center">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-white tabular-nums">
                 {formatNumber(result.areaSqFt, 0)}
               </div>
-              <div className="text-[10px] text-amber-100 mt-0.5 font-medium">sq ft</div>
-              <div className="text-[9px] text-amber-200 mt-0.5 uppercase tracking-wider">Surface Area</div>
+              <div className="text-[11px] text-amber-50 mt-0.5 font-medium">sq ft</div>
+              <div className="text-[11px] text-amber-50 mt-0.5 uppercase tracking-wider font-medium">Surface Area</div>
             </div>
           </div>
 
           {/* Pickup Truck Trip Converter Card */}
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-2xs flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-sm">
-                🛻
+              <div className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center">
+                <Truck className="w-4 h-4 text-amber-700" aria-hidden="true" />
               </div>
               <div>
                 <span className="text-xs font-bold text-slate-900 block">Pickup Truck Trips Alternative</span>
-                <span className="text-[11px] text-slate-500">Standard 6-ft bed (~1.0 yd³ max payload limit)</span>
+                <span className="text-[11px] text-slate-600">Standard 6-ft bed (~1.0 yd³ max payload limit)</span>
               </div>
             </div>
             <div className="text-right">
-              <span className="text-base font-black text-slate-900 font-['JetBrains_Mono',monospace]">
+              <span className="text-base font-black text-slate-900 font-mono-numbers">
                 ~{result.estimatedPickupTruckloads}
               </span>
-              <span className="text-[10px] text-slate-500 block uppercase font-semibold">trips</span>
+              <span className="text-[11px] text-slate-600 block uppercase font-semibold">trips</span>
             </div>
           </div>
 
           {/* Cost Summary (if applicable) */}
           {result.totalCost > 0 && (
             <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-amber-200 shadow-2xs space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Estimated Material & Hauling Cost
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">$</span>
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-amber-700">
+                <span className="text-sm font-bold text-slate-500">$</span>
+                <span className="font-mono-numbers text-2xl font-bold text-amber-700">
                   {formatNumber(result.totalCost, 2)}
                 </span>
               </div>
-              <div className="flex justify-between items-center text-[11px] text-slate-400 border-t border-slate-100 pt-1.5 mt-1 font-['JetBrains_Mono',monospace]">
+              <div className="flex justify-between items-center text-[11px] text-slate-600 border-t border-slate-100 pt-1.5 mt-1 font-mono-numbers">
                 <span>Material: ${formatNumber(result.materialCost, 2)}</span>
                 {result.deliveryFee > 0 && <span>Delivery: ${formatNumber(result.deliveryFee, 2)}</span>}
               </div>

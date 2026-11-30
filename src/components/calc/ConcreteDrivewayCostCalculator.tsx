@@ -286,7 +286,7 @@ export default function ConcreteDrivewayCostCalculator() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              🆕 New Driveway
+              New Driveway
             </button>
             <button
               type="button"
@@ -297,7 +297,7 @@ export default function ConcreteDrivewayCostCalculator() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              🔄 Full Replacement
+              Full Replacement
             </button>
             <button
               type="button"
@@ -308,7 +308,7 @@ export default function ConcreteDrivewayCostCalculator() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              ➕ Extension / Apron
+              Extension / Apron
             </button>
           </div>
         </div>
@@ -601,16 +601,19 @@ export default function ConcreteDrivewayCostCalculator() {
                 </div>
               </div>
 
-              <p className="text-[11px] text-amber-900 pt-1">
-                💡 Want labor, demolition, rebar, and finishing costs? Switch to the{' '}
-                <button
-                  type="button"
-                  onClick={() => setTab('detailed')}
-                  className="font-bold underline text-amber-950 hover:text-black"
-                >
-                  Detailed Budget tab
-                </button>
-                .
+              <p className="text-[11px] text-amber-900 pt-1 flex items-center gap-1.5 flex-wrap">
+                <Lightbulb className="w-3.5 h-3.5 text-amber-700 shrink-0" aria-hidden="true" />
+                <span>
+                  Want labor, demolition, rebar, and finishing costs? Switch to the{' '}
+                  <button
+                    type="button"
+                    onClick={() => setTab('detailed')}
+                    className="font-bold underline text-amber-950 hover:text-black"
+                  >
+                    Detailed Budget tab
+                  </button>
+                  .
+                </span>
               </p>
             </div>
           )}
@@ -913,7 +916,6 @@ export default function ConcreteDrivewayCostCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Ready-Mix Volume Card */}
           <div className="relative overflow-hidden rounded-2xl border border-amber-300/80 bg-gradient-to-br from-amber-50/70 via-white to-amber-50/30 p-5 sm:p-6 shadow-2xs">
-            <div className="absolute top-0 right-0 w-44 h-44 bg-amber-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -929,7 +931,7 @@ export default function ConcreteDrivewayCostCalculator() {
                 <span className="font-mono text-4xl sm:text-5xl font-black text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.wasteAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-xl font-bold text-slate-400">yd³</span>
+                <span className="text-xl font-bold text-slate-500">yd³</span>
               </div>
 
               <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-xs text-slate-600 font-mono">
@@ -1039,18 +1041,18 @@ export default function ConcreteDrivewayCostCalculator() {
           {/* Bag Counts Grid */}
           <div className="grid grid-cols-2 gap-2.5">
             <div className="bg-slate-100 rounded-xl p-3 text-center">
-              <div className="font-mono text-lg font-bold text-slate-900">
+              <div className="font-mono-numbers text-lg font-bold text-slate-900">
                 {result.bags80lb}
               </div>
-              <div className="text-[10px] text-slate-500 font-medium">80-lb pre-mixed bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5">0.60 cu ft yield</div>
+              <div className="text-[11px] text-slate-600 font-medium">80-lb pre-mixed bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">0.60 cu ft yield</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-3 text-center">
-              <div className="font-mono text-lg font-bold text-slate-900">
+              <div className="font-mono-numbers text-lg font-bold text-slate-900">
                 {result.bags60lb}
               </div>
-              <div className="text-[10px] text-slate-500 font-medium">60-lb pre-mixed bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5">0.45 cu ft yield</div>
+              <div className="text-[11px] text-slate-600 font-medium">60-lb pre-mixed bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5">0.45 cu ft yield</div>
             </div>
           </div>
 
@@ -1070,12 +1072,12 @@ export default function ConcreteDrivewayCostCalculator() {
             <div className="bg-white rounded-2xl p-5 border-2 border-amber-400 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                     Estimated Project Cost ({scope.toUpperCase()})
                   </span>
                   <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-xl font-bold text-slate-400">$</span>
-                    <span className="font-mono text-3xl sm:text-4xl font-black text-slate-900">
+                    <span className="text-xl font-bold text-slate-500">$</span>
+                    <span className="font-mono-numbers text-3xl sm:text-4xl font-black text-slate-900">
                       {formatNumber(result.grandTotal, 2)}
                     </span>
                   </div>
@@ -1083,10 +1085,10 @@ export default function ConcreteDrivewayCostCalculator() {
 
                 {result.costPerSqFt !== null && (
                   <div className="text-right">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Cost per Sq Ft
                     </span>
-                    <div className="font-mono text-xl font-black text-amber-700">
+                    <div className="font-mono-numbers text-xl font-black text-amber-700">
                       ${formatNumber(result.costPerSqFt, 2)}
                     </div>
                   </div>
@@ -1193,9 +1195,12 @@ export default function ConcreteDrivewayCostCalculator() {
               </div>
 
               {result.missingPriceKeys.length > 0 && (
-                <div className="text-[11px] text-slate-500 bg-slate-50 p-2.5 rounded-lg border border-slate-200">
-                  ⚠️ Note: {result.missingPriceKeys.length} cost items (such as{' '}
-                  {result.missingPriceKeys.slice(0, 3).join(', ')}) were not entered and are omitted from this budget.
+                <div className="text-[11px] text-slate-600 bg-slate-50 p-2.5 rounded-lg border border-slate-200 flex items-start gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>
+                    Note: {result.missingPriceKeys.length} cost items (such as{' '}
+                    {result.missingPriceKeys.slice(0, 3).join(', ')}) were not entered and are omitted from this budget.
+                  </span>
                 </div>
               )}
             </div>

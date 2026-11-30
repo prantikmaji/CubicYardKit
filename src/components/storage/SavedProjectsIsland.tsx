@@ -52,11 +52,11 @@ export default function SavedProjectsIsland() {
             <div className="flex items-center gap-2">
               <FolderHeart className="w-4 h-4 text-emerald-400" />
               <DialogTitle className="text-base font-bold text-white">My Saved Projects</DialogTitle>
-              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-600 text-white">
+              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-700 text-white">
                 Browser LocalStorage
               </Badge>
             </div>
-            <DialogDescription className="text-xs text-slate-400">
+            <DialogDescription className="text-xs text-slate-600">
               Your estimates and bills of materials stored locally for fast recall
             </DialogDescription>
           </DialogHeader>
@@ -89,8 +89,8 @@ export default function SavedProjectsIsland() {
                   <p className="text-xs text-slate-600">{proj.summary.primaryDescription}</p>
 
                   <div className="flex items-center justify-between pt-2.5 border-t border-slate-200/80 text-xs">
-                    <span className="text-[11px] text-slate-400 flex items-center gap-1 font-mono-numbers">
-                      <Calendar className="w-3 h-3 text-slate-400" />
+                    <span className="text-[11px] text-slate-600 flex items-center gap-1 font-mono-numbers">
+                      <Calendar className="w-3 h-3 text-slate-500" />
                       {new Date(proj.createdAt).toLocaleDateString()}
                     </span>
                     <div className="flex items-center gap-2">

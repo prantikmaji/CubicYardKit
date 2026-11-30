@@ -109,7 +109,7 @@ export default function QuoteComparisonIsland() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-white tracking-tight">Supplier Quote Comparison Tool</h2>
-              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-600 hover:bg-emerald-600 text-white">
+              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-700 hover:bg-emerald-700 text-white">
                 Decision Matrix
               </Badge>
             </div>
@@ -200,8 +200,6 @@ export default function QuoteComparisonIsland() {
           <div className="space-y-4">
             {/* Winner Hero Card */}
             <div className="relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 p-5 sm:p-6 result-hero-card">
-              <div className="absolute top-0 right-0 w-44 h-44 bg-emerald-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-              <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
               <div className="relative flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -218,10 +216,10 @@ export default function QuoteComparisonIsland() {
                   </h3>
 
                   <div className="flex items-baseline gap-2 mt-2">
-                    <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                    <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                       ${formatNumber(winningEval.totalCost, 2)}
                     </span>
-                    <span className="text-sm font-semibold text-slate-500">
+                    <span className="text-sm font-semibold text-slate-600">
                       All-In Total (${formatNumber(winningEval.effectiveCostPerCubicYard, 2)}/yd³)
                     </span>
                   </div>
@@ -233,7 +231,7 @@ export default function QuoteComparisonIsland() {
                       <TrendingDown className="w-4 h-4 text-emerald-600" />
                       Saves ${formatNumber(savingsAmount, 2)} ({savingsPct.toFixed(0)}%)
                     </div>
-                    <span className="text-[11px] text-slate-500 block mt-0.5">
+                    <span className="text-[11px] text-slate-600 block mt-0.5">
                       compared to highest quote (${formatNumber(highestCost, 2)})
                     </span>
                   </div>
@@ -244,37 +242,37 @@ export default function QuoteComparisonIsland() {
             {/* Bento Metric Trio */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
               <div className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Target Project Size
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums mt-1">
                   {requiredCubicYards} yd³
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   Equivalent to {formatNumber(totalTonsTarget, 2)} US Tons
                 </p>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Best Rate / Cu Yard
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-emerald-800 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-emerald-800 tabular-nums mt-1">
                   ${formatNumber(winningEval.effectiveCostPerCubicYard, 2)}
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   Includes delivery amortized
                 </p>
               </div>
 
               <div className="rounded-xl border border-slate-200 bg-white p-3.5 sm:p-4 shadow-2xs">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Bid Spread Variance
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums mt-1">
                   ${formatNumber(highestCost - lowestCost, 2)}
                 </div>
-                <p className="text-[11px] text-slate-500 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   Max difference across suppliers
                 </p>
               </div>
@@ -457,7 +455,7 @@ export default function QuoteComparisonIsland() {
                           Lowest Cost
                         </Badge>
                       ) : (
-                        <span className="text-[11px] text-slate-400">-</span>
+                        <span className="text-[11px] text-slate-600">-</span>
                       )}
                     </TableCell>
                   </TableRow>

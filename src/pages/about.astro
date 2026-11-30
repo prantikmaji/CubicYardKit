@@ -3,9 +3,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
 
 const seo = {
-  title: 'About Us | CubicYardKit — Precision Material Estimating',
+  title: 'About CubicYardKit | Material Quantity & Takeoff Calculators',
   description:
-    'Learn about CubicYardKit: our engineering mission, verified ASTM & ACI calculation standards, and our commitment to transparent construction estimating.',
+    'Learn how CubicYardKit calculates construction material volumes, bulk weights, bag yields, and takeoffs from published ASTM, ACI, NCMA, and ICPI references.',
   canonicalUrl: 'https://cubicyardkit.com/about/',
 };
 
@@ -22,18 +22,16 @@ const breadcrumbs = [{ name: 'About Us', href: '/about/' }];
     <Breadcrumbs items={breadcrumbs} />
 
     <!-- Hero Header -->
-    <div class="relative overflow-hidden rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-10 mb-10 text-white shadow-md">
-      <div class="absolute -top-12 -right-12 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="relative max-w-2xl">
-        <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3 py-1 text-xs font-bold text-emerald-300 mb-3.5 shadow-xs">
-          <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]"></span>
-          Engineering Precision · ASTM & ACI Benchmarks · Zero Hidden Assumptions
+    <div class="rounded-2xl bg-slate-900 border border-slate-800 p-6 sm:p-10 mb-10 text-white shadow-md">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3 py-1 text-xs font-semibold text-emerald-300 mb-3.5">
+          Published ASTM, ACI &amp; ICPI References · Transparent Assumptions
         </div>
         <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight leading-tight mb-3">
           About CubicYardKit
         </h1>
         <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-          CubicYardKit was engineered to bring commercial-grade volumetric calculations, verified aggregate densities, and transparent project takeoff planning to US homeowners, earthwork contractors, and landscapers.
+          CubicYardKit helps contractors, landscapers, and homeowners convert jobsite measurements into realistic cubic yards, tons, bag counts, and preliminary bills of materials without hidden multipliers.
         </p>
       </div>
     </div>
@@ -41,31 +39,31 @@ const breadcrumbs = [{ name: 'About Us', href: '/about/' }];
     <!-- Core Editorial Content -->
     <div class="space-y-10 text-slate-800 text-sm leading-relaxed">
 
-      <!-- Section 1: The Problem We Solved -->
+      <!-- Section 1: Unit Consistency & Real Bulk Weights -->
       <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-4">
         <div class="border-b border-slate-100 pb-3">
-          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Our Mission</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">Why Standard Calculators Cause Jobsite Shortages</h2>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Methodology</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">Why Generic Material Calculators Miss Jobsite Quantities</h2>
         </div>
         <p>
-          Every construction season, thousands of projects suffer costly material shortages, emergency short-load surcharges, or massive piles of leftover gravel. The primary root cause is surprisingly simple: <strong>unit inconsistency and arbitrary density assumptions</strong>.
+          Many material shortages and short-load surcharges happen because mixed units or rough guesswork get baked into a quote: <strong>unit errors and arbitrary bulk weights</strong>.
         </p>
         <p>
-          On job sites, lengths and widths are surveyed in <strong>feet</strong>, while slab depths and gravel layers are measured in <strong>inches</strong>. Multiplying length by width by depth directly without normalizing units introduces an immediate 1,200% error. Furthermore, many generic online tools fabricate an arbitrary conversion (such as claiming all gravel weighs 1.5 tons per yard or all concrete bags yield the same volume), ignoring geotechnical compaction and moisture content.
+          Field measurements mix <strong>feet</strong> for length and width with <strong>inches</strong> for thickness or depth. At the quarry or batch plant, crushed #57 stone, pea gravel, dry topsoil, and damp sand each weigh significantly differently per cubic yard, and loose fill settles after compaction.
         </p>
         <p>
-          <strong>CubicYardKit was built to eliminate this guesswork.</strong> We provide mathematically rigorous calculation engines built upon verified physical material densities, standard ASTM bulk weights, and transparent waste allowances.
+          Each CubicYardKit tool keeps net geometric volume, compaction or settlement factors, and waste allowances separate—while letting you override density and pricing whenever you have local quarry tickets or supplier quotes.
         </p>
       </section>
 
-      <!-- Section 2: Adherence to US Industry Standards -->
+      <!-- Section 2: Industry Standards Reference -->
       <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
         <div class="border-b border-slate-100 pb-3">
-          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Trade Standards</span>
-          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">Engineered to US Trade & Code Standards</h2>
+          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Reference Data</span>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900 mt-2">Published Material &amp; Specification Sources</h2>
         </div>
         <p>
-          Our calculation formulas and reference databases are directly cross-referenced against established American industry benchmarks:
+          Default weights, unit coverage yields, and packaging tables reference published construction specifications:
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
           <div class="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-1.5">
@@ -143,16 +141,16 @@ const breadcrumbs = [{ name: 'About Us', href: '/about/' }];
 
       <!-- Section 4: Contact & Feedback -->
       <section class="bg-slate-50 p-6 sm:p-8 rounded-2xl border border-slate-200 space-y-4">
-        <h2 class="text-lg font-bold text-slate-900">Have Questions or Suggestions?</h2>
+        <h2 class="text-lg font-bold text-slate-900">Questions or Density Feedback?</h2>
         <p class="text-xs text-slate-600">
-          Our engineering team continuously refines density tables and regional aggregate data based on contractor feedback. If you have questions, notice a calculation discrepancy, or want to suggest a new material preset, please reach out to our team:
+          Spotted a bug, calculation edge case, or local density variation you want factored in? Send us a note anytime:
         </p>
         <div class="pt-2 flex flex-wrap gap-3">
           <a
             href="/contact/"
             class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs shadow-xs transition-colors"
           >
-            Contact Editorial Team →
+            Send Feedback →
           </a>
           <a
             href="/"

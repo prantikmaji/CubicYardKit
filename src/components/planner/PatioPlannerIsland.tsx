@@ -149,7 +149,7 @@ export default function PatioPlannerIsland() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-white tracking-tight">Paver Patio Material Planner</h2>
-              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-600 hover:bg-emerald-600 text-white">
+              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-700 hover:bg-emerald-700 text-white">
                 Multi-Layer BOM Engine
               </Badge>
             </div>
@@ -476,8 +476,6 @@ export default function PatioPlannerIsland() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -492,23 +490,23 @@ export default function PatioPlannerIsland() {
 
               {plan.costs.total > 0 ? (
                 <div className="flex items-baseline gap-2">
-                  <span className="font-['JetBrains_Mono',monospace] text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                  <span className="font-mono-numbers text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                     ${formatNumber(plan.costs.total, 2)}
                   </span>
-                  <span className="text-sm font-semibold text-slate-500">
+                  <span className="text-sm font-semibold text-slate-600">
                     (${formatNumber(plan.costs.total / (plan.patioAreaSqFt || 1), 2)}/sq ft)
                   </span>
                 </div>
               ) : (
                 <div className="flex items-baseline gap-2">
-                  <span className="font-['JetBrains_Mono',monospace] text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                  <span className="font-mono-numbers text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                     {plan.totalPaverCountWithWaste}
                   </span>
-                  <span className="text-xl font-semibold text-slate-400">Pavers</span>
+                  <span className="text-xl font-semibold text-slate-500">Pavers</span>
                 </div>
               )}
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Specification: <strong className="text-slate-800">{plan.totalPaverCountWithWaste} {selectedPaver.label}</strong> (+{paverWaste}% waste), {formatNumber(plan.baseTons, 1)}t Base, {formatNumber(plan.beddingTons, 1)}t Bedding Sand
               </p>
             </div>
@@ -518,42 +516,42 @@ export default function PatioPlannerIsland() {
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Total Pavers
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums mt-1">
                   {plan.totalPaverCountWithWaste}
                 </div>
               </div>
-              <p className="text-[11px] text-slate-500 mt-2">
+              <p className="text-[11px] text-slate-600 mt-2">
                 {plan.basePaverCount} exact + {plan.totalPaverCountWithWaste - plan.basePaverCount} waste
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Crushed Stone Base
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums mt-1">
                   {formatNumber(plan.baseTons, 1)}t
                 </div>
               </div>
-              <p className="text-[11px] text-slate-500 mt-2 font-mono">
+              <p className="text-[11px] text-slate-600 mt-2 font-mono-numbers">
                 {formatNumber(plan.baseCubicYards, 2)} cu yds ({baseDepth}" depth)
               </p>
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-2xs flex flex-col justify-between">
               <div>
-                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                   Washed Bedding Sand
                 </span>
-                <div className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums mt-1">
+                <div className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums mt-1">
                   {formatNumber(plan.beddingTons, 1)}t
                 </div>
               </div>
-              <p className="text-[11px] text-slate-500 mt-2 font-mono">
+              <p className="text-[11px] text-slate-600 mt-2 font-mono-numbers">
                 {formatNumber(plan.beddingCubicYards, 2)} cu yds (1" ASTM C33)
               </p>
             </div>
@@ -652,7 +650,7 @@ export default function PatioPlannerIsland() {
                       {plan.geotextileSqFt}
                     </TableCell>
                     <TableCell className="text-right text-slate-500">sq ft</TableCell>
-                    {plan.costs.total > 0 && <TableCell className="text-right text-slate-400 font-mono-numbers">-</TableCell>}
+                    {plan.costs.total > 0 && <TableCell className="text-right text-slate-600 font-mono-numbers">-</TableCell>}
                   </TableRow>
                 )}
                 {includeEdge && (

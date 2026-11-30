@@ -97,6 +97,12 @@ const ALL_TOOLS: Record<string, ToolItem> = {
     badge: 'Pieces & Base',
     desc: 'Calculate pavers, laying patterns, crushed stone base tons, bedding sand, and polymeric joints.',
   },
+  rebar: {
+    href: '/rebar-calculator/',
+    title: 'Rebar Weight & BBS Calculator',
+    badge: 'Steel & Grids',
+    desc: 'Calculate ASTM A615 and metric rebar weight, slab spacing grids, stock bars, and bar schedules.',
+  },
 };
 
 // Map each path to 3 related tools
@@ -104,14 +110,15 @@ const RELATED_MAP: Record<string, string[]> = {
   '/gravel-calculator/': ['asphalt', 'sand', 'concrete'],
   '/dirt-calculator/': ['topsoil', 'gravel', 'home'],
   '/topsoil-calculator/': ['dirt', 'planner', 'home'],
-  '/concrete-calculator/': ['concreteSlabCost', 'concreteDriveway', 'home'],
-  '/concrete-block-calculator/': ['brick', 'concrete', 'home'],
+  '/concrete-calculator/': ['rebar', 'concreteSlabCost', 'concreteDriveway'],
+  '/concrete-block-calculator/': ['rebar', 'brick', 'concrete'],
   '/brick-calculator/': ['concreteBlock', 'sand', 'planner'],
   '/sand-calculator/': ['paver', 'gravel', 'planner'],
   '/asphalt-calculator/': ['concreteDriveway', 'gravel', 'quoteComparison'],
   '/paver-calculator/': ['sand', 'gravel', 'planner'],
-  '/concrete-slab-cost-calculator/': ['concreteDriveway', 'concrete', 'planner'],
-  '/concrete-driveway-cost-calculator/': ['asphalt', 'concreteSlabCost', 'gravel'],
+  '/rebar-calculator/': ['concrete', 'concreteSlabCost', 'concreteBlock'],
+  '/concrete-slab-cost-calculator/': ['rebar', 'concreteDriveway', 'concrete'],
+  '/concrete-driveway-cost-calculator/': ['rebar', 'asphalt', 'concreteSlabCost'],
   '/planner/': ['paver', 'gravel', 'sand'],
   '/quote-comparison/': ['planner', 'gravel', 'concrete'],
 };

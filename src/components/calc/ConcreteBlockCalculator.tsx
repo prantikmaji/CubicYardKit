@@ -226,7 +226,7 @@ export default function ConcreteBlockCalculator() {
                         onChange={(e) => updateOpening(op.id, 'width', parseFloat(e.target.value) || 0)}
                         className="w-16 px-2 py-1 text-xs border border-slate-300 rounded focus:outline-none font-mono-numbers"
                       />
-                      <span className="text-xs text-slate-400">×</span>
+                      <span className="text-xs text-slate-600">×</span>
                       <input
                         type="number"
                         min="0"
@@ -412,8 +412,6 @@ export default function ConcreteBlockCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card with architectural slate glow */}
           <div className="relative overflow-hidden rounded-2xl border border-slate-300 bg-gradient-to-br from-slate-100 via-white to-slate-50 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-slate-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-400/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -426,13 +424,13 @@ export default function ConcreteBlockCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {result.totalBlocksNeeded}
                 </span>
-                <span className="text-xl font-semibold text-slate-400">blocks</span>
+                <span className="text-xl font-semibold text-slate-500">blocks</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Exact count: <strong className="text-slate-800">{result.baseBlockCount} blocks</strong> ({result.netWallAreaSqFt.toFixed(0)} ft² net wall)
               </p>
             </div>
@@ -441,25 +439,25 @@ export default function ConcreteBlockCalculator() {
           {/* Masonry Materials Bento Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.mortarBagsNeeded}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Type S Mortar (70 lb)</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Type S Mortar (70 lb)</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.coreFillGroutCuYd, 2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">yd³</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Core Fill Grout</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">yd³</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Core Fill Grout</div>
             </div>
             <div className="bg-slate-800 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-white tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-white tabular-nums">
                 {result.netWallAreaSqFt.toFixed(0)}
               </div>
-              <div className="text-[10px] text-slate-300 mt-0.5 font-medium">sq ft</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Net Wall Area</div>
+              <div className="text-[11px] text-slate-200 mt-0.5 font-medium">sq ft</div>
+              <div className="text-[11px] text-slate-300 mt-0.5 uppercase tracking-wider font-medium">Net Wall Area</div>
             </div>
           </div>
 
@@ -467,43 +465,43 @@ export default function ConcreteBlockCalculator() {
           <div className="bg-white p-3.5 sm:p-4 rounded-xl border border-slate-200 shadow-2xs space-y-1.5 text-xs">
             <div className="flex justify-between text-slate-600">
               <span>Gross Wall Area ({wallLength}ft × {wallHeight}ft):</span>
-              <span className="font-bold text-slate-900 font-['JetBrains_Mono',monospace]">{result.grossWallAreaSqFt} ft²</span>
+              <span className="font-bold text-slate-900 font-mono-numbers">{result.grossWallAreaSqFt} ft²</span>
             </div>
             {result.openingsAreaSqFt > 0 && (
               <div className="flex justify-between text-slate-600">
                 <span>Deducted Openings ({openings.length} total):</span>
-                <span className="font-bold text-amber-700 font-['JetBrains_Mono',monospace]">−{result.openingsAreaSqFt} ft²</span>
+                <span className="font-bold text-amber-700 font-mono-numbers">−{result.openingsAreaSqFt} ft²</span>
               </div>
             )}
             <div className="flex justify-between text-slate-600">
               <span>Core Grout Cubic Feet:</span>
-              <span className="font-bold text-slate-900 font-['JetBrains_Mono',monospace]">{formatNumber(result.coreFillGroutCuFt, 1)} ft³</span>
+              <span className="font-bold text-slate-900 font-mono-numbers">{formatNumber(result.coreFillGroutCuFt, 1)} ft³</span>
             </div>
           </div>
 
           {/* Optional Cost Summary */}
           {result.materialCost.total > 0 && (
             <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs space-y-2 text-xs">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Estimated Material Costs
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>CMU Blocks ({result.totalBlocksNeeded} @ ${typeof pricePerBlock === 'number' ? pricePerBlock.toFixed(2) : '0.00'}):</span>
-                <span className="font-semibold text-slate-900 font-['JetBrains_Mono',monospace]">${formatNumber(result.materialCost.blocks, 2)}</span>
+                <span className="font-semibold text-slate-900 font-mono-numbers">${formatNumber(result.materialCost.blocks, 2)}</span>
               </div>
               <div className="flex justify-between text-slate-600">
                 <span>Mortar Bags ({result.mortarBagsNeeded} @ ${typeof pricePerMortarBag === 'number' ? pricePerMortarBag.toFixed(2) : '0.00'}):</span>
-                <span className="font-semibold text-slate-900 font-['JetBrains_Mono',monospace]">${formatNumber(result.materialCost.mortar, 2)}</span>
+                <span className="font-semibold text-slate-900 font-mono-numbers">${formatNumber(result.materialCost.mortar, 2)}</span>
               </div>
               {result.materialCost.grout > 0 && (
                 <div className="flex justify-between text-slate-600">
                   <span>Grout Fill ({formatNumber(result.coreFillGroutCuYd, 2)} yd³):</span>
-                  <span className="font-semibold text-slate-900 font-['JetBrains_Mono',monospace]">${formatNumber(result.materialCost.grout, 2)}</span>
+                  <span className="font-semibold text-slate-900 font-mono-numbers">${formatNumber(result.materialCost.grout, 2)}</span>
                 </div>
               )}
               <div className="flex justify-between items-center text-sm font-bold text-slate-900 pt-2 border-t border-slate-100">
                 <span>Total Estimated Material:</span>
-                <span className="text-xl font-black text-slate-900 font-['JetBrains_Mono',monospace]">
+                <span className="text-xl font-black text-slate-900 font-mono-numbers">
                   ${formatNumber(result.materialCost.total, 2)}
                 </span>
               </div>

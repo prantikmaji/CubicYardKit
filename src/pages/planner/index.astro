@@ -7,7 +7,7 @@ import RelatedCalculators from '../../components/layout/RelatedCalculators.astro
 const seo = {
   title: 'Project Material Planner | Paver Patio Estimator | CubicYardKit',
   description:
-    'Plan multi-material construction and landscaping projects. Estimate pavers, crushed base, bedding sand, edge restraints, and export a complete ICPI bill of materials.',
+    'Plan multi-material patio projects: estimate pavers, crushed base, bedding sand, edge restraints, and print an ICPI bill of materials.',
   canonicalUrl: 'https://cubicyardkit.com/planner/',
 };
 
@@ -15,7 +15,7 @@ const faqs = [
   {
     question: 'Why do I need a multi-material project planner for a paver patio?',
     answer:
-      'A paver patio is not a single material purchase; it is a multi-layered geotechnical assembly. Each layer requires distinct dimensional allowances, density conversions, and purchasing units: subgrade excavation (cubic yards of spoil to haul away), crushed base aggregate (tons of #21A or CR6 with a 15% compaction allowance), bedding sand (cubic yards of uncompacted ASTM C33 concrete sand), pavers (piece counts and square feet plus 10% cutting waste), edge restraints (linear feet and steel spikes), and polymeric sand (50-lb moisture-activated bags).',
+      'A paver patio requires several separate layers rather than a single material order: subgrade excavation (cubic yards of spoil to haul away), crushed base aggregate (tons of #21A or CR6 with a 15% compaction allowance), bedding sand (cubic yards of uncompacted ASTM C33 concrete sand), pavers (piece counts and square feet plus 10% cutting waste), edge restraints (linear feet and steel spikes), and polymeric sand (50-lb moisture-activated bags).',
   },
   {
     question: 'How deep should the crushed stone base be for a paver patio?',
@@ -50,7 +50,7 @@ const faqs = [
   {
     question: 'How do you prevent pavers from tipping or creeping at the edges?',
     answer:
-      'Install commercial-grade heavy-duty L-shaped polymer or aluminum edge restraints anchored with 10-inch spiral steel spikes driven directly into the extended crushed aggregate base every 12 to 18 inches. Along curved patio borders, snip the edging spine to bend smoothly along the radius.',
+      'Install heavy-duty L-shaped polymer or aluminum edge restraints anchored with 10-inch spiral steel spikes driven directly into the extended crushed aggregate base every 12 to 18 inches. Along curved patio borders, snip the edging spine to bend smoothly along the radius.',
   },
 ];
 ---
@@ -67,12 +67,10 @@ const faqs = [
 
     <!-- Hero Banner — High contrast dark slate with emerald aura -->
     <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 lg:py-10 mb-8 sm:mb-10 text-white shadow-md">
-      <div class="absolute -top-12 -right-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       <div class="relative flex flex-wrap items-end justify-between gap-6 lg:gap-8">
         <div class="max-w-2xl">
           <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-bold text-emerald-300 mb-3.5 sm:mb-4 shadow-xs">
-            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]"></span>
             Multi-Layer Strata Estimator · Complete ICPI Bill of Materials · Instant Takeoff
           </div>
 

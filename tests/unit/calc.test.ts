@@ -1487,4 +1487,341 @@ describe('Paver Calculator', () => {
   });
 });
 
+import {
+  calculateRebar,
+  resolveBarSpec,
+  buildRebarBBSCSV,
+  REBAR_STANDARDS,
+} from '../../src/lib/calc/rebar';
+
+describe('Rebar Calculator (TEA-283)', () => {
+  it('1. Quick Weight ASTM #4: 200 ft run at 0% waste returns exact nominal mass and rough stock count', () => {
+    const r = calculateRebar({
+      mode: 'quick',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 0,
+      quickInputType: 'total_length',
+      quickBarId: '#4',
+      quickTotalLength: 200,
+      quickLengthUnit: 'feet',
+    });
+    expect(r.isValid).toBe(true);
+    expect(r.netStraightLengthFt).toBe(200);
+    // 200 * 0.668 = 133.6 lb
+    expect(r.netWeightLbs).toBeCloseTo(133.6, 2);
+    expect(r.orderWeightLbs).toBeCloseTo(133.6, 2);
+    expect(r.roughTotalStockBars).toBe(10);
+  });
+
+  it('2. Quick Weight IS 1786 Metric 12mm stock bars with 10% waste separates net from order quantity', () => {
+    const r = calculateRebar({
+      mode: 'quick',
+      standardId: 'is-1786',
+      stockBarLength: 12,
+      stockBarUnit: 'meters',
+      wastePercent: 10,
+      quickInputType: 'stock_bars',
+      quickBarId: '12mm',
+      quickStockBarCount: 25,
+    });
+    // 25 * 12m = 300m. IS 1786 12mm = 0.888 kg/m -> net = 266.4 kg
+    expect(r.netWeightKg).toBeCloseTo(266.4, 2);
+    // With 10% waste -> 330m -> 293.04 kg -> ceil(330 / 12) = 28 rough stock sticks
+    expect(r.orderLengthM).toBeCloseTo(330, 1);
+    expect(r.orderWeightKg).toBeCloseTo(293.04, 2);
+    expect(r.orderWeightMetricTonnes).toBeCloseTo(0.29304, 4);
+    expect(r.roughTotalStockBars).toBe(28);
+  });
+
+  it('3. Standard tables stay isolated: ASTM #4 vs IS 1786 12mm vs EN 10080 B16', () => {
+    const astm4 = resolveBarSpec('astm-a615', '#4');
+    const is12 = resolveBarSpec('is-1786', '12mm');
+    const is16 = resolveBarSpec('is-1786', '16mm');
+    const en16 = resolveBarSpec('en-10080', 'B16');
+
+    expect(astm4.weightLbPerFt).toBe(0.668);
+    expect(is12.massKgPerM).toBe(0.888);
+    expect(is12.massKgPerM).not.toBeCloseTo(astm4.massKgPerM, 2);
+    expect(is16.massKgPerM).toBe(1.580);
+    expect(en16.massKgPerM).toBe(1.578);
+  });
+
+  it('4. Custom bar specification computes 7850 kg/m³ cross-check and honors user unit mass override', () => {
+    const theo = resolveBarSpec('custom', 'custom', {
+      diameterValue: 16,
+      diameterUnit: 'mm',
+    });
+    expect(theo.isUserUnitMass).toBe(false);
+    // pi * 16^2 / 4 * 7850 / 1e6 = 1.5783 kg/m
+    expect(theo.massKgPerM).toBeCloseTo(1.5783, 3);
+
+    const override = resolveBarSpec('custom', 'custom', {
+      diameterValue: 16,
+      diameterUnit: 'mm',
+      customMassValue: 1.62,
+      customMassUnit: 'kg_per_m',
+    });
+    expect(override.isUserUnitMass).toBe(true);
+    expect(override.massKgPerM).toBe(1.62);
+    expect(override.theoreticalMassKgPerM).toBeCloseTo(1.5783, 3);
+  });
+
+  it('5. Slab grid guarantees equalized actual spacing never exceeds max spacing', () => {
+    // Worked example: 20' x 12' slab, 3" clear cover, #4 bars, 18" max spacing, single mat
+    const r = calculateRebar({
+      mode: 'grid',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 5,
+      gridPanelLength: 20,
+      gridLengthUnit: 'feet',
+      gridPanelWidth: 12,
+      gridWidthUnit: 'feet',
+      gridOffsetConvention: 'clear_cover',
+      gridEdgeOffset: 3,
+      gridEdgeOffsetUnit: 'inches',
+      gridLayerCount: 1,
+      gridXBarId: '#4',
+      gridXMaxSpacing: 18,
+      gridXSpacingUnit: 'inches',
+      gridYBarId: '#4',
+      gridYMaxSpacing: 18,
+      gridYSpacingUnit: 'inches',
+    });
+    expect(r.isValid).toBe(true);
+    expect(r.gridBreakdown).toBeDefined();
+    const x = r.gridBreakdown!.xDirection;
+    const y = r.gridBreakdown!.yDirection;
+
+    // X cut = 20 - 0.5 = 19.5 ft. Usable across Y = 144 - 2*(3 + 0.25) = 137.5" -> ceil(137.5/18) + 1 = 8 + 1 = 9 bars!
+    expect(x.barCount).toBe(9);
+    expect(x.straightCutLengthFt).toBeCloseTo(19.5, 4);
+    expect(x.actualSpacingInches).toBeCloseTo(137.5 / 8, 2);
+    expect(x.actualSpacingInches).toBeLessThanOrEqual(18 + 1e-6);
+
+    expect(y.barCount).toBe(14);
+    expect(y.straightCutLengthFt).toBeCloseTo(11.5, 4);
+    expect(y.actualSpacingInches).toBeCloseTo(233.5 / 13, 2);
+    expect(y.actualSpacingInches).toBeLessThanOrEqual(18 + 1e-6);
+
+    // Worked example totals
+    expect(r.netStraightLengthFt).toBeCloseTo(336.5, 2);
+    expect(r.netWeightLbs).toBeCloseTo(224.78, 1);
+    expect(r.orderLengthFt).toBeCloseTo(353.325, 2);
+    expect(r.orderWeightLbs).toBeCloseTo(236.02, 1);
+    expect(r.roughTotalStockBars).toBe(18);
+  });
+
+  it('6. Double mat doubles bar count and weight vs single mat; centerline vs clear cover distinction', () => {
+    const base = {
+      mode: 'grid' as const,
+      standardId: 'astm-a615' as const,
+      stockBarLength: 20,
+      stockBarUnit: 'feet' as const,
+      wastePercent: 0,
+      gridPanelLength: 10,
+      gridLengthUnit: 'feet' as const,
+      gridPanelWidth: 10,
+      gridWidthUnit: 'feet' as const,
+      gridOffsetConvention: 'centerline' as const,
+      gridEdgeOffset: 3,
+      gridEdgeOffsetUnit: 'inches' as const,
+      gridXBarId: '#4',
+      gridXMaxSpacing: 18,
+      gridXSpacingUnit: 'inches' as const,
+      gridYBarId: '#4',
+      gridYMaxSpacing: 18,
+      gridYSpacingUnit: 'inches' as const,
+    };
+    const single = calculateRebar({ ...base, gridLayerCount: 1 });
+    const double = calculateRebar({ ...base, gridLayerCount: 2 });
+    expect(double.totalBarCount).toBe(single.totalBarCount * 2);
+    expect(double.netWeightLbs).toBeCloseTo(single.netWeightLbs * 2, 4);
+
+    // Centerline 3" on 10 ft = 114" usable -> ceil(114/18) + 1 = 7 + 1 = 8 bars -> 114/7 = 16.286"
+    expect(single.gridBreakdown!.xDirection.barCount).toBe(8);
+    expect(single.gridBreakdown!.xDirection.actualSpacingInches).toBeCloseTo(114 / 7, 3);
+  });
+
+  it('7. Grid lap splices and hooks add explicitly without duplicate waste application', () => {
+    // 35 ft x 10 ft grid with 3" cover -> X cut length = 34.5 ft > 20 ft stock -> 1 splice per X bar!
+    const r = calculateRebar({
+      mode: 'grid',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 10,
+      gridPanelLength: 35,
+      gridLengthUnit: 'feet',
+      gridPanelWidth: 10,
+      gridWidthUnit: 'feet',
+      gridOffsetConvention: 'centerline',
+      gridEdgeOffset: 3,
+      gridEdgeOffsetUnit: 'inches',
+      gridLayerCount: 1,
+      gridXBarId: '#4',
+      gridXMaxSpacing: 18,
+      gridXSpacingUnit: 'inches',
+      gridYBarId: '#4',
+      gridYMaxSpacing: 18,
+      gridYSpacingUnit: 'inches',
+      gridEnableAutoLap: true,
+      gridUserLapLength: 24, // 2 ft user lap
+      gridUserLapUnit: 'inches',
+      gridHookPerBar: 12, // 1 ft schedule hook per bar
+      gridHookUnit: 'inches',
+    });
+    const x = r.gridBreakdown!.xDirection;
+    const y = r.gridBreakdown!.yDirection;
+    expect(x.splicesPerBar).toBe(1);
+    expect(y.splicesPerBar).toBe(0);
+    expect(r.lapSpliceLengthFt).toBeCloseTo(x.barCount * 2.0, 4);
+    expect(r.hookBendLengthFt).toBeCloseTo((x.barCount + y.barCount) * 1.0, 4);
+    expect(r.orderLengthFt).toBeCloseTo((r.netStraightLengthFt + r.hookBendLengthFt + r.lapSpliceLengthFt) * 1.1, 4);
+  });
+
+  it('8. Member take-off (4 repeated columns) multiplies vertical and tie steel accurately', () => {
+    const r = calculateRebar({
+      mode: 'member',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 0,
+      memberType: 'column',
+      memberRepeatCount: 4,
+      memberSpanLength: 10,
+      memberSpanUnit: 'feet',
+      memberCover: 1.5,
+      memberCoverUnit: 'inches',
+      memberMainBarId: '#6',
+      memberMainBarCount: 6, // 6 #6 vertical bars per column -> 24 total
+      memberIncludeTransverse: true,
+      memberTransverseBarId: '#3',
+      memberTransverseSpacing: 6,
+      memberTransverseSpacingUnit: 'inches',
+      memberTransverseCutLength: 4.5,
+      memberTransverseCutUnit: 'feet',
+    });
+    expect(r.isValid).toBe(true);
+    expect(r.groupedByBarSize).toHaveLength(2);
+    const colMain = r.groupedByBarSize.find((g) => g.barId === '#6')!;
+    const colTies = r.groupedByBarSize.find((g) => g.barId === '#3')!;
+    expect(colMain.totalBarsCount).toBe(24);
+    // Column cover subtracted once at top: 10 - 0.125 = 9.875 ft per vertical bar
+    expect(colMain.netStraightLengthFt).toBeCloseTo(24 * 9.875, 3);
+    expect(colTies.totalBarsCount).toBeGreaterThan(0);
+  });
+
+  it('9. Multi-row BBS aggregates by bar size and generates preliminary CSV export', () => {
+    const r = calculateRebar({
+      mode: 'bbs',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 5,
+      bbsRows: [
+        {
+          id: 'r1',
+          barMark: 'B1',
+          description: 'Beam Bottom',
+          shapeLabel: 'Straight',
+          barId: '#5',
+          memberCount: 2,
+          barsPerMember: 3,
+          singleSegmentLength: 18,
+          lengthUnit: 'feet',
+          hookAdditionPerBar: 12,
+          hookUnit: 'inches',
+          lapAdditionPerBar: 0,
+          lapUnit: 'inches',
+        },
+        {
+          id: 'r2',
+          barMark: 'S1',
+          description: 'Slab Grid',
+          shapeLabel: 'Straight',
+          barId: '#4',
+          memberCount: 1,
+          barsPerMember: 10,
+          singleSegmentLength: 12,
+          lengthUnit: 'feet',
+          hookAdditionPerBar: 0,
+          hookUnit: 'inches',
+          lapAdditionPerBar: 0,
+          lapUnit: 'inches',
+        },
+      ],
+    });
+    expect(r.totalBarCount).toBe(16);
+    expect(r.groupedByBarSize).toHaveLength(2);
+    const csv = buildRebarBBSCSV(r);
+    expect(csv).toContain('PRELIMINARY REBAR TAKE-OFF SCHEDULE');
+    expect(csv).toContain('B1');
+    expect(csv).toContain('S1');
+  });
+
+  it('10. Pricing is completely optional and reconciles weight rate + fabrication + delivery + tax', () => {
+    const noPrice = calculateRebar({
+      mode: 'quick',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 0,
+      quickInputType: 'total_length',
+      quickBarId: '#5',
+      quickTotalLength: 1000,
+      quickLengthUnit: 'feet',
+    });
+    expect(noPrice.hasCostData).toBe(false);
+    expect(noPrice.grandTotal).toBe(0);
+
+    const priced = calculateRebar({
+      mode: 'quick',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 0,
+      quickInputType: 'total_length',
+      quickBarId: '#5',
+      quickTotalLength: 1000, // 1043 lb = 0.5215 short tons
+      quickLengthUnit: 'feet',
+      priceUnit: 'per_lb',
+      uniformUnitPrice: 1.0, // $1.00 / lb -> $1,043
+      deliveryFee: 100,
+      fabricationFee: 50,
+      accessoriesCost: 25,
+      taxPercent: 10,
+    });
+    expect(priced.hasCostData).toBe(true);
+    expect(priced.steelCostSubtotal).toBeCloseTo(1043.0, 2);
+    expect(priced.subtotalBeforeTax).toBeCloseTo(1218.0, 2);
+    expect(priced.taxSubtotal).toBeCloseTo(121.8, 2);
+    expect(priced.grandTotal).toBeCloseTo(1339.8, 2);
+  });
+
+  it('11. Validation rejects impossible cover and prevents NaN outputs', () => {
+    const bad = calculateRebar({
+      mode: 'grid',
+      standardId: 'astm-a615',
+      stockBarLength: 20,
+      stockBarUnit: 'feet',
+      wastePercent: 0,
+      gridPanelLength: 2,
+      gridLengthUnit: 'feet',
+      gridPanelWidth: 2,
+      gridWidthUnit: 'feet',
+      gridOffsetConvention: 'clear_cover',
+      gridEdgeOffset: 15, // 30" total > 24" panel
+      gridEdgeOffsetUnit: 'inches',
+    });
+    expect(bad.isValid).toBe(false);
+    expect(bad.validationErrors.length).toBeGreaterThan(0);
+    expect(bad.totalBarCount).toBe(0);
+    expect(Number.isNaN(bad.orderWeightLbs)).toBe(false);
+  });
+});
+
 

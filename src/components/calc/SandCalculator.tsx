@@ -375,7 +375,7 @@ export default function SandCalculator() {
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             Standard Project Presets
           </span>
-          <span className="text-xs text-slate-400 hidden sm:inline">Sets verified depth, sand profile & compaction</span>
+          <span className="text-xs text-slate-600 hidden sm:inline">Sets verified depth, sand profile & compaction</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {Object.values(SAND_PRESETS).map((p) => {
@@ -990,7 +990,7 @@ export default function SandCalculator() {
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     ~{result.bagYieldCuFt} ft³ yield per bag
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">
+                  <div className="text-[11px] text-slate-600 mt-1">
                     Leftover: {formatNumber(result.leftoverBagCuFt, 2)} ft³ ({formatNumber(result.leftoverBagPercent, 0)}%)
                   </div>
                 </div>
@@ -1001,7 +1001,7 @@ export default function SandCalculator() {
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     ~0.60 ft³ yield per bag
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">
+                  <div className="text-[11px] text-slate-600 mt-1">
                     Commercial packaging
                   </div>
                 </div>
@@ -1012,7 +1012,7 @@ export default function SandCalculator() {
                   <div className="text-[11px] text-slate-500 mt-0.5">
                     2,000 lbs tote crane drops
                   </div>
-                  <div className="text-[11px] text-slate-400 mt-1">
+                  <div className="text-[11px] text-slate-600 mt-1">
                     Ideal for tight access
                   </div>
                 </div>
@@ -1251,7 +1251,6 @@ export default function SandCalculator() {
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-6">
           {/* Main Hero Card — Total Volume */}
           <Card className="p-5 sm:p-6 border-emerald-200 bg-gradient-to-br from-white via-emerald-50/30 to-emerald-100/30 shadow-md rounded-2xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
             <div className="relative">
               <div className="flex items-center justify-between">
@@ -1259,7 +1258,7 @@ export default function SandCalculator() {
                   <Ruler className="w-3.5 h-3.5 text-emerald-600" />
                   Order Volume Required
                 </span>
-                <Badge className="bg-emerald-600 text-white font-bold text-[10px]">
+                <Badge className="bg-emerald-700 text-white font-bold text-[10px]">
                   +{compactionPercent}% comp / +{wastePercent}% waste
                 </Badge>
               </div>
@@ -1296,7 +1295,7 @@ export default function SandCalculator() {
                   <Scale className="w-3.5 h-3.5 text-amber-600" />
                   Weight
                 </span>
-                <span className="text-[10px] text-slate-400">US Tons</span>
+                <span className="text-[11px] text-slate-600">US Tons</span>
               </div>
               <div className="mt-2 text-2xl font-black text-slate-900">
                 {formatNumber(result.totalTons, 2)}
@@ -1313,7 +1312,7 @@ export default function SandCalculator() {
                   <Package className="w-3.5 h-3.5 text-blue-600" />
                   50-lb Bags
                 </span>
-                <span className="text-[10px] text-slate-400">0.50 ft³</span>
+                <span className="text-[11px] text-slate-600">0.50 ft³</span>
               </div>
               <div className="mt-2 text-2xl font-black text-slate-900">
                 {result.bags50lbNeeded.toLocaleString()}
@@ -1330,7 +1329,7 @@ export default function SandCalculator() {
                   <Truck className="w-3.5 h-3.5 text-emerald-600" />
                   Tri-Axle Truck
                 </span>
-                <span className="text-[10px] text-slate-400">~16 tons</span>
+                <span className="text-[11px] text-slate-600">~16 tons</span>
               </div>
               <div className="mt-2 text-2xl font-black text-slate-900">
                 {result.triAxleDumpTrucks}
@@ -1347,7 +1346,7 @@ export default function SandCalculator() {
                   <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
                   Estimated Cost
                 </span>
-                <span className="text-[10px] text-slate-400">{result.hasCostData ? 'Itemized' : 'Optional'}</span>
+                <span className="text-[11px] text-slate-600">{result.hasCostData ? 'Itemized' : 'Optional'}</span>
               </div>
               <div className="mt-2 text-2xl font-black text-slate-900">
                 {result.hasCostData ? `$${formatNumber(result.grandTotal, 0)}` : '—'}

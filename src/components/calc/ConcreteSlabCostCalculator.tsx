@@ -294,7 +294,7 @@ export default function ConcreteSlabCostCalculator() {
       {/* Header */}
       <div className="bg-slate-900 text-white px-5 sm:px-6 py-3.5 sm:py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-lg bg-green-600 text-white flex items-center justify-center shadow-xs">
+          <div className="w-8 h-8 rounded-lg bg-green-700 text-white flex items-center justify-center shadow-xs">
             <DollarSign className="w-4 h-4" />
           </div>
           <div>
@@ -304,7 +304,7 @@ export default function ConcreteSlabCostCalculator() {
               </h2>
               <Badge
                 variant="success"
-                className="text-[10px] py-0 px-2 bg-green-600 hover:bg-green-600 text-white border-none"
+                className="text-[10px] py-0 px-2 bg-green-700 hover:bg-green-700 text-white border-none"
               >
                 Full Budget
               </Badge>
@@ -319,13 +319,13 @@ export default function ConcreteSlabCostCalculator() {
           <TabsList className="bg-slate-800 border-slate-700 text-slate-300">
             <TabsTrigger
               value="quick"
-              className="data-[state=active]:bg-green-600 data-[state=active]:text-white"
+              className="data-[state=active]:bg-green-700 data-[state=active]:text-white"
             >
               Quick Estimate
             </TabsTrigger>
             <TabsTrigger
               value="detailed"
-              className="data-[state=active]:bg-green-600 data-[state=active]:text-white"
+              className="data-[state=active]:bg-green-700 data-[state=active]:text-white"
             >
               Detailed Budget
             </TabsTrigger>
@@ -460,14 +460,14 @@ export default function ConcreteSlabCostCalculator() {
                   onClick={() => setThicknessInches(t)}
                   className={`px-2.5 py-1 text-xs font-semibold rounded-full border transition-all ${
                     thicknessInches === t
-                      ? 'bg-green-600 text-white border-green-600 shadow-sm'
+                      ? 'bg-green-700 text-white border-green-600 shadow-sm'
                       : 'bg-white text-slate-600 border-slate-300 hover:border-green-500 hover:text-green-700'
                   }`}
                 >
                   {t}"
                 </button>
               ))}
-              <span className="text-[10px] text-slate-400 self-center ml-1">or custom →</span>
+              <span className="text-[11px] text-slate-600 self-center ml-1">or custom →</span>
             </div>
 
             <div className="flex rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden focus-within:ring-2 focus-within:ring-green-600 focus-within:border-green-600">
@@ -508,7 +508,7 @@ export default function ConcreteSlabCostCalculator() {
                   onClick={() => setWastePercent(pct)}
                   className={`py-1.5 text-xs font-semibold rounded-lg border transition-all ${
                     wastePercent === pct
-                      ? 'bg-green-600 text-white border-green-700 shadow-xs'
+                      ? 'bg-green-700 text-white border-green-700 shadow-xs'
                       : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'
                   }`}
                 >
@@ -595,7 +595,7 @@ export default function ConcreteSlabCostCalculator() {
                         <td className="py-1.5 pr-2 text-right font-mono text-slate-500">
                           {line.qty}
                         </td>
-                        <td className="py-1.5 pr-2 text-slate-400">{line.unit}</td>
+                        <td className="py-1.5 pr-2 text-slate-600">{line.unit}</td>
                         <td className="py-1.5 pr-2">
                           <input
                             type="number"
@@ -637,7 +637,7 @@ export default function ConcreteSlabCostCalculator() {
             <Button
               type="button"
               onClick={handleSave}
-              className="flex-1 flex items-center justify-center gap-1.5 bg-green-600 hover:bg-green-700 text-white"
+              className="flex-1 flex items-center justify-center gap-1.5 bg-green-700 hover:bg-green-700 text-white"
             >
               <Bookmark className="w-3.5 h-3.5" />
               Save Project
@@ -655,8 +655,6 @@ export default function ConcreteSlabCostCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Volume Card */}
           <div className="relative overflow-hidden rounded-2xl border border-green-200/80 bg-gradient-to-br from-green-50/60 via-white to-green-50/30 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-green-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -669,13 +667,13 @@ export default function ConcreteSlabCostCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.wasteAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-xl font-semibold text-slate-400">yd³</span>
+                <span className="text-xl font-semibold text-slate-500">yd³</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Net pour:{' '}
                 <strong className="text-slate-800">
                   {formatNumber(result.netCubicYards, 2)} yd³
@@ -688,23 +686,23 @@ export default function ConcreteSlabCostCalculator() {
           {/* Supplier Order Card */}
           <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-slate-200 shadow-2xs">
             <div className="flex items-center justify-between mb-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1.5">
                 <Truck className="w-3.5 h-3.5" />
                 Supplier Order (Billed)
               </span>
               {result.shortLoadApplied && (
-                <Badge className="text-[10px] bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-100">
+                <Badge className="text-[11px] bg-amber-100 text-amber-800 border-amber-300 hover:bg-amber-100">
                   Short-Load Fee Applied
                 </Badge>
               )}
             </div>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900 tabular-nums">
+              <span className="font-mono-numbers text-2xl font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.billedCubicYards, 2)}
               </span>
-              <span className="text-base font-semibold text-slate-400">yd³</span>
+              <span className="text-base font-semibold text-slate-500">yd³</span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-1 font-mono">
+            <p className="text-[11px] text-slate-600 mt-1 font-mono-numbers">
               Rounded to 0.25 yd increment · min 1 yd order
             </p>
           </div>
@@ -712,25 +710,25 @@ export default function ConcreteSlabCostCalculator() {
           {/* Bag Comparison Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.bags80lb}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">80-lb Mix</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">80-lb Mix</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.bags60lb}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">60-lb Mix</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">60-lb Mix</div>
             </div>
-            <div className="bg-green-600 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-white tabular-nums">
+            <div className="bg-green-700 rounded-xl p-2.5 sm:p-3 text-center">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-white tabular-nums">
                 {result.bags50lb}
               </div>
-              <div className="text-[10px] text-green-100 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-green-200 mt-0.5 uppercase tracking-wider">50-lb Fast-Set</div>
+              <div className="text-[11px] text-green-50 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-green-50 mt-0.5 uppercase tracking-wider font-medium">50-lb Fast-Set</div>
             </div>
           </div>
 
@@ -864,12 +862,12 @@ export default function ConcreteSlabCostCalculator() {
               {/* Grand Total */}
               <div className="border-t border-green-100 pt-3">
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-sm font-bold text-slate-400">$</span>
-                  <span className="font-['JetBrains_Mono',monospace] text-3xl font-bold text-green-700 tabular-nums">
+                  <span className="text-sm font-bold text-slate-500">$</span>
+                  <span className="font-mono-numbers text-3xl font-bold text-green-700 tabular-nums">
                     {formatNumber(result.grandTotal, 2)}
                   </span>
                 </div>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-slate-600 mt-1">
                   ≈ ${formatNumber(result.grandTotal / Math.max(result.totalAreaSqFt, 1), 2)} / sq ft
                 </p>
               </div>

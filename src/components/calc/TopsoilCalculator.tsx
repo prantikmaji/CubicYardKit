@@ -112,7 +112,7 @@ export default function TopsoilCalculator() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="text-base font-bold text-white tracking-tight">Topsoil Coverage Calculator</h2>
-              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-600 hover:bg-emerald-600 text-white">
+              <Badge variant="success" className="text-[10px] py-0 px-2 bg-emerald-700 hover:bg-emerald-700 text-white">
                 Lawns, Raised Beds & Gardens
               </Badge>
             </div>
@@ -373,8 +373,6 @@ export default function TopsoilCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card with emerald glow */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -387,13 +385,13 @@ export default function TopsoilCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.wasteAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-xl font-semibold text-slate-400">yd³</span>
+                <span className="text-xl font-semibold text-slate-500">yd³</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-500 mt-2 font-mono-numbers">
                 Coverage: <strong className="text-slate-800">{formatNumber(result.areaSqFt, 0)} sq ft</strong> @ {depthInches}" depth ({formatNumber(result.totalTons, 2)} tons weight)
               </p>
             </div>
@@ -402,25 +400,25 @@ export default function TopsoilCalculator() {
           {/* Metric Bento Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.wasteAdjustedCubicFeet, 1)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">cu ft</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Cubic Feet</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">cu ft</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Cubic Feet</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.totalTons, 2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">tons</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Weight</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">tons</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Weight</div>
             </div>
-            <div className="bg-emerald-600 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-white tabular-nums">
+            <div className="bg-emerald-700 rounded-xl p-2.5 sm:p-3 text-center">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-white tabular-nums">
                 {result.bags100CuFt}
               </div>
-              <div className="text-[10px] text-emerald-100 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-emerald-200 mt-0.5 uppercase tracking-wider">1.0 cu ft Bags</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 uppercase tracking-wider font-medium">1.0 cu ft Bags</div>
             </div>
           </div>
 
@@ -431,20 +429,20 @@ export default function TopsoilCalculator() {
                 <Package className="w-3.5 h-3.5 text-emerald-700" />
                 Retail Bag Equivalents
               </span>
-              <span className="text-[11px] text-slate-400">27 cu ft = 1 cu yd</span>
+              <span className="text-[11px] text-slate-600">27 cu ft = 1 cu yd</span>
             </div>
 
             <div className="grid grid-cols-3 gap-2 text-center text-xs">
               <div className="p-2 sm:p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
-                <div className="text-sm font-bold text-slate-900 font-['JetBrains_Mono',monospace]">{result.bags100CuFt}</div>
+                <div className="text-sm font-bold text-slate-900 font-mono-numbers">{result.bags100CuFt}</div>
                 <div className="text-[10px] text-slate-500 font-medium">1.0 cu ft bags</div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
-                <div className="text-sm font-bold text-slate-900 font-['JetBrains_Mono',monospace]">{result.bags075CuFt}</div>
+                <div className="text-sm font-bold text-slate-900 font-mono-numbers">{result.bags075CuFt}</div>
                 <div className="text-[10px] text-slate-500 font-medium">0.75 cu ft bags</div>
               </div>
               <div className="p-2 sm:p-2.5 rounded-lg border border-slate-200 bg-slate-50/50">
-                <div className="text-sm font-bold text-slate-900 font-['JetBrains_Mono',monospace]">{result.bags150CuFt}</div>
+                <div className="text-sm font-bold text-slate-900 font-mono-numbers">{result.bags150CuFt}</div>
                 <div className="text-[10px] text-slate-500 font-medium">1.5 cu ft bags</div>
               </div>
             </div>
@@ -457,12 +455,12 @@ export default function TopsoilCalculator() {
                 Estimated Material & Delivery Cost
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">$</span>
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-emerald-700">
+                <span className="text-sm font-bold text-slate-600">$</span>
+                <span className="font-mono-numbers text-2xl font-bold text-emerald-700">
                   {formatNumber(result.totalCost, 2)}
                 </span>
               </div>
-              <div className="flex justify-between items-center text-[11px] text-slate-400 border-t border-slate-100 pt-1.5 mt-1 font-['JetBrains_Mono',monospace]">
+              <div className="flex justify-between items-center text-[11px] text-slate-600 border-t border-slate-100 pt-1.5 mt-1 font-mono-numbers">
                 <span>Material: ${formatNumber(result.materialCost, 2)}</span>
                 {result.deliveryFee > 0 && <span>Delivery: ${formatNumber(result.deliveryFee, 2)}</span>}
               </div>

@@ -410,7 +410,7 @@ export default function AsphaltCalculator() {
             <Sparkles className="w-3.5 h-3.5 text-amber-500" />
             Standard Asphalt Paving Presets
           </span>
-          <span className="text-xs text-slate-400 hidden sm:inline">Pre-configures thickness, base aggregate & density</span>
+          <span className="text-xs text-slate-600 hidden sm:inline">Pre-configures thickness, base aggregate & density</span>
         </div>
         <div className="flex flex-wrap gap-2">
           {Object.values(ASPHALT_PRESETS).map((p) => {
@@ -1078,7 +1078,7 @@ export default function AsphaltCalculator() {
                     placeholder="e.g. 110.00"
                     className="w-full mt-1.5 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
                   />
-                  <span className="text-[10px] text-slate-400 mt-0.5 block">Plant pickup typically $80–$130/ton</span>
+                  <span className="text-[11px] text-slate-600 mt-0.5 block">Plant pickup typically $80–$130/ton</span>
                 </div>
 
                 <div>
@@ -1109,7 +1109,7 @@ export default function AsphaltCalculator() {
                     placeholder="e.g. 2.50"
                     className="w-full mt-1.5 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg text-slate-800"
                   />
-                  <span className="text-[10px] text-slate-400 mt-0.5 block">Screed laydown & roller passes</span>
+                  <span className="text-[11px] text-slate-600 mt-0.5 block">Screed laydown & roller passes</span>
                 </div>
 
                 <div>
@@ -1323,7 +1323,6 @@ export default function AsphaltCalculator() {
         <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-6">
           {/* Main Hero Card — Total Tonnage */}
           <Card className="p-5 sm:p-6 border-slate-800 bg-gradient-to-br from-slate-900 via-slate-850 to-slate-950 shadow-md rounded-2xl relative overflow-hidden text-white">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
             <div className="relative">
               <div className="flex items-center justify-between">
@@ -1363,68 +1362,68 @@ export default function AsphaltCalculator() {
           <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {/* Card 1: Compacted Volume */}
             <Card className="p-4 border-slate-200 bg-white shadow-xs rounded-xl">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-xs font-semibold flex items-center gap-1">
                   <Layers className="w-3.5 h-3.5 text-emerald-600" />
                   Volume
                 </span>
-                <span className="text-[10px] text-slate-400">Compacted</span>
+                <span className="text-[11px] text-slate-600">Compacted</span>
               </div>
-              <div className="mt-2 text-2xl font-black text-slate-900">
+              <div className="mt-2 text-2xl font-black text-slate-900 font-mono-numbers">
                 {formatNumber(result.compactedVolumeCuYds, 2)}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 cu yds ({formatNumber(result.compactedVolumeCuFt, 1)} ft³)
               </div>
             </Card>
 
             {/* Card 2: Dump Truckloads */}
             <Card className="p-4 border-slate-200 bg-white shadow-xs rounded-xl">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-xs font-semibold flex items-center gap-1">
                   <Truck className="w-3.5 h-3.5 text-amber-600" />
                   Hauling
                 </span>
-                <span className="text-[10px] text-slate-400">{result.truckCapacityTons}t Truck</span>
+                <span className="text-[11px] text-slate-600">{result.truckCapacityTons}t Truck</span>
               </div>
-              <div className="mt-2 text-2xl font-black text-slate-900">
+              <div className="mt-2 text-2xl font-black text-slate-900 font-mono-numbers">
                 {result.truckloadsNeeded}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 Last load: {formatNumber(result.lastTruckloadTons, 1)} tons
               </div>
             </Card>
 
             {/* Card 3: Coverage Rate */}
             <Card className="p-4 border-slate-200 bg-white shadow-xs rounded-xl">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-xs font-semibold flex items-center gap-1">
                   <Ruler className="w-3.5 h-3.5 text-blue-600" />
                   Coverage
                 </span>
-                <span className="text-[10px] text-slate-400">@ {result.averageCompactedThicknessInches.toFixed(1)}"</span>
+                <span className="text-[11px] text-slate-600">@ {result.averageCompactedThicknessInches.toFixed(1)}"</span>
               </div>
-              <div className="mt-2 text-2xl font-black text-slate-900">
+              <div className="mt-2 text-2xl font-black text-slate-900 font-mono-numbers">
                 {formatNumber(result.coverageSqFtPerTon, 1)}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 sq ft / ton ({formatNumber(result.coverageSqYardsPerTon, 1)} sq yd/t)
               </div>
             </Card>
 
             {/* Card 4: Estimated Budget */}
             <Card className="p-4 border-slate-200 bg-white shadow-xs rounded-xl">
-              <div className="flex items-center justify-between text-slate-500">
+              <div className="flex items-center justify-between text-slate-600">
                 <span className="text-xs font-semibold flex items-center gap-1">
                   <DollarSign className="w-3.5 h-3.5 text-emerald-600" />
                   Estimated Cost
                 </span>
-                <span className="text-[10px] text-slate-400">{result.hasCostData ? 'Itemized' : 'Optional'}</span>
+                <span className="text-[11px] text-slate-600">{result.hasCostData ? 'Itemized' : 'Optional'}</span>
               </div>
-              <div className="mt-2 text-2xl font-black text-slate-900">
+              <div className="mt-2 text-2xl font-black text-slate-900 font-mono-numbers">
                 {result.hasCostData ? `$${formatNumber(result.grandTotal, 0)}` : '—'}
               </div>
-              <div className="text-[11px] text-slate-500 mt-0.5">
+              <div className="text-[11px] text-slate-600 mt-0.5">
                 {result.costPerSqFt > 0 ? `$${formatNumber(result.costPerSqFt, 2)}/sq ft` : 'Add rates in Quote tab'}
               </div>
             </Card>
@@ -1434,17 +1433,17 @@ export default function AsphaltCalculator() {
           <Card className="p-4 border-slate-200 bg-white shadow-xs rounded-xl space-y-2">
             <div className="flex items-center justify-between text-xs font-semibold text-slate-800">
               <span>Tonnage Sensitivity Range</span>
-              <span className="text-slate-500 text-[11px]">ASTM/FHWA Mix Bounds</span>
+              <span className="text-slate-600 text-[11px]">ASTM/FHWA Mix Bounds</span>
             </div>
             <div className="flex items-center justify-between text-xs text-slate-600 pt-1">
               <span>Min ({result.activeMaterial.densityRangeLbPerCuFt[0]} lb/ft³):</span>
-              <span className="font-bold">{formatNumber(result.densityRangeMinTons, 2)} tons</span>
+              <span className="font-bold font-mono-numbers">{formatNumber(result.densityRangeMinTons, 2)} tons</span>
             </div>
             <div className="flex items-center justify-between text-xs text-slate-600">
               <span>Max ({result.activeMaterial.densityRangeLbPerCuFt[1]} lb/ft³):</span>
-              <span className="font-bold">{formatNumber(result.densityRangeMaxTons, 2)} tons</span>
+              <span className="font-bold font-mono-numbers">{formatNumber(result.densityRangeMaxTons, 2)} tons</span>
             </div>
-            <p className="text-[10px] text-slate-400 pt-0.5">
+            <p className="text-[11px] text-slate-600 pt-0.5">
               Reflects aggregate mineral differences (limestone vs granite vs basalt) across local quarry suppliers.
             </p>
           </Card>

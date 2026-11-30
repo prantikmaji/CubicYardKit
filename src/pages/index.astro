@@ -7,7 +7,7 @@ import { KEYWORD_MAP } from '../data/keyword-map';
 const seo = {
   title: 'Cubic Yard Calculator | Calculate Cubic Yards | CubicYardKit',
   description:
-    'Calculate cubic yards, tonnage, and bags from length, width, and depth. Complete trade reference with material densities, formulas, compaction rates, and hauling specs.',
+    'Calculate cubic yards, tonnage, and bags from length, width, and depth. Trade-accurate volume estimator for gravel, concrete, dirt, and landscaping.',
   canonicalUrl: 'https://cubicyardkit.com/',
 };
 
@@ -100,6 +100,28 @@ const toolCards = [
     iconColor: 'text-blue-600',
   },
   {
+    href: '/concrete-slab-cost-calculator/',
+    title: 'Concrete Slab Cost',
+    badge: 'Full Budget',
+    desc: 'Estimate ready-mix yards, 80-lb bags, rebar, formwork, pump, and finishing labor in one itemized slab budget.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />`,
+    accentColor: 'border-t-emerald-400 hover:border-emerald-600',
+    hoverText: 'group-hover:text-emerald-700',
+    iconBg: 'bg-emerald-50',
+    iconColor: 'text-emerald-700',
+  },
+  {
+    href: '/concrete-driveway-cost-calculator/',
+    title: 'Concrete Driveway Cost',
+    badge: 'New & Replace',
+    desc: 'Estimate driveway yardage, tear-out demolition, gravel base, rebar reinforcement, and finishing labor costs.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 19H5l3-14h8l3 14zM12 5v14" />`,
+    accentColor: 'border-t-amber-400 hover:border-amber-600',
+    hoverText: 'group-hover:text-amber-700',
+    iconBg: 'bg-amber-50',
+    iconColor: 'text-amber-700',
+  },
+  {
     href: '/concrete-block-calculator/',
     title: 'Concrete Block Walls',
     badge: 'CMU & Mortar',
@@ -111,15 +133,81 @@ const toolCards = [
     iconColor: 'text-slate-600',
   },
   {
+    href: '/brick-calculator/',
+    title: 'Brick & Mortar',
+    badge: 'Bricks & Cement',
+    desc: 'Calculate wall brick counts (US, UK, AU, Indian presets), mortar volume, cement bags, sand, and opening deductions.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7h18v10H3V7zm0 5h18M9 7v5m6 0v5" />`,
+    accentColor: 'border-t-rose-400 hover:border-rose-600',
+    hoverText: 'group-hover:text-rose-700',
+    iconBg: 'bg-rose-50',
+    iconColor: 'text-rose-700',
+  },
+  {
+    href: '/sand-calculator/',
+    title: 'Sand & Bedding',
+    badge: 'Tons & Bags',
+    desc: 'Calculate sand cubic yards, tons, metric tonnes, and 50-lb bags for paver beds, sandboxes, pools, and leveling.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h14M5 20h14M7 4c0 4 5 7 5 7s5-3 5-7M7 20c0-4 5-7 5-7s5 3 5 7" />`,
+    accentColor: 'border-t-amber-300 hover:border-amber-500',
+    hoverText: 'group-hover:text-amber-700',
+    iconBg: 'bg-amber-50',
+    iconColor: 'text-amber-700',
+  },
+  {
+    href: '/asphalt-calculator/',
+    title: 'Asphalt & Millings',
+    badge: 'Tonnage & Loads',
+    desc: 'Estimate hot mix asphalt (HMA), recycled millings (RAP) tonnage, loose depth, dump truckloads, and cost quotes.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19L8 5m8 14l4-14M12 5v3m0 6v3" />`,
+    accentColor: 'border-t-slate-500 hover:border-slate-700',
+    hoverText: 'group-hover:text-slate-800',
+    iconBg: 'bg-slate-100',
+    iconColor: 'text-slate-700',
+  },
+  {
+    href: '/paver-calculator/',
+    title: 'Paver & Patio Takeoff',
+    badge: 'Pavers & Base',
+    desc: 'Calculate paver piece counts, pallets, base aggregate tons, ASTM C33 bedding sand, poly sand, and edging.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4h8v8H3V4zm10 0h8v6h-8V4zm0 8h8v8h-8v-8zM3 14h8v6H3v-6z" />`,
+    accentColor: 'border-t-emerald-500 hover:border-emerald-600',
+    hoverText: 'group-hover:text-emerald-700',
+    iconBg: 'bg-emerald-50',
+    iconColor: 'text-emerald-700',
+  },
+  {
+    href: '/rebar-calculator/',
+    title: 'Rebar & BBS Takeoff',
+    badge: 'Weight & Grids',
+    desc: 'Calculate ASTM A615, IS 1786, and EN 10080 bar weights, slab grid spacing, stock bars, and preliminary schedules.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16" />`,
+    accentColor: 'border-t-sky-500 hover:border-sky-600',
+    hoverText: 'group-hover:text-sky-700',
+    iconBg: 'bg-sky-50',
+    iconColor: 'text-sky-700',
+  },
+  {
     href: '/planner/',
     title: 'Project Material Planner',
-    badge: 'Multi-Material Bill',
+    badge: 'Multi-Material BOM',
     desc: 'Estimate complete multi-layer paver patios with sub-base stone, bedding sand, edge restraints, and printable BOM.',
     icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />`,
     accentColor: 'border-t-emerald-500 hover:border-emerald-600',
     hoverText: 'group-hover:text-emerald-700',
     iconBg: 'bg-emerald-50',
     iconColor: 'text-emerald-700',
+  },
+  {
+    href: '/quote-comparison/',
+    title: 'Supplier Quote Comparison',
+    badge: 'Compare Bids',
+    desc: 'Normalize competing supplier bids across bulk cubic yards, short tons, and bags including delivery charges.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 6h18M3 12h12m-12 6h18" />`,
+    accentColor: 'border-t-slate-400 hover:border-emerald-600',
+    hoverText: 'group-hover:text-emerald-700',
+    iconBg: 'bg-slate-100',
+    iconColor: 'text-slate-700',
   },
 ];
 ---
@@ -137,36 +225,33 @@ const toolCards = [
       <SavedProjectsIsland client:load />
     </div>
 
-    <!-- Hero Banner — High contrast dark slate with emerald aura -->
-    <div class="relative overflow-hidden rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 lg:py-10 mb-8 sm:mb-10 text-white shadow-md">
-      <div class="absolute -top-12 -right-12 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <div class="relative flex flex-wrap items-end justify-between gap-6 lg:gap-8">
+    <!-- Hero Banner -->
+    <div class="rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 lg:py-10 mb-8 sm:mb-10 text-white shadow-md">
+      <div class="flex flex-wrap items-end justify-between gap-6 lg:gap-8">
         <div class="max-w-2xl">
-          <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-bold text-emerald-300 mb-3.5 sm:mb-4 shadow-xs">
-            <span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse shadow-[0_0_8px_#34d399]"></span>
-            Trade Estimating Platform · ASTM Bulk Densities · Zero Assumptions
+          <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-semibold text-emerald-300 mb-3.5 sm:mb-4">
+            Published ASTM &amp; ACI Material References · Clear Unit Conversions
           </div>
 
           <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] mb-2.5 sm:mb-3">
             Cubic Yard<br class="hidden sm:block" /> Calculator
           </h1>
           <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
-            Calculate exact cubic yards, scale weight tonnage, and bag counts from length, width, and depth. Built to professional engineering standards for earthwork contractors, landscapers, and builders across the United States.
+            Calculate cubic yards, scale weight tonnage, and bag counts from length, width, and depth using published US and metric material references.
           </p>
         </div>
 
         <!-- Trust indicators -->
         <div class="flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
           {[
-            { val: '27', unit: 'cu ft / yd³', label: 'ASTM Standard' },
-            { val: '14+', unit: 'materials', label: 'Verified Densities' },
-            { val: '6', unit: 'calculators', label: 'Trade Tools' },
+            { val: '27', unit: 'cu ft / yd³', label: 'Exact Volume' },
+            { val: '10+', unit: 'materials', label: 'Reference Densities' },
+            { val: '14', unit: 'calculators', label: 'Material Tools' },
           ].map(stat => (
             <div class="flex-1 sm:flex-initial bg-slate-800/90 border border-slate-700/80 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-center min-w-[75px] sm:min-w-[90px] shadow-xs">
               <div class="text-base sm:text-lg font-black text-white font-mono">{stat.val}</div>
-              <div class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider">{stat.unit}</div>
-              <div class="text-[10px] text-slate-300 font-medium mt-0.5">{stat.label}</div>
+              <div class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">{stat.unit}</div>
+              <div class="text-[11px] text-slate-300 font-medium mt-0.5">{stat.label}</div>
             </div>
           ))}
         </div>
@@ -182,8 +267,8 @@ const toolCards = [
     <div class="mb-16">
       <div class="flex items-center justify-between mb-5">
         <div>
-          <h2 class="text-xl font-bold text-slate-900">Specialized Material Calculators</h2>
-          <p class="text-xs text-slate-500 mt-0.5">Need certified quarry aggregate weights, CMU wall schedules, or bagged ready-mix counts? Select a specialized tool:</p>
+          <h2 class="text-xl font-bold text-slate-900">All Material &amp; Cost Calculators</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Select a specialized calculator for quarry tonnage, slab budgets, rebar schedules, or multi-layer projects:</p>
         </div>
       </div>
 
@@ -212,7 +297,7 @@ const toolCards = [
 
     <!-- Quick Navigation Anchor Strip -->
     <div class="bg-white border border-slate-200 rounded-xl p-3.5 mb-12 shadow-2xs overflow-x-auto text-xs font-semibold text-slate-600 flex items-center gap-2 whitespace-nowrap">
-      <span class="text-slate-400 font-bold uppercase tracking-wider text-[10px] mr-1">Contents:</span>
+      <span class="text-slate-600 font-bold uppercase tracking-wider text-[11px] mr-1">Contents:</span>
       <a href="#geometry" class="px-2.5 py-1 rounded-md hover:bg-slate-100 hover:text-slate-900 transition-colors">1. Geometry & Formula</a>
       <span class="text-slate-300">·</span>
       <a href="#irregular-shapes" class="px-2.5 py-1 rounded-md hover:bg-slate-100 hover:text-slate-900 transition-colors">2. Irregular Footprints</a>
@@ -509,7 +594,7 @@ const toolCards = [
       <!-- SECTION 4: Bank Yards vs. Loose Yards vs. Compacted Yards -->
       <section id="geotechnical" class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5 scroll-mt-20">
         <div class="border-b border-slate-100 pb-4">
-          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Geotechnical Earthwork</span>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">Earthwork Volume States</span>
           <h2 class="text-2xl font-black text-slate-900 mt-2">Bank Yards vs. Loose Yards vs. Compacted Yards (Swell Mechanics)</h2>
         </div>
 

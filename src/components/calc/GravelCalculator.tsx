@@ -295,7 +295,7 @@ export default function GravelCalculator() {
                     {p.label}
                   </button>
                 ))}
-                <span className="text-[10px] text-slate-400 self-center ml-1">or enter custom →</span>
+                <span className="text-[11px] text-slate-600 self-center ml-1">or enter custom →</span>
               </div>
 
               <div className="flex rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden focus-within:ring-2 focus-within:ring-emerald-600 focus-within:border-emerald-600">
@@ -425,8 +425,6 @@ export default function GravelCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card with emerald glow */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -439,13 +437,13 @@ export default function GravelCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.totalTons, 2)}
                 </span>
-                <span className="text-lg sm:text-xl font-semibold text-slate-400">US Tons</span>
+                <span className="text-lg sm:text-xl font-semibold text-slate-500">US Tons</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Bulk Volume: <strong className="text-slate-800">{formatNumber(result.wasteAdjustedCubicYards, 2)} yd³</strong> ({formatNumber(result.totalPounds, 0)} lbs @ {selectedMatObj?.name || 'Gravel'})
               </p>
             </div>
@@ -454,41 +452,41 @@ export default function GravelCalculator() {
           {/* Logistics Bento Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.bagsNeeded, 0)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">50-lb Bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">50-lb Bags</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-lg font-bold text-slate-900 tabular-nums">
                 {result.estimatedTriAxleTruckloads}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">hauls</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Tri-Axle (14T)</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">hauls</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Tri-Axle (14T)</div>
             </div>
-            <div className="bg-emerald-600 rounded-xl p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-lg font-bold text-white tabular-nums">
+            <div className="bg-emerald-700 rounded-xl p-3 text-center">
+              <div className="font-mono-numbers text-lg font-bold text-white tabular-nums">
                 {formatNumber(result.areaSqFt, 0)}
               </div>
-              <div className="text-[10px] text-emerald-100 mt-0.5 font-medium">sq ft</div>
-              <div className="text-[9px] text-emerald-200 mt-0.5 uppercase tracking-wider">Surface Area</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 font-medium">sq ft</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 uppercase tracking-wider font-medium">Surface Area</div>
             </div>
           </div>
 
           {/* Total Cost Display (if calculated) */}
           {result.totalCost > 0 && (
             <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-2xs space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Estimated Material & Freight Cost
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">$</span>
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-emerald-700">
+                <span className="text-sm font-bold text-slate-500">$</span>
+                <span className="font-mono-numbers text-2xl font-bold text-emerald-700">
                   {formatNumber(result.totalCost, 2)}
                 </span>
               </div>
-              <div className="flex justify-between items-center text-[11px] text-slate-400 border-t border-slate-100 pt-1.5 mt-1 font-['JetBrains_Mono',monospace]">
+              <div className="flex justify-between items-center text-[11px] text-slate-600 border-t border-slate-100 pt-1.5 mt-1 font-mono-numbers">
                 <span>Material: ${formatNumber(result.materialCost, 2)}</span>
                 {result.deliveryFee > 0 && <span>Delivery: ${formatNumber(result.deliveryFee, 2)}</span>}
               </div>

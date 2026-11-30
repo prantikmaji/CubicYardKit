@@ -283,7 +283,7 @@ export default function CubicYardCalculator() {
                     {p.label}
                   </button>
                 ))}
-                <span className="text-[10px] text-slate-400 self-center ml-1">or enter custom →</span>
+                <span className="text-[11px] text-slate-600 self-center ml-1">or enter custom →</span>
               </div>
 
               <div className="flex rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden focus-within:ring-2 focus-within:ring-emerald-600 focus-within:border-emerald-600 transition-shadow">
@@ -362,7 +362,7 @@ export default function CubicYardCalculator() {
                 Price per Cubic Yard (Optional)
               </Label>
               <div className="relative rounded-lg shadow-2xs border border-slate-300 focus-within:ring-1 focus-within:ring-emerald-600">
-                <span className="absolute left-3 top-2 text-xs text-slate-400 font-bold">$</span>
+                <span className="absolute left-3 top-2 text-xs text-slate-600 font-bold">$</span>
                 <input
                   type="number"
                   min="0"
@@ -411,8 +411,6 @@ export default function CubicYardCalculator() {
           {/* Hero Result Card — emerald glow */}
           <div className="relative overflow-hidden rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50 via-white to-emerald-50/40 p-5 sm:p-6 result-hero-card">
             {/* Decorative blur orb */}
-            <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -425,14 +423,14 @@ export default function CubicYardCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.wasteAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-lg sm:text-xl font-semibold text-slate-400">yd³</span>
+                <span className="text-lg sm:text-xl font-semibold text-slate-500">yd³</span>
               </div>
 
               {wastePercent > 0 && (
-                <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+                <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                   Net {formatNumber(result.cubicYards, 2)} yd³ + {formatNumber(result.wasteAdjustedCubicYards - result.cubicYards, 2)} yd³ allowance
                 </p>
               )}
@@ -442,41 +440,41 @@ export default function CubicYardCalculator() {
           {/* Metric Bento Grid — 3 stat cards */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.wasteAdjustedCubicFeet, 1)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">cu ft</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Cubic Feet</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">cu ft</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Cubic Feet</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-lg font-bold text-slate-900 tabular-nums">
                 {formatNumber(result.wasteAdjustedCubicMeters, 2)}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">m³</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">Cubic Meters</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">m³</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">Cubic Meters</div>
             </div>
-            <div className="bg-emerald-600 rounded-xl p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-lg font-bold text-white tabular-nums">
+            <div className="bg-emerald-700 rounded-xl p-3 text-center">
+              <div className="font-mono-numbers text-lg font-bold text-white tabular-nums">
                 {formatNumber(result.areaSqFt, 0)}
               </div>
-              <div className="text-[10px] text-emerald-100 mt-0.5 font-medium">sq ft</div>
-              <div className="text-[9px] text-emerald-200 mt-0.5 uppercase tracking-wider">Area</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 font-medium">sq ft</div>
+              <div className="text-[11px] text-emerald-50 mt-0.5 uppercase tracking-wider font-medium">Area</div>
             </div>
           </div>
 
           {/* Material Weight Card (conditional) */}
           {activeMaterial && estimatedTons !== null && (
             <div className="bg-white rounded-xl p-4 border border-slate-200 shadow-2xs">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                 Estimated Weight: {activeMaterial.name}
               </div>
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-slate-900">
+                <span className="font-mono-numbers text-2xl font-bold text-slate-900">
                   {formatNumber(estimatedTons, 2)}
                 </span>
-                <span className="text-sm font-semibold text-slate-500">tons</span>
+                <span className="text-sm font-semibold text-slate-600">tons</span>
               </div>
-              <div className="text-[11px] text-slate-400 mt-1 font-['JetBrains_Mono',monospace]">
+              <div className="text-[11px] text-slate-600 mt-1 font-mono-numbers">
                 ≈ {formatNumber(estimatedTons * 2000, 0)} lbs @ {activeMaterial.lbs} lbs/yd³
               </div>
             </div>
@@ -485,16 +483,16 @@ export default function CubicYardCalculator() {
           {/* Cost Card (conditional) */}
           {cost !== null && (
             <div className="bg-white rounded-xl p-4 border border-emerald-200 shadow-2xs">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">
                 Estimated Material Cost
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">$</span>
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-emerald-700">
+                <span className="text-sm font-bold text-slate-500">$</span>
+                <span className="font-mono-numbers text-2xl font-bold text-emerald-700">
                   {formatNumber(cost, 2)}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400 mt-1">
+              <div className="text-[11px] text-slate-600 mt-1 font-mono-numbers">
                 {formatNumber(result.wasteAdjustedCubicYards, 2)} yd³ × ${typeof unitPrice === 'number' ? unitPrice.toFixed(2) : '0.00'}/yd³
               </div>
             </div>

@@ -214,7 +214,7 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     canonicalUrl: `${SITE_ORIGIN}/concrete-driveway-cost-calculator/`,
     title: 'Concrete Driveway Cost Calculator | Installed Cost, Volume & Full Budget | CubicYardKit',
     metaDescription:
-      'Estimate concrete driveway cost per square foot, cubic yards, and full project budget for new installation, replacement, and extension. Free driveway cost calculator.',
+      'Estimate concrete driveway cost per square foot, cubic yards, and full project budget for new installs, replacements, and extensions.',
     h1: 'Concrete Driveway Cost Calculator',
     primaryKeyword: {
       keyword: 'concrete driveway cost calculator',
@@ -240,7 +240,7 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     canonicalUrl: `${SITE_ORIGIN}/brick-calculator/`,
     title: 'Brick Calculator | Brick Quantity, Mortar & Cost Estimator | CubicYardKit',
     metaDescription:
-      'Calculate how many bricks, mortar volume, cement bags, and sand you need for walls, facades, and pillars. US, UK, AU, and Indian standards with opening deductions.',
+      'Calculate bricks, mortar bags, cement, and sand for walls, facades, and pillars across US, UK, AU, and Indian sizes with opening deductions.',
     h1: 'Brick Calculator',
     primaryKeyword: {
       keyword: 'brick calculator',
@@ -265,7 +265,7 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     canonicalUrl: `${SITE_ORIGIN}/sand-calculator/`,
     title: 'Sand Calculator | Volume, Weight, Bags & Cost Estimator | CubicYardKit',
     metaDescription:
-      'Calculate sand quantity in cubic yards, tons, metric tonnes, and 50-lb bags. Covers paver bedding, play sand, masonry mortar, pool bases, and lawn leveling with ASTM densities.',
+      'Calculate sand volume, tons, metric tonnes, and 50-lb bags for paver bedding, play sand, masonry mortar, and leveling using verified ASTM densities.',
     h1: 'Sand Calculator',
     primaryKeyword: {
       keyword: 'sand calculator',
@@ -291,7 +291,7 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     canonicalUrl: `${SITE_ORIGIN}/asphalt-calculator/`,
     title: 'Asphalt Calculator | Tonnage, Millings & Driveway Cost Estimator | CubicYardKit',
     metaDescription:
-      'Calculate asphalt tonnage, cubic yards, and dump truckloads for driveways, parking lots, and roads. Includes hot mix asphalt (HMA), recycled millings (RAP), and cost estimation.',
+      'Calculate asphalt tonnage, cubic yards, and truckloads for driveways and lots. Includes hot mix asphalt (HMA), recycled millings (RAP), and cost quotes.',
     h1: 'Asphalt Calculator',
     primaryKeyword: {
       keyword: 'asphalt calculator',
@@ -318,7 +318,7 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     canonicalUrl: `${SITE_ORIGIN}/paver-calculator/`,
     title: 'Paver Calculator | Paver Count, Base, Sand & Cost Estimator | CubicYardKit',
     metaDescription:
-      'Calculate how many pavers you need for a patio, walkway, or driveway. Includes crushed base aggregate, bedding sand, polymeric joint sand, edging, and project costs.',
+      'Calculate pavers, pallets, crushed stone base tons, ASTM C33 bedding sand, polymeric joint sand, edging, and project costs for patios and driveways.',
     h1: 'Paver Calculator',
     primaryKeyword: {
       keyword: 'paver calculator',
@@ -340,6 +340,30 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     searchIntent:
       'Turn paved project dimensions into a comprehensive bill of materials: paver count, pallet rounding, base aggregate tons, bedding sand, polymeric joint sand, and installation costs.',
     launchPriority: 14,
+    status: 'active' as const,
+  },
+  rebar: {
+    path: '/rebar-calculator/',
+    canonicalUrl: `${SITE_ORIGIN}/rebar-calculator/`,
+    title: 'Rebar Calculator | Weight, Spacing, Quantity & BBS | CubicYardKit',
+    metaDescription:
+      'Calculate rebar weight, bar counts, spacing, stock bars, and preliminary Bar Bending Schedules (BBS) for concrete slabs, footings, beams, and walls.',
+    h1: 'Rebar Calculator',
+    primaryKeyword: {
+      keyword: 'rebar calculator',
+      volume: 0,
+      kd: 0,
+      cpc: 0,
+    },
+    secondaryKeywords: [
+      { keyword: 'rebar weight calculator', volume: 0, kd: 0, cpc: 0 },
+      { keyword: 'rebar spacing calculator', volume: 0, kd: 0, cpc: 0 },
+      { keyword: 'rebar quantity calculator', volume: 0, kd: 0, cpc: 0 },
+      { keyword: 'bar bending schedule calculator', volume: 0, kd: 0, cpc: 0 },
+    ],
+    searchIntent:
+      'Convert structural drawing specifications into preliminary rebar quantity take-offs: linear footage, nominal steel weights, equalized slab grid spacing, stock bars, and BBS exports.',
+    launchPriority: 15,
     status: 'active' as const,
   },
   quoteComparison: {

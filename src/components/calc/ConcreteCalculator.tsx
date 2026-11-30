@@ -328,7 +328,7 @@ export default function ConcreteCalculator() {
                       {t}"
                     </button>
                   ))}
-                  <span className="text-[10px] text-slate-400 self-center ml-1">or custom →</span>
+                  <span className="text-[11px] text-slate-600 self-center ml-1">or custom →</span>
                 </div>
 
                 <div className="flex rounded-lg border border-slate-300 bg-white shadow-2xs overflow-hidden focus-within:ring-2 focus-within:ring-blue-600 focus-within:border-blue-600">
@@ -449,8 +449,6 @@ export default function ConcreteCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Result Card with blue/slate industrial glow */}
           <div className="relative overflow-hidden rounded-2xl border border-blue-200/80 bg-gradient-to-br from-blue-50/60 via-white to-blue-50/30 p-5 sm:p-6 result-hero-card">
-            <div className="absolute top-0 right-0 w-40 h-40 bg-blue-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
-            <div className="absolute bottom-0 left-0 w-28 h-28 bg-emerald-300/10 rounded-full translate-y-8 -translate-x-8 blur-2xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -463,13 +461,13 @@ export default function ConcreteCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-['JetBrains_Mono',monospace] text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-bold text-slate-900 tabular-nums tracking-tight leading-none">
                   {formatNumber(result.wasteAdjustedCubicYards, 2)}
                 </span>
-                <span className="text-xl font-semibold text-slate-400">yd³</span>
+                <span className="text-xl font-semibold text-slate-500">yd³</span>
               </div>
 
-              <p className="text-xs text-slate-500 mt-2 font-['JetBrains_Mono',monospace]">
+              <p className="text-xs text-slate-600 mt-2 font-mono-numbers">
                 Net pour: <strong className="text-slate-800">{formatNumber(result.cubicYards, 2)} yd³</strong> ({formatNumber(result.wasteAdjustedCubicFeet, 1)} ft³)
               </p>
             </div>
@@ -478,25 +476,25 @@ export default function ConcreteCalculator() {
           {/* Bag Counts Bento Grid */}
           <div className="grid grid-cols-3 gap-2 sm:gap-3">
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.bags80lb}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">80-lb Mix</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">80-lb Mix</div>
             </div>
             <div className="bg-slate-100 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-slate-900 tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-slate-900 tabular-nums">
                 {result.bags60lb}
               </div>
-              <div className="text-[10px] text-slate-500 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-slate-400 mt-0.5 uppercase tracking-wider">60-lb Mix</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-slate-600 mt-0.5 uppercase tracking-wider font-medium">60-lb Mix</div>
             </div>
             <div className="bg-blue-600 rounded-xl p-2.5 sm:p-3 text-center">
-              <div className="font-['JetBrains_Mono',monospace] text-base sm:text-lg font-bold text-white tabular-nums">
+              <div className="font-mono-numbers text-base sm:text-lg font-bold text-white tabular-nums">
                 {result.bags50lb}
               </div>
-              <div className="text-[10px] text-blue-100 mt-0.5 font-medium">bags</div>
-              <div className="text-[9px] text-blue-200 mt-0.5 uppercase tracking-wider">50-lb Fast-Set</div>
+              <div className="text-[11px] text-blue-50 mt-0.5 font-medium">bags</div>
+              <div className="text-[11px] text-blue-50 mt-0.5 uppercase tracking-wider font-medium">50-lb Fast-Set</div>
             </div>
           </div>
 
@@ -522,16 +520,16 @@ export default function ConcreteCalculator() {
           {/* Cost Summary (if applicable) */}
           {result.totalCost > 0 && (
             <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-blue-200 shadow-2xs space-y-2">
-              <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
+              <div className="text-xs font-bold uppercase tracking-wider text-slate-600">
                 Estimated Ready-Mix Cost
               </div>
               <div className="flex items-baseline gap-1">
-                <span className="text-sm font-bold text-slate-400">$</span>
-                <span className="font-['JetBrains_Mono',monospace] text-2xl font-bold text-blue-800">
+                <span className="text-sm font-bold text-slate-500">$</span>
+                <span className="font-mono-numbers text-2xl font-bold text-blue-800">
                   {formatNumber(result.totalCost, 2)}
                 </span>
               </div>
-              <div className="text-[11px] text-slate-400 border-t border-slate-100 pt-1.5 mt-1 font-['JetBrains_Mono',monospace]">
+              <div className="text-[11px] text-slate-600 border-t border-slate-100 pt-1.5 mt-1 font-mono-numbers">
                 {formatNumber(result.wasteAdjustedCubicYards, 2)} yd³ @ ${typeof pricePerCubicYard === 'number' ? pricePerCubicYard.toFixed(2) : '0.00'}/yd³
               </div>
             </div>

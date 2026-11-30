@@ -328,15 +328,15 @@ export default function BrickCalculator() {
             }}
             className="text-xs font-bold bg-white text-slate-900 border border-slate-300 rounded-lg px-3 py-1.5 shadow-2xs focus:outline-none focus:ring-2 focus:ring-rose-500 cursor-pointer"
           >
-            <option value="us-modular">🇺🇸 US Modular (7⅝ × 3⅝ × 2¼ in) · ASTM C216</option>
-            <option value="us-standard">🇺🇸 US Standard / Common (8 × 3¾ × 2¼ in)</option>
-            <option value="us-king">🇺🇸 US King Size (9⅝ × 2⅝ × 2⅝ in)</option>
-            <option value="us-queen">🇺🇸 US Queen Size (7⅝ × 2¾ × 2¾ in)</option>
-            <option value="uk-standard">🇬🇧 UK Standard (215 × 102.5 × 65 mm) · BS EN 771</option>
-            <option value="au-standard">🇦🇺 Australian Standard (230 × 110 × 76 mm) · AS 4455</option>
-            <option value="in-modular">🇮🇳 Indian Modular (190 × 90 × 90 mm) · IS 1077</option>
-            <option value="in-traditional">🇮🇳 Indian Traditional (9 × 4.5 × 3 in) · IS 2212</option>
-            <option value="custom">⚙️ Custom Brick Dimensions...</option>
+            <option value="us-modular">US Modular (7-5/8 × 3-5/8 × 2-1/4 in) · ASTM C216</option>
+            <option value="us-standard">US Standard / Common (8 × 3-3/4 × 2-1/4 in)</option>
+            <option value="us-king">US King Size (9-5/8 × 2-5/8 × 2-5/8 in)</option>
+            <option value="us-queen">US Queen Size (7-5/8 × 2-3/4 × 2-3/4 in)</option>
+            <option value="uk-standard">UK Standard (215 × 102.5 × 65 mm) · BS EN 771</option>
+            <option value="au-standard">AU Standard (230 × 110 × 76 mm) · AS 4455</option>
+            <option value="in-modular">IN Modular (190 × 90 × 90 mm) · IS 1077</option>
+            <option value="in-traditional">IN Traditional (9 × 4.5 × 3 in) · IS 2212</option>
+            <option value="custom">Custom Brick Dimensions...</option>
           </select>
         </div>
 
@@ -876,7 +876,6 @@ export default function BrickCalculator() {
         <div className="lg:col-span-7 flex flex-col gap-4 lg:sticky lg:top-24 lg:self-start">
           {/* Hero Brick Order Card */}
           <div className="relative overflow-hidden rounded-2xl border border-rose-300/80 bg-gradient-to-br from-rose-50/70 via-white to-rose-50/30 p-5 sm:p-6 shadow-2xs">
-            <div className="absolute top-0 right-0 w-44 h-44 bg-rose-400/15 rounded-full -translate-y-12 translate-x-12 blur-3xl pointer-events-none" />
 
             <div className="relative">
               <div className="flex items-center justify-between mb-3">
@@ -889,13 +888,13 @@ export default function BrickCalculator() {
               </div>
 
               <div className="flex items-baseline gap-2">
-                <span className="font-mono text-4xl sm:text-5xl font-black text-slate-900 tabular-nums tracking-tight leading-none">
+                <span className="font-mono-numbers text-4xl sm:text-5xl font-black text-slate-900 tabular-nums tracking-tight leading-none">
                   {result.orderBricks.toLocaleString()}
                 </span>
-                <span className="text-xl font-bold text-slate-400">bricks</span>
+                <span className="text-xl font-bold text-slate-500">bricks</span>
               </div>
 
-              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-xs text-slate-600 font-mono">
+              <div className="flex flex-wrap gap-x-4 gap-y-1 mt-2.5 text-xs text-slate-600 font-mono-numbers">
                 <span>
                   Net wall count: <strong className="text-slate-800">{result.theoreticalBricks.toLocaleString()}</strong>
                 </span>
@@ -910,27 +909,27 @@ export default function BrickCalculator() {
           {/* Area & Wythe Metrics Bento */}
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-0.5">
                 Net Wall Surface Area
               </span>
-              <div className="font-mono text-xl font-bold text-slate-900">
-                {formatNumber(result.totalNetAreaSqFt, 1)} <span className="text-xs font-normal text-slate-500">sq ft</span>
+              <div className="font-mono-numbers text-xl font-bold text-slate-900">
+                {formatNumber(result.totalNetAreaSqFt, 1)} <span className="text-xs font-normal text-slate-600">sq ft</span>
               </div>
               {result.totalOpeningsAreaSqFt > 0 && (
-                <div className="text-[10px] text-slate-400 mt-1">
+                <div className="text-[11px] text-slate-600 mt-1">
                   Deducted {formatNumber(result.totalOpeningsAreaSqFt, 1)} sq ft openings
                 </div>
               )}
             </div>
 
             <div className="bg-white p-3.5 rounded-xl border border-slate-200 shadow-2xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block mb-0.5">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600 block mb-0.5">
                 Masonry Wall Volume
               </span>
-              <div className="font-mono text-xl font-bold text-slate-900">
-                {formatNumber(result.totalMasonryVolumeCuYd, 2)} <span className="text-xs font-normal text-slate-500">yd³</span>
+              <div className="font-mono-numbers text-xl font-bold text-slate-900">
+                {formatNumber(result.totalMasonryVolumeCuYd, 2)} <span className="text-xs font-normal text-slate-600">yd³</span>
               </div>
-              <div className="text-[10px] text-slate-400 mt-1">
+              <div className="text-[11px] text-slate-600 mt-1">
                 {formatNumber(result.totalMasonryVolumeCuFt, 1)} cubic feet
               </div>
             </div>
@@ -983,25 +982,25 @@ export default function BrickCalculator() {
 
             <div className="grid grid-cols-2 gap-3 text-center">
               <div className="bg-rose-50/70 rounded-lg p-2.5 border border-rose-200">
-                <div className="text-[10px] text-rose-900 font-bold uppercase tracking-wider">
+                <div className="text-[11px] text-rose-900 font-bold uppercase tracking-wider">
                   Pre-Mixed Mortar (Option A)
                 </div>
-                <div className="font-mono text-xl font-black text-rose-950 mt-0.5">
+                <div className="font-mono-numbers text-xl font-black text-rose-950 mt-0.5">
                   {result.premixMortarBags80lb}{' '}
                   <span className="text-xs font-normal text-rose-800">bags (80-lb)</span>
                 </div>
-                <div className="text-[9px] text-rose-700 mt-0.5">Quikrete / Sakrete Type N or S</div>
+                <div className="text-[11px] text-rose-800 mt-0.5">Quikrete / Sakrete Type N or S</div>
               </div>
 
               <div className="bg-slate-50 rounded-lg p-2.5 border border-slate-200">
-                <div className="text-[10px] text-slate-700 font-bold uppercase tracking-wider">
+                <div className="text-[11px] text-slate-700 font-bold uppercase tracking-wider">
                   Bulk Cement & Sand (Option B)
                 </div>
-                <div className="font-mono text-sm font-bold text-slate-900 mt-1">
-                  {result.cementBags94lb} bags <span className="text-[10px] text-slate-500 font-normal">cement</span>
+                <div className="font-mono-numbers text-sm font-bold text-slate-900 mt-1">
+                  {result.cementBags94lb} bags <span className="text-[11px] text-slate-600 font-normal">cement</span>
                 </div>
-                <div className="font-mono text-sm font-bold text-slate-900">
-                  {formatNumber(result.sandWeightTons, 2)} tons <span className="text-[10px] text-slate-500 font-normal">({formatNumber(result.sandVolumeCuYd, 2)} yd³ sand)</span>
+                <div className="font-mono-numbers text-sm font-bold text-slate-900">
+                  {formatNumber(result.sandWeightTons, 2)} tons <span className="text-[11px] text-slate-600 font-normal">({formatNumber(result.sandVolumeCuYd, 2)} yd³ sand)</span>
                 </div>
               </div>
             </div>
@@ -1023,12 +1022,12 @@ export default function BrickCalculator() {
             <div className="bg-white rounded-2xl p-5 border-2 border-rose-400 shadow-sm space-y-4">
               <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
-                  <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                  <span className="text-xs font-bold uppercase tracking-wider text-slate-600">
                     Estimated Project Cost
                   </span>
                   <div className="flex items-baseline gap-1 mt-0.5">
-                    <span className="text-xl font-bold text-slate-400">$</span>
-                    <span className="font-mono text-3xl sm:text-4xl font-black text-slate-900">
+                    <span className="text-xl font-bold text-slate-500">$</span>
+                    <span className="font-mono-numbers text-3xl sm:text-4xl font-black text-slate-900">
                       {formatNumber(result.grandTotal, 2)}
                     </span>
                   </div>
@@ -1036,10 +1035,10 @@ export default function BrickCalculator() {
 
                 {result.costPerSqFt !== null && (
                   <div className="text-right">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
                       Cost per Sq Ft
                     </span>
-                    <div className="font-mono text-xl font-black text-rose-700">
+                    <div className="font-mono-numbers text-xl font-black text-rose-700">
                       ${formatNumber(result.costPerSqFt, 2)}
                     </div>
                   </div>

@@ -122,6 +122,17 @@ const toolCards = [
     iconColor: 'text-amber-700',
   },
   {
+    href: '/concrete-patio-cost-calculator/',
+    title: 'Concrete Patio Cost',
+    badge: 'Finish & Scope',
+    desc: 'Calculate patio concrete yards, stamped vs. broom finish scope, resurfacing overlays, and contractor quotes.',
+    icon: `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5h16M4 19h16M6 9h12v6H6V9z" />`,
+    accentColor: 'border-t-emerald-400 hover:border-emerald-600',
+    hoverText: 'group-hover:text-emerald-700',
+    iconBg: 'bg-emerald-50',
+    iconColor: 'text-emerald-700',
+  },
+  {
     href: '/concrete-block-calculator/',
     title: 'Concrete Block Walls',
     badge: 'CMU & Mortar',
@@ -246,7 +257,7 @@ const toolCards = [
           {[
             { val: '27', unit: 'cu ft / yd³', label: 'Exact Volume' },
             { val: '10+', unit: 'materials', label: 'Reference Densities' },
-            { val: '14', unit: 'calculators', label: 'Material Tools' },
+            { val: '15', unit: 'calculators', label: 'Material Tools' },
           ].map(stat => (
             <div class="flex-1 sm:flex-initial bg-slate-800/90 border border-slate-700/80 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-center min-w-[75px] sm:min-w-[90px] shadow-xs">
               <div class="text-base sm:text-lg font-black text-white font-mono">{stat.val}</div>
@@ -264,7 +275,7 @@ const toolCards = [
     </div>
 
     <!-- Specialized Material Calculators Bento Grid -->
-    <div class="mb-16">
+    <div id="calculators" class="mb-16 scroll-mt-20">
       <div class="flex items-center justify-between mb-5">
         <div>
           <h2 class="text-xl font-bold text-slate-900">All Material &amp; Cost Calculators</h2>

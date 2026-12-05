@@ -1,7 +1,7 @@
 export interface SavedProject {
   id: string;
   name: string;
-  projectType: 'cubic-yard' | 'gravel' | 'dirt' | 'topsoil' | 'concrete' | 'concrete-block' | 'patio-plan' | 'brick' | 'sand' | 'asphalt' | 'paver' | 'rebar';
+  projectType: 'cubic-yard' | 'gravel' | 'dirt' | 'topsoil' | 'concrete' | 'concrete-patio' | 'concrete-block' | 'patio-plan' | 'brick' | 'sand' | 'asphalt' | 'paver' | 'rebar';
   createdAt: string;
   updatedAt: string;
   inputs: Record<string, any>;

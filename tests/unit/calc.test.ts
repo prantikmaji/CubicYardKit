@@ -7,6 +7,10 @@ import { calculateTopsoil } from '../../src/lib/calc/topsoil';
 import { calculateConcrete } from '../../src/lib/calc/concrete';
 import { calculateConcreteBlock } from '../../src/lib/calc/concrete-block';
 import { calculatePatioPlan } from '../../src/lib/calc/patio-planner';
+import {
+  calculateConcretePatio,
+  evaluatePatioContractorQuotes,
+} from '../../src/lib/calc/concrete-patio-cost';
 import { evaluateSupplierQuotes } from '../../src/lib/calc/quotes';
 import type { SupplierQuote } from '../../src/lib/calc/quotes';
 
@@ -1821,6 +1825,278 @@ describe('Rebar Calculator (TEA-283)', () => {
     expect(bad.validationErrors.length).toBeGreaterThan(0);
     expect(bad.totalBarCount).toBe(0);
     expect(Number.isNaN(bad.orderWeightLbs)).toBe(false);
+  });
+});
+
+describe('Concrete Patio Cost Calculator', () => {
+  it('1. 12×16 patio @ 4" w/ 10% waste separates net, waste, billed yards, bags & unformed wall edge', () => {
+    const res = calculateConcretePatio({
+      scope: 'new',
+      finish: 'broom',
+      sections: [
+        {
+          id: 's1',
+          label: 'Main Patio',
+          shape: 'rectangle',
+          length: 16,
+          lengthUnit: 'feet',
+          width: 12,
+          widthUnit: 'feet',
+          unformedEdgeLength: 16,
+          unformedEdgeUnit: 'feet',
+        },
+      ],
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+      baseDepthInches: 4,
+      baseCompactionPercent: 15,
+    });
+
+    expect(res.isValid).toBe(true);
+    expect(res.netAreaSqFt).toBeCloseTo(192, 4);
+    expect(res.grossPerimeterFt).toBeCloseTo(56, 4);
+    expect(res.exposedPerimeterFt).toBeCloseTo(40, 4);
+    expect(res.netCubicFeet).toBeCloseTo(64, 4);
+    expect(res.netCubicYards).toBeCloseTo(64 / 27, 4);
+    expect(res.wasteAdjustedCubicYards).toBeCloseTo((64 / 27) * 1.1, 4);
+    expect(res.billedCubicYards).toBe(2.75);
+    expect(res.bags80lb).toBe(118);
+    expect(res.bags60lb).toBe(157);
+    expect(res.bags50lb).toBe(188);
+    expect(res.baseCompactedCubicYards).toBeCloseTo(64 / 27, 4);
+    expect(res.baseOrderCubicYards).toBeCloseTo((64 / 27) * 1.15, 4);
+    expect(res.baseEstimatedTons).toBeCloseTo(((64 / 27) * 1.15 * 2700) / 2000, 4);
+    expect(res.hasCostData).toBe(false);
+    expect(res.missingPriceKeys).toContain('concrete');
+  });
+
+  it('2. Multi-section patio deducts shared internal pour edges cleanly and subtracts circular cutouts', () => {
+    const res = calculateConcretePatio({
+      scope: 'new',
+      finish: 'broom',
+      sections: [
+        { id: 'a', label: 'Main', shape: 'rectangle', length: 16, lengthUnit: 'feet', width: 10, widthUnit: 'feet' },
+        { id: 'b', label: 'Side', shape: 'rectangle', length: 8, lengthUnit: 'feet', width: 8, widthUnit: 'feet' },
+      ],
+      sharedInternalEdgeFt: 8,
+      cutouts: [
+        { id: 'c1', label: 'Fire Pit', shape: 'circle', diameter: 4, diameterUnit: 'feet', addsInternalFormwork: true },
+      ],
+      thicknessInches: 4,
+      wastePercent: 0,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+    });
+
+    expect(res.isValid).toBe(true);
+    const circleArea = Math.PI * 4;
+    const circlePerim = Math.PI * 4;
+    expect(res.grossAreaSqFt).toBeCloseTo(224, 4);
+    expect(res.cutoutAreaSqFt).toBeCloseTo(circleArea, 4);
+    expect(res.netAreaSqFt).toBeCloseTo(224 - circleArea, 4);
+    expect(res.exposedPerimeterFt).toBeCloseTo(68 + circlePerim, 4);
+  });
+
+  it('3. Rejects excessive cutouts without NaN and preserves metric/imperial parity', () => {
+    const invalid = calculateConcretePatio({
+      scope: 'new',
+      finish: 'broom',
+      sections: [{ id: 'a', label: 'Main', shape: 'rectangle', length: 10, lengthUnit: 'feet', width: 10, widthUnit: 'feet' }],
+      cutouts: [{ id: 'c', label: 'Huge', shape: 'known_area', knownArea: 120, knownAreaUnit: 'sq_ft' }],
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+    });
+    expect(invalid.isValid).toBe(false);
+    expect(invalid.netCubicYards).toBe(0);
+    expect(Number.isNaN(invalid.billedCubicYards)).toBe(false);
+
+    const impCircle = calculateConcretePatio({
+      scope: 'new',
+      finish: 'broom',
+      sections: [{ id: 'c', label: 'Round', shape: 'circle', diameter: 14, diameterUnit: 'feet' }],
+      thicknessInches: 4,
+      wastePercent: 0,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+    });
+    const metCircle = calculateConcretePatio({
+      scope: 'new',
+      finish: 'broom',
+      sections: [{ id: 'c', label: 'Round', shape: 'circle', diameter: 4.2672, diameterUnit: 'meters' }],
+      thicknessInches: 4,
+      wastePercent: 0,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+    });
+    expect(metCircle.netAreaSqFt).toBeCloseTo(impCircle.netAreaSqFt, 2);
+    expect(metCircle.netCubicYards).toBeCloseTo(impCircle.netCubicYards, 3);
+  });
+
+  it('4. Resurfacing uses overlay bag model with zero ready-mix/demo/base leakage', () => {
+    const res = calculateConcretePatio({
+      scope: 'resurfacing',
+      finish: 'stamped',
+      sections: [{ id: 's1', label: 'Patio', shape: 'rectangle', length: 10, lengthUnit: 'feet', width: 10, widthUnit: 'feet' }],
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+      demolitionCostPerSqFt: 3,
+      pricePerCubicYard: 160,
+      overlayThicknessInches: 0.25,
+      overlayCoverageSqFtPerBag: 40,
+      overlayWastePercent: 10,
+      surfacePrepCostPerSqFt: 1.5,
+      pricePerOverlayBag: 30,
+      taxPercent: 10,
+    });
+
+    expect(res.isValid).toBe(true);
+    expect(res.netCubicYards).toBe(0);
+    expect(res.billedCubicYards).toBe(0);
+    expect(res.bags80lb).toBe(0);
+    expect(res.baseOrderCubicYards).toBe(0);
+    expect(res.recommendedMethod).toBe('overlay');
+    expect(res.overlayBagsNeeded).toBe(3);
+    expect(res.concreteSubtotal).toBe(0);
+    expect(res.sitePrepAndDemoSubtotal).toBe(0);
+    expect(res.overlaySubtotal).toBeCloseTo(240, 2);
+    expect(res.taxSubtotal).toBeCloseTo(24, 2);
+    expect(res.grandTotal).toBeCloseTo(264, 2);
+  });
+
+  it('5. Isolates replacement demo rates, applies zero secret finish multipliers, and compares procurement & contractor quotes', () => {
+    const baseInput = {
+      scope: 'new' as const,
+      finish: 'broom' as const,
+      sections: [{ id: 's1', label: 'Patio', shape: 'rectangle' as const, length: 10, lengthUnit: 'feet' as const, width: 10, widthUnit: 'feet' as const }],
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+      pricePerCubicYard: 160,
+      deliveryFee: 100,
+      shortLoadFee: 150,
+      demolitionCostPerSqFt: 3,
+      disposalCostPerSqFt: 2,
+      laborCostPerSqFt: 4,
+      pricePerBag: 6.5,
+      bagSize: '80lb' as const,
+    };
+
+    const broomRes = calculateConcretePatio(baseInput);
+    const stampedNoRateRes = calculateConcretePatio({ ...baseInput, finish: 'stamped' });
+    expect(stampedNoRateRes.grandTotal).toBeCloseTo(broomRes.grandTotal, 4);
+    expect(broomRes.sitePrepAndDemoSubtotal).toBe(0);
+    expect(broomRes.procurementComparison.canCompare).toBe(true);
+    expect(broomRes.procurementComparison.cheaperOption).toBe('bags');
+    expect(broomRes.procurementComparison.difference).toBeCloseTo(87, 2);
+
+    const replaceRes = calculateConcretePatio({ ...baseInput, scope: 'replacement' });
+    expect(replaceRes.sitePrepAndDemoSubtotal).toBeCloseTo(500, 2);
+    expect(replaceRes.grandTotal).toBeCloseTo(broomRes.grandTotal + 500, 2);
+
+    const evaluated = evaluatePatioContractorQuotes(
+      [
+        {
+          id: 'q1',
+          contractorName: 'Lowball Bid',
+          quotedTotal: 2500,
+          missingScopeAllowance: 900,
+          inclusions: {
+            demolition: false,
+            excavationAndBase: true,
+            rebar: true,
+            finishAndColor: true,
+            sealer: false,
+            cleanupAndPermits: true,
+            salesTax: true,
+          },
+        },
+        {
+          id: 'q2',
+          contractorName: 'Turnkey Bid',
+          quotedTotal: 3200,
+          missingScopeAllowance: 0,
+          inclusions: {
+            demolition: true,
+            excavationAndBase: true,
+            rebar: true,
+            finishAndColor: true,
+            sealer: true,
+            cleanupAndPermits: true,
+            salesTax: true,
+          },
+        },
+      ],
+      100,
+      true
+    );
+    expect(evaluated[0].isIncomplete).toBe(true);
+    expect(evaluated[0].normalizedTotal).toBe(3400);
+    expect(evaluated[1].isLowestNormalized).toBe(true);
+    expect(evaluated[1].normalizedPerSqFt).toBeCloseTo(32, 2);
+  });
+
+  it('6. Turnkey mode prevents double-counting sub-rates and extension prices tie-ins cleanly', () => {
+    const turnkey = calculateConcretePatio({
+      scope: 'new',
+      finish: 'stamped',
+      pricingMode: 'turnkey',
+      turnkeyRatePerSqFt: 18, // 200 * 18 = 3600
+      sections: [
+        { id: 's1', label: 'Main', shape: 'rectangle', length: 20, lengthUnit: 'feet', width: 10, widthUnit: 'feet' },
+      ],
+      houseWallEdgeFt: 20, // perimeter 60 - 20 = 40 exposed form ft
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+      // Even if old itemized rates exist, turnkey mode ignores them so charges aren't doubled
+      pricePerCubicYard: 160,
+      laborCostPerSqFt: 4,
+      finishCostPerSqFt: 5.5,
+      permitFee: 150,
+    });
+    expect(turnkey.exposedPerimeterFt).toBeCloseTo(40, 4);
+    expect(turnkey.concreteSubtotal).toBe(0);
+    expect(turnkey.placementAndFinishSubtotal).toBeCloseTo(3600, 2);
+    expect(turnkey.grandTotal).toBeCloseTo(3750, 2);
+
+    const ext = calculateConcretePatio({
+      scope: 'extension',
+      finish: 'broom',
+      sections: [
+        { id: 'e1', label: 'Extension', shape: 'rectangle', length: 12, lengthUnit: 'feet', width: 8, widthUnit: 'feet' },
+      ],
+      thicknessInches: 4,
+      wastePercent: 10,
+      minOrderYards: 1,
+      orderIncrementYards: 0.25,
+      shortLoadThresholdYards: 4,
+      tieInLengthFt: 12,
+      tieInCostPerLinFt: 10,
+      baseDepthInches: 4,
+      baseCompactionPercent: 0,
+      gravelBaseRateUnit: 'per_ton',
+      gravelBaseRate: 50, // ((96 * 4/12)/27 * 2700)/2000 = 1.6 tons * 50 = $80
+    });
+    expect(ext.sitePrepAndDemoSubtotal).toBeCloseTo(120, 2);
+    expect(ext.baseEstimatedTons).toBeCloseTo(1.6, 4);
+    expect(ext.baseAndReinforcementSubtotal).toBeCloseTo(80, 2);
+    expect(ext.grandTotal).toBeCloseTo(200, 2);
   });
 });
 

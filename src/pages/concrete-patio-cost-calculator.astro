@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConcretePatioCostCalculator from '../components/calc/ConcretePatioCostCalculator';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedCalculators from '../components/layout/RelatedCalculators.astro';
+
+const seo = {
+  title: 'Concrete Patio Cost Calculator | Finish, Yards & Installed Cost | CubicYardKit',
+  description:
+    'Estimate concrete patio cubic yards, bag counts, finish labor, and installed project cost for new pours, replacements, extensions, and resurfacing.',
+  canonicalUrl: 'https://cubicyardkit.com/concrete-patio-cost-calculator/',
+};
+
+const faqs = [
+  {
+    question: 'How much does a concrete patio cost per square foot?',
+    answer:
+      'Installed concrete patio pricing varies by finish specification, site access, base depth, and regional contractor labor. Simple broom-finished new pours generally represent the lowest tier, integral color and exposed aggregate sit in the mid-tier, and multi-color stamped patterns require dedicated hardeners, release agents, stamp mats, and sealing. Enter your local ready-mix and contractor rates—or load the editable US planning benchmarks inside the calculator—to inspect every line item.',
+  },
+  {
+    question: 'How much more does stamped concrete cost than a broom-finish patio?',
+    answer:
+      'Stamped concrete typically adds batch-plant color or dry-shake hardener, release powder, polyurethane mat rental or depreciation, additional crew finishing labor, extra saw-cut timing control, and acrylic sealer maintenance compared to a plain broom finish. Rather than using a hidden multiplier, the calculator separates base slab placement from finish tooling, color additives, release agent, and sealing so you can inspect the exact scope impact.',
+  },
+  {
+    question: 'How many cubic yards of concrete do I need for a patio?',
+    answer:
+      'Multiply patio area in square feet by slab thickness in inches and divide by 324 to calculate net cubic yards: (Length × Width × Thickness in inches) ÷ 324. For a standard 12×16 ft patio at 4 inches thick (192 sq ft), net volume is 2.37 cubic yards; adding a 10% waste margin gives 2.61 cubic yards, which ready-mix plants typically bill rounded up to 2.75 cubic yards.',
+  },
+  {
+    question: 'What is included when replacing an old concrete patio vs. pouring a new one?',
+    answer:
+      'A replacement patio includes hydraulic demolition and haul-away tipping fees for the old concrete in addition to subgrade re-grading, compacted stone base, perimeter forms, steel reinforcement, new ready-mix, and finishing. Switching the calculator scope to Replacement activates separate per-square-foot demolition and disposal lines so they are never mixed with virgin excavation.',
+  },
+  {
+    question: 'Should I resurface an existing concrete patio or tear it out and replace it?',
+    answer:
+      'Polymer concrete resurfacing overlays work best when the existing slab is structurally sound, level, and free of severe frost heave or settled sub-base voids. If the existing concrete has wide structural cracks, sinking sections, or poor drainage sloping toward the house, full demolition and replacement is usually warranted. Use the Resurfacing scope for thin overlay coverage rates instead of truckload yardage.',
+  },
+  {
+    question: 'How thick should a poured concrete patio be?',
+    answer:
+      'Most residential pedestrian concrete patios are poured at 4 inches nominal thickness over a compacted crushed-stone sub-base, while heavy point loads such as hot tubs, outdoor masonry kitchens, or stone fireplaces often specify 5 to 6 inches or thickened edges per local project plans. Enter your specified thickness from drawings or contractor bids; this estimator computes quantities and does not verify structural capacity.',
+  },
+  {
+    question: 'Is ready-mix delivery cheaper than mixing bagged concrete for a patio?',
+    answer:
+      'For pours under roughly 1 to 1.5 cubic yards (or small extensions), pre-mixed 80-lb or 60-lb bags can avoid ready-mix short-load charges if you have mixing labor. At 2 cubic yards (90 eighty-pound bags) and larger, a ready-mix transit mixer saves substantial hand-mixing labor and lowers cold-joint risk during hot-weather placement.',
+  },
+  {
+    question: 'Why are unpriced items omitted instead of estimated automatically?',
+    answer:
+      'Every supplier bills short-load thresholds, pump fees, demolition, and stamping differently by zip code. Leaving unentered fields blank guarantees that omitted scope items are clearly listed under Excluded / Unpriced Items rather than silently valued at $0 or disguised as local contractor quotes.',
+  },
+];
+
+const workedExamples = [
+  { label: "10' × 10' Compact Dining Patio", area: '100 sq ft', netYd: '1.23 yd³', wasteYd: '1.36 yd³', billedYd: '1.50 yd³', bags80: '62 bags', forms: '40 lin ft max' },
+  { label: "12' × 16' Standard Backyard Patio", area: '192 sq ft', netYd: '2.37 yd³', wasteYd: '2.61 yd³', billedYd: '2.75 yd³', bags80: '118 bags', forms: '56 lin ft max' },
+  { label: "16' × 20' Entertaining Patio", area: '320 sq ft', netYd: '3.95 yd³', wasteYd: '4.35 yd³', billedYd: '4.50 yd³', bags80: '196 bags', forms: '72 lin ft max' },
+  { label: "20' × 20' Large Outdoor Lounge", area: '400 sq ft', netYd: '4.94 yd³', wasteYd: '5.43 yd³', billedYd: '5.50 yd³', bags80: '245 bags', forms: '80 lin ft max' },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonicalUrl={seo.canonicalUrl}
+  faqs={faqs}
+  breadcrumbs={[{ name: 'Concrete Patio Cost Calculator', item: seo.canonicalUrl }]}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-14 sm:pb-20">
+    <Breadcrumbs items={[{ name: 'Concrete Patio Cost Calculator' }]} />
+
+    <!-- Hero Banner -->
+    <div class="rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 mb-8 sm:mb-10 text-white shadow-md">
+      <div class="flex flex-wrap items-end justify-between gap-6 lg:gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-semibold text-emerald-300 mb-3.5 sm:mb-4">
+            New Pour · Replacement · Extension · Surface Resurfacing
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] mb-2.5 sm:mb-3">
+            Concrete Patio Cost Calculator
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+            Calculate poured concrete cubic yards, ready-mix truck billing, bag counts, finish labor, site prep, and normalized contractor quotes for concrete patios.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
+          {[
+            { val: '4 Scopes', unit: 'modeled', label: 'New / Demo / Overlay' },
+            { val: '6 Finishes', unit: 'line-item', label: 'Broom to Stamped' },
+            { val: '0.25 yd³', unit: 'batch', label: 'Supplier Increment' },
+          ].map((stat) => (
+            <div class="flex-1 sm:flex-initial bg-slate-800/90 border border-slate-700/80 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-center min-w-[85px] shadow-xs">
+              <div class="text-base sm:text-lg font-black text-white font-mono-numbers">{stat.val}</div>
+              <div class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">{stat.unit}</div>
+              <div class="text-[11px] text-slate-300 font-medium mt-0.5">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Calculator Island -->
+    <div class="mb-12 sm:mb-16">
+      <ConcretePatioCostCalculator client:load />
+    </div>
+
+    <!-- Educational & Quantity Breakdown Sections -->
+    <div class="space-y-10 mb-14">
+      <!-- SECTION 1: Quantity Math -->
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Takeoff Formulas
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            How Concrete Patio Volume, Waste, and Supplier Billing Are Calculated
+          </h2>
+        </div>
+
+        <p class="text-sm text-slate-700 leading-relaxed">
+          An accurate patio takeoff keeps geometric pour volume separate from field waste, supplier batch rounding, compacted gravel sub-base, and surface finish labor:
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 font-mono text-xs">
+          <div class="bg-slate-900 text-white p-4 rounded-xl space-y-2">
+            <span class="text-emerald-400 font-bold block uppercase tracking-wider">1. Net Patio Volume</span>
+            <div class="text-sm font-bold bg-slate-800/80 p-2.5 rounded border border-slate-700">
+              yd³ = (Net Area sq ft × Depth in) ÷ 324
+            </div>
+            <p class="text-slate-300 font-sans text-xs">
+              Net area equals section footprints minus explicit fire-pit or planter cutouts.
+            </p>
+          </div>
+          <div class="bg-slate-900 text-white p-4 rounded-xl space-y-2">
+            <span class="text-emerald-400 font-bold block uppercase tracking-wider">2. Order Target (+Waste)</span>
+            <div class="text-sm font-bold bg-slate-800/80 p-2.5 rounded border border-slate-700">
+              Order yd³ = Net yd³ × (1 + Waste% ÷ 100)
+            </div>
+            <p class="text-slate-300 font-sans text-xs">
+              Typical 5%–10% allowance covers base grade variation and chute/form deflection.
+            </p>
+          </div>
+          <div class="bg-slate-900 text-white p-4 rounded-xl space-y-2">
+            <span class="text-emerald-400 font-bold block uppercase tracking-wider">3. Supplier Billed Batch</span>
+            <div class="text-sm font-bold bg-slate-800/80 p-2.5 rounded border border-slate-700">
+              Billed yd³ = max(Min, ceil(Order ÷ 0.25) × 0.25)
+            </div>
+            <p class="text-slate-300 font-sans text-xs">
+              Applies minimum yardage and quarter-yard batch rounding without inflating net quantity.
+            </p>
+          </div>
+        </div>
+
+        <h3 class="text-lg font-bold text-slate-900 pt-2">
+          Common Concrete Patio Size Quantities (4" Specified Depth · 10% Waste · 0.25 yd³ Batch)
+        </h3>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs text-left">
+            <caption class="sr-only">Concrete volume and bag equivalents for standard patio sizes at 4 inch thickness</caption>
+            <thead class="bg-slate-50 border-b border-slate-200 text-slate-700 font-bold">
+              <tr>
+                <th scope="col" class="px-3.5 py-2.5">Standard Patio Size</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">Net Area</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">Net Volume</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">+10% Order Target</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">Supplier Billed</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">80-lb Bag Equiv.</th>
+                <th scope="col" class="px-3.5 py-2.5 text-right">Full Perimeter</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 text-slate-700 font-mono-numbers">
+              {workedExamples.map((row) => (
+                <tr>
+                  <td class="px-3.5 py-2 font-sans font-bold text-slate-900">{row.label}</td>
+                  <td class="px-3.5 py-2 text-right">{row.area}</td>
+                  <td class="px-3.5 py-2 text-right">{row.netYd}</td>
+                  <td class="px-3.5 py-2 text-right">{row.wasteYd}</td>
+                  <td class="px-3.5 py-2 text-right font-bold text-emerald-700">{row.billedYd}</td>
+                  <td class="px-3.5 py-2 text-right">{row.bags80}</td>
+                  <td class="px-3.5 py-2 text-right">{row.forms}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-[11px] text-slate-600">
+          Quantities above assume uniform 4" thickness, 10% waste, 0.25 yd³ ready-mix billing increments, and 0.60 ft³ yield per 80-lb concrete bag. Subtract house-wall lengths where forms are omitted.
+        </p>
+      </section>
+
+      <!-- SECTION 2: Scope & Finish Differences -->
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Scopes &amp; Finishes
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            Stamped Concrete vs. Overlay Resurfacing &amp; Project Scope Boundaries
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="text-sm font-bold text-slate-900">Full-Depth Stamped Patio</h3>
+            <p class="leading-relaxed text-slate-600">
+              A stamped concrete patio uses a freshly poured structural slab (typically 4" or thicker) colored integrally at the plant or broadcast with dry-shake color hardener, dusted with release powder, imprinted with textured mats while plastic, relief-cut, and sealed.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h3 class="text-sm font-bold text-slate-900">Polymer Resurfacing / Stampable Overlay</h3>
+            <p class="leading-relaxed text-slate-600">
+              A surface overlay applies a thin 1/8" to 3/8" polymer-modified cementitious coating over an intact existing concrete slab after mechanical grinding and crack routing. Because overlay projects purchase bags by square-foot yield rather than cubic yards of ready-mix, Resurfacing isolates those inputs cleanly.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-700 space-y-1.5">
+          <strong class="block text-slate-900">Rate Provenance &amp; Cost Exclusions</strong>
+          <p class="leading-relaxed">
+            This page does not fabricate local city quotes or apply opaque finish multipliers. If you click <strong>Load US Benchmarks</strong> inside the calculator, fields populate with editable national planning baselines (US residential flatwork reference benchmarks, reviewed 2026-12-05) covering typical batch concrete, delivery, sub-base, forms, reinforcement, placement, and finish work. Municipal permits, soil remediation, drainage lines, and remote pump runs vary widely and must be entered from local written contractor bids.
+          </p>
+        </div>
+      </section>
+
+      <!-- SECTION 3: FAQs -->
+      <section class="space-y-6">
+        <div>
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Common Questions
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-1">
+            Concrete Patio Cost &amp; Estimating FAQs
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {faqs.map((faq) => (
+            <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs">
+              <h3 class="font-bold text-slate-900 text-sm mb-2">{faq.question}</h3>
+              <p class="text-xs text-slate-600 leading-relaxed">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <RelatedCalculators currentPath={seo.canonicalUrl} />
+    </div>
+  </div>
+</BaseLayout>

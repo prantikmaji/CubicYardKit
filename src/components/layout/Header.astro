@@ -1,120 +1,165 @@
 ---
-import SavedProjectsIsland from '../storage/SavedProjectsIsland';
+import SavedProjectsIsland from "../storage/SavedProjectsIsland";
 
 // Normalize current path for reliable active matching with trailing slash
 const rawPath = Astro.url.pathname;
-const currentPath = rawPath.endsWith('/') ? rawPath : `${rawPath}/`;
+const currentPath = rawPath.endsWith("/") ? rawPath : `${rawPath}/`;
 
-const materialCalculators = [
+interface CalcLink {
+  href: string;
+  label: string;
+  shortDesc: string;
+  iconColor: string;
+  svgPath: string;
+}
+
+interface CalcCategory {
+  title: string;
+  accentDot: string;
+  items: CalcLink[];
+}
+
+const calculatorCategories: CalcCategory[] = [
   {
-    href: '/gravel-calculator/',
-    label: 'Gravel & Pea Gravel',
-    badge: 'Yards & Tons',
-    desc: 'Crushed stone, pea gravel, driveway rock & 50-lb bags',
-    iconColor: 'bg-amber-100 text-amber-800 border-amber-200',
-    type: 'gravel',
+    title: "Aggregates & Earthwork",
+    accentDot: "bg-amber-600",
+    items: [
+      {
+        href: "/gravel-calculator/",
+        label: "Gravel & Pea Gravel",
+        shortDesc: "Yards, tons & 50-lb bags",
+        iconColor: "bg-amber-100 text-amber-800 border-amber-200",
+        svgPath:
+          '<circle cx="7" cy="8" r="3" stroke-width="2"/><circle cx="16" cy="7" r="2.5" stroke-width="2"/><circle cx="12" cy="15" r="4" stroke-width="2"/>',
+      },
+      {
+        href: "/dirt-calculator/",
+        label: "Fill Dirt & Grading",
+        shortDesc: "Settlement & 10-yd dump loads",
+        iconColor: "bg-orange-100 text-orange-800 border-orange-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>',
+      },
+      {
+        href: "/topsoil-calculator/",
+        label: "Topsoil & Turf",
+        shortDesc: "Coverage sq ft, sod & beds",
+        iconColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v8m0 0c-3 0-6 2-6 5a6 6 0 0012 0c0-3-3-5-6-5zm-5 7h10"/>',
+      },
+      {
+        href: "/sand-calculator/",
+        label: "Sand & Bedding",
+        shortDesc: "ASTM C33 weight, tons & bags",
+        iconColor: "bg-amber-100 text-amber-800 border-amber-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h14M5 20h14M7 4c0 4 5 7 5 7s5-3 5-7M7 20c0-4 5-7 5-7s5 3 5 7"/>',
+      },
+    ],
   },
   {
-    href: '/dirt-calculator/',
-    label: 'Fill Dirt & Grading',
-    badge: 'Compaction Factor',
-    desc: 'Subsoil excavation, leveling & 10-yard dump truckloads',
-    iconColor: 'bg-orange-100 text-orange-800 border-orange-200',
-    type: 'dirt',
+    title: "Concrete & Reinforcement",
+    accentDot: "bg-blue-600",
+    items: [
+      {
+        href: "/concrete-calculator/",
+        label: "Concrete Slabs & Footings",
+        shortDesc: "Yards, 80/60-lb bags & columns",
+        iconColor: "bg-blue-100 text-blue-800 border-blue-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>',
+      },
+      {
+        href: "/concrete-slab-cost-calculator/",
+        label: "Concrete Slab Cost",
+        shortDesc: "Itemized slab budget & labor",
+        iconColor: "bg-green-100 text-green-800 border-green-200",
+        svgPath:
+          '<rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M12 5v14"/>',
+      },
+      {
+        href: "/concrete-driveway-cost-calculator/",
+        label: "Concrete Driveway Cost",
+        shortDesc: "New pour, demo & base cost",
+        iconColor: "bg-amber-100 text-amber-800 border-amber-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 19H5l3-14h8l3 14zM12 5v14"/>',
+      },
+      {
+        href: "/concrete-patio-cost-calculator/",
+        label: "Concrete Patio Cost",
+        shortDesc: "Broom, stamped & resurfacing",
+        iconColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        svgPath:
+          '<rect x="3" y="6" width="18" height="12" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M9 6v12M15 6v12"/>',
+      },
+      {
+        href: "/rebar-calculator/",
+        label: "Rebar & BBS Takeoff",
+        shortDesc: "Weight, grid spacing & BBS",
+        iconColor: "bg-sky-100 text-sky-800 border-sky-200",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>',
+      },
+    ],
   },
   {
-    href: '/topsoil-calculator/',
-    label: 'Topsoil & Turf',
-    badge: 'Sq Ft Coverage',
-    desc: 'Lawn topdressing, sod preparation & raised planter soil',
-    iconColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    type: 'topsoil',
-  },
-  {
-    href: '/concrete-calculator/',
-    label: 'Concrete Slabs & Footings',
-    badge: '80lb & 60lb Bags',
-    desc: 'Ready-mix truck yardage, slabs, pads & round sonotubes',
-    iconColor: 'bg-blue-100 text-blue-800 border-blue-200',
-    type: 'concrete',
-  },
-  {
-    href: '/concrete-slab-cost-calculator/',
-    label: 'Concrete Slab Cost',
-    badge: 'Full Budget',
-    desc: 'Ready-mix yards, bags, rebar, labor & line-item costs',
-    iconColor: 'bg-green-100 text-green-800 border-green-200',
-    type: 'slab',
-  },
-  {
-    href: '/concrete-driveway-cost-calculator/',
-    label: 'Concrete Driveway Cost',
-    badge: 'New & Replace',
-    desc: 'Installed cost, demolition, gravel base & ready-mix trucks',
-    iconColor: 'bg-amber-100 text-amber-800 border-amber-200',
-    type: 'driveway',
-  },
-  {
-    href: '/concrete-block-calculator/',
-    label: 'Concrete Block (CMU)',
-    badge: 'Blocks & Mortar',
-    desc: 'Standard 8x8x16 masonry walls, mortar & core grout',
-    iconColor: 'bg-slate-100 text-slate-800 border-slate-200',
-    type: 'block',
-  },
-  {
-    href: '/brick-calculator/',
-    label: 'Brick & Mortar',
-    badge: 'Bricks & Cement',
-    desc: 'Bricks, mortar volume, cement bags, sand & opening deductions',
-    iconColor: 'bg-rose-100 text-rose-800 border-rose-200',
-    type: 'brick',
-  },
-  {
-    href: '/sand-calculator/',
-    label: 'Sand & Bedding',
-    badge: 'Tons & Bags',
-    desc: 'Paver bedding, play sand, masonry, pool cushions & bulk vs bag',
-    iconColor: 'bg-amber-100 text-amber-800 border-amber-200',
-    type: 'sand',
-  },
-  {
-    href: '/asphalt-calculator/',
-    label: 'Asphalt & Millings',
-    badge: 'Tonnage & Loads',
-    desc: 'Hot mix asphalt, driveway paving, recycled millings & dump trucks',
-    iconColor: 'bg-slate-200 text-slate-800 border-slate-300',
-    type: 'asphalt',
-  },
-  {
-    href: '/paver-calculator/',
-    label: 'Paver & Patio Takeoff',
-    badge: 'Pieces & Pallets',
-    desc: 'Holland stone, patterns, base aggregate, bedding sand & polymeric joints',
-    iconColor: 'bg-emerald-100 text-emerald-800 border-emerald-200',
-    type: 'paver',
-  },
-  {
-    href: '/rebar-calculator/',
-    label: 'Rebar & BBS Takeoff',
-    badge: 'Weight & Spacing',
-    desc: 'ASTM A615 / IS 1786 rebar weight, slab grids, stock bars & preliminary BBS',
-    iconColor: 'bg-sky-100 text-sky-800 border-sky-200',
-    type: 'rebar',
+    title: "Masonry, Paving & Hardscape",
+    accentDot: "bg-emerald-700",
+    items: [
+      {
+        href: "/concrete-block-calculator/",
+        label: "Concrete Block (CMU)",
+        shortDesc: "8x8x16 blocks, mortar & grout",
+        iconColor: "bg-slate-100 text-slate-800 border-slate-200",
+        svgPath:
+          '<rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/><line x1="3" y1="12" x2="21" y2="12" stroke-width="2"/><line x1="12" y1="4" x2="12" y2="12" stroke-width="2"/><line x1="8" y1="12" x2="8" y2="20" stroke-width="2"/><line x1="16" y1="12" x2="16" y2="20" stroke-width="2"/>',
+      },
+      {
+        href: "/brick-calculator/",
+        label: "Brick & Mortar",
+        shortDesc: "Brick count, cement & openings",
+        iconColor: "bg-rose-100 text-rose-800 border-rose-200",
+        svgPath:
+          '<rect x="3" y="6" width="18" height="12" rx="1" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M9 6v6M15 12v6"/>',
+      },
+      {
+        href: "/asphalt-calculator/",
+        label: "Asphalt & Millings",
+        shortDesc: "HMA tonnage, RAP & loads",
+        iconColor: "bg-slate-200 text-slate-800 border-slate-300",
+        svgPath:
+          '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19L8 5m8 14l4-14M12 5v3m0 6v3"/>',
+      },
+      {
+        href: "/paver-calculator/",
+        label: "Paver & Patio Takeoff",
+        shortDesc: "Count, pallets, base & sand",
+        iconColor: "bg-emerald-100 text-emerald-800 border-emerald-200",
+        svgPath:
+          '<rect x="3" y="3" width="8" height="11" rx="1" stroke-width="2"/><rect x="13" y="3" width="8" height="7" rx="1" stroke-width="2"/><rect x="13" y="12" width="8" height="9" rx="1" stroke-width="2"/><rect x="3" y="16" width="8" height="5" rx="0.5" stroke-width="2"/>',
+      },
+    ],
   },
 ];
 
-const isMaterialActive = materialCalculators.some((m) => m.href === currentPath);
+const totalToolCount = calculatorCategories.reduce(
+  (sum, cat) => sum + cat.items.length,
+  0,
+);
+const isMaterialActive = calculatorCategories.some((cat) =>
+  cat.items.some((item) => item.href === currentPath),
+);
 ---
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs no-print">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16">
-      
-      <!-- Brand Logo (Canonical Rebrand SVG) -->
+    <div class="flex items-center justify-between h-16 gap-4">
+      <!-- Brand Logo -->
       <a
         href="/"
-        class="flex items-center shrink-0 group focus:outline-hidden focus:ring-2 focus:ring-emerald-600 rounded-lg transition-opacity hover:opacity-95"
+        class="flex items-center shrink-0 focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 rounded-lg transition-opacity hover:opacity-95"
         aria-label="CubicYardKit.com Home"
       >
         <img
@@ -122,185 +167,197 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
           alt="CubicYardKit.com"
           width="173"
           height="36"
-          class="h-8.5 sm:h-9 w-auto object-contain"
+          class="h-8 sm:h-9 w-auto object-contain"
           loading="eager"
         />
       </a>
 
-      <!-- Desktop Navigation (Clean 4-Item Architecture) -->
-      <nav class="hidden lg:flex items-center gap-1.5" aria-label="Main Navigation">
-        
-        <!-- 1. Universal Calculator Hub -->
+      <!-- Desktop Inline Navigation -->
+      <nav
+        class="hidden lg:flex items-center gap-1"
+        aria-label="Main Navigation"
+      >
         <a
           href="/"
-          class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-            currentPath === '/'
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 shadow-2xs font-bold'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          class={`px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 ${
+            currentPath === "/"
+              ? "bg-emerald-50 text-emerald-950 border border-emerald-600/50 font-bold"
+              : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
           }`}
-          aria-current={currentPath === '/' ? 'page' : undefined}
+          aria-current={currentPath === "/" ? "page" : undefined}
         >
           Cubic Yard
         </a>
 
-        <!-- 2. Material Calculators Dropdown Menu -->
-        <div class="relative group">
+        <!-- Desktop Mega-Menu Trigger & Multi-Column Panel -->
+        <div class="relative" id="desktop-calc-wrapper">
           <button
+            id="desktop-calc-trigger"
             type="button"
-            class={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer select-none ${
-              isMaterialActive
-                ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 shadow-2xs font-bold'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
-            }`}
-            aria-haspopup="true"
+            popovertarget="desktop-calc-menu"
+            popovertargetaction="toggle"
+            aria-controls="desktop-calc-menu"
             aria-expanded="false"
+            class={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors cursor-pointer select-none focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 ${
+              isMaterialActive
+                ? "bg-emerald-50 text-emerald-950 border border-emerald-600/50 font-bold"
+                : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
+            }`}
           >
             <span>Calculators</span>
-            <svg class="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-700 transition-transform duration-200 group-hover:rotate-180 group-focus-within:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+            <span class="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+              {totalToolCount}
+            </span>
+            <svg
+              id="desktop-calc-chevron"
+              class="w-3.5 h-3.5 text-slate-600 transition-transform duration-150"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 9l-7 7-7-7"
+              />
             </svg>
           </button>
 
-          <!-- Dropdown Panel (with invisible bridge to prevent hover loss) -->
-          <div class="absolute top-full left-0 pt-1.5 w-84 invisible opacity-0 translate-y-1 group-hover:visible group-hover:opacity-100 group-hover:translate-y-0 group-focus-within:visible group-focus-within:opacity-100 group-focus-within:translate-y-0 transition-all duration-150 z-50">
-            <div class="bg-white rounded-xl shadow-xl border border-slate-200/90 py-2 ring-1 ring-slate-900/5">
-              <div class="px-3.5 py-1.5 border-b border-slate-100 text-[11px] font-bold text-slate-600 uppercase tracking-wider flex items-center justify-between">
-                <span>Material Calculators</span>
-                <span class="text-[11px] text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200/60">{materialCalculators.length} Tools</span>
+          <!-- Compact 3-Column Horizontal Mega-Menu Panel (avoids tall single-column scroll) -->
+          <div
+            id="desktop-calc-menu"
+            popover="auto"
+            class="calc-mega-menu bg-white rounded-2xl shadow-2xl border border-slate-200 ring-1 ring-slate-900/5 p-0 text-left"
+          >
+            <div class="max-h-[calc(100dvh-5.5rem)] overflow-y-auto rounded-2xl">
+              <!-- Top Strip -->
+              <div class="px-5 py-3 bg-slate-50/90 border-b border-slate-200/80 flex items-center justify-between gap-4 rounded-t-2xl">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-800">
+                    Construction &amp; Material Calculators
+                  </span>
+                  <span class="text-[11px] font-semibold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full border border-emerald-200">
+                    {totalToolCount} Tools
+                  </span>
+                </div>
+                <a
+                  href="/#calculators"
+                  class="text-xs font-semibold text-emerald-700 hover:text-emerald-800 underline underline-offset-2 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-emerald-700 rounded"
+                >
+                  Browse full directory →
+                </a>
               </div>
 
-              <div class="p-1 space-y-0.5">
-                {materialCalculators.map((item) => {
-                  const isActive = currentPath === item.href;
-                  return (
-                    <a
-                      href={item.href}
-                      class={`flex items-start gap-3 p-2.5 rounded-lg transition-colors group/item ${
-                        isActive
-                          ? 'bg-emerald-50/90 text-emerald-900 border border-emerald-200/60 font-semibold'
-                          : 'hover:bg-slate-50 text-slate-700'
-                      }`}
-                      aria-current={isActive ? 'page' : undefined}
-                    >
-                      <div class={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border mt-0.5 ${item.iconColor}`}>
-                        {item.type === 'gravel' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <circle cx="7" cy="8" r="3" stroke-width="2"/>
-                            <circle cx="16" cy="7" r="2.5" stroke-width="2"/>
-                            <circle cx="12" cy="15" r="4" stroke-width="2"/>
-                          </svg>
-                        )}
-                        {item.type === 'dirt' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                          </svg>
-                        )}
-                        {item.type === 'topsoil' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v8m0 0c-3 0-6 2-6 5a6 6 0 0012 0c0-3-3-5-6-5zm-5 7h10"/>
-                          </svg>
-                        )}
-                        {item.type === 'concrete' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                          </svg>
-                        )}
-                        {item.type === 'slab' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M12 5v14"/>
-                          </svg>
-                        )}
-                        {item.type === 'driveway' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 19H5l3-14h8l3 14zM12 5v14"/>
-                          </svg>
-                        )}
-                        {item.type === 'block' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/>
-                            <line x1="3" y1="12" x2="21" y2="12" stroke-width="2"/>
-                            <line x1="12" y1="4" x2="12" y2="12" stroke-width="2"/>
-                            <line x1="8" y1="12" x2="8" y2="20" stroke-width="2"/>
-                            <line x1="16" y1="12" x2="16" y2="20" stroke-width="2"/>
-                          </svg>
-                        )}
-                        {item.type === 'brick' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <rect x="3" y="6" width="18" height="12" rx="1" stroke-width="2"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M9 6v6M15 12v6"/>
-                          </svg>
-                        )}
-                        {item.type === 'sand' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h14M5 20h14M7 4c0 4 5 7 5 7s5-3 5-7M7 20c0-4 5-7 5-7s5 3 5 7"/>
-                          </svg>
-                        )}
-                        {item.type === 'asphalt' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19L8 5m8 14l4-14M12 5v3m0 6v3"/>
-                          </svg>
-                        )}
-                        {item.type === 'paver' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <rect x="3" y="3" width="8" height="11" rx="1" stroke-width="2"/>
-                            <rect x="13" y="3" width="8" height="7" rx="1" stroke-width="2"/>
-                            <rect x="13" y="12" width="8" height="9" rx="1" stroke-width="2"/>
-                            <rect x="3" y="16" width="8" height="5" rx="0.5" stroke-width="2"/>
-                          </svg>
-                        )}
-                        {item.type === 'rebar' && (
-                          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>
-                          </svg>
-                        )}
-                      </div>
-                      <div class="flex-1 min-w-0">
-                        <div class="flex items-center justify-between gap-1">
-                          <span class="text-xs font-bold text-slate-900 group-hover/item:text-emerald-700 transition-colors">
-                            {item.label}
-                          </span>
-                          <span class="text-[11px] font-medium text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded">
-                            {item.badge}
-                          </span>
-                        </div>
-                        <p class="text-[11px] text-slate-500 leading-snug truncate mt-0.5">
-                          {item.desc}
-                        </p>
-                      </div>
-                    </a>
-                  );
-                })}
+              <!-- 3-Column Grouped Grid -->
+              <div class="grid grid-cols-3 divide-x divide-slate-100 p-2">
+                {calculatorCategories.map((category) => (
+                  <div class="px-2.5 py-2 space-y-1.5">
+                    <div class="px-2 py-1 flex items-center gap-1.5">
+                      <span
+                        class={`w-2 h-2 rounded-full shrink-0 ${category.accentDot}`}
+                        aria-hidden="true"
+                      ></span>
+                      <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">
+                        {category.title}
+                      </span>
+                    </div>
+                    <ul class="space-y-0.5">
+                      {category.items.map((item) => {
+                        const isActive = currentPath === item.href;
+                        return (
+                          <li>
+                            <a
+                              href={item.href}
+                              aria-current={isActive ? "page" : undefined}
+                              class={`flex items-center gap-2.5 p-2 rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-emerald-700 ${
+                                isActive
+                                  ? "bg-emerald-50 text-emerald-950 border border-emerald-600/60 font-semibold"
+                                  : "text-slate-800 hover:bg-slate-50 border border-transparent"
+                              }`}
+                            >
+                              <span
+                                class={`w-7 h-7 rounded-md flex items-center justify-center shrink-0 border ${item.iconColor}`}
+                              >
+                                <svg
+                                  class="w-4 h-4"
+                                  fill="none"
+                                  viewBox="0 0 24 24"
+                                  stroke="currentColor"
+                                  aria-hidden="true"
+                                  set:html={item.svgPath}
+                                />
+                              </span>
+                              <span class="min-w-0 flex-1">
+                                <span class="text-xs font-bold text-slate-900 block leading-tight truncate">
+                                  {item.label}
+                                </span>
+                                <span class="text-[11px] text-slate-600 block truncate mt-0.5">
+                                  {item.shortDesc}
+                                </span>
+                              </span>
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+
+              <!-- Bottom Quick Bar -->
+              <div class="px-5 py-2.5 bg-slate-50 border-t border-slate-200/80 flex items-center justify-between gap-4 rounded-b-2xl text-xs">
+                <div class="flex items-center gap-4">
+                  <a
+                    href="/planner/"
+                    class="font-semibold text-emerald-800 hover:text-emerald-950 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-700 rounded"
+                  >
+                    Patio Material Planner
+                  </a>
+                  <span class="text-slate-300" aria-hidden="true">
+                    |
+                  </span>
+                  <a
+                    href="/quote-comparison/"
+                    class="font-semibold text-slate-700 hover:text-slate-950 hover:underline focus-visible:outline-2 focus-visible:outline-emerald-700 rounded"
+                  >
+                    Compare Supplier Quotes
+                  </a>
+                </div>
+                <span class="text-[11px] text-slate-600">
+                  ASTM · ACI · NCMA · ICPI Standards
+                </span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- 3. Patio Planner -->
         <a
           href="/planner/"
-          class={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-            currentPath === '/planner/'
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 shadow-2xs font-bold'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          class={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 ${
+            currentPath === "/planner/"
+              ? "bg-emerald-50 text-emerald-950 border border-emerald-600/50 font-bold"
+              : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
           }`}
-          aria-current={currentPath === '/planner/' ? 'page' : undefined}
+          aria-current={currentPath === "/planner/" ? "page" : undefined}
         >
           <span>Patio Planner</span>
           <span class="text-[11px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300/60">
-            Multi-Layer
+            BOM
           </span>
         </a>
 
-        <!-- 4. Compare Quotes -->
         <a
           href="/quote-comparison/"
-          class={`px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors ${
-            currentPath === '/quote-comparison/'
-              ? 'bg-emerald-50 text-emerald-900 border border-emerald-200/80 shadow-2xs font-bold'
-              : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100'
+          class={`px-3 py-2 text-xs font-semibold rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 ${
+            currentPath === "/quote-comparison/"
+              ? "bg-emerald-50 text-emerald-950 border border-emerald-600/50 font-bold"
+              : "text-slate-700 hover:text-slate-900 hover:bg-slate-100 border border-transparent"
           }`}
-          aria-current={currentPath === '/quote-comparison/' ? 'page' : undefined}
+          aria-current={
+            currentPath === "/quote-comparison/" ? "page" : undefined
+          }
         >
           Compare Quotes
         </a>
@@ -308,323 +365,513 @@ const isMaterialActive = materialCalculators.some((m) => m.href === currentPath)
 
       <!-- Right Action Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Saved Projects Dialog Island -->
         <SavedProjectsIsland client:load />
 
-        <!-- Quick Start Plan CTA Button (Tablet & Desktop) -->
         <a
           href="/planner/"
-          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition-colors shrink-0"
+          class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white shadow-xs transition-colors shrink-0 whitespace-nowrap focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2"
         >
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          <svg
+            class="w-3.5 h-3.5"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
+            />
           </svg>
           <span>Plan Patio</span>
         </a>
 
-        <!-- Mobile Drawer Menu Trigger Button -->
+        <!-- Mobile Menu Trigger -->
         <button
           id="mobile-nav-toggle"
           type="button"
-          class="lg:hidden p-2 rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus:outline-hidden focus:ring-2 focus:ring-emerald-600 transition-colors cursor-pointer"
+          class="lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-slate-700 hover:text-slate-900 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-emerald-700 transition-colors cursor-pointer"
           aria-label="Open navigation menu"
           aria-expanded="false"
           aria-controls="mobile-nav-drawer"
         >
-          <svg id="hamburger-icon" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Native Modal Mobile Drawer (<dialog> handles Escape, inert background & focus restoration) -->
+  <dialog
+    id="mobile-nav-drawer"
+    aria-label="Site navigation"
+    class="mobile-nav-dialog lg:hidden"
+  >
+    <div class="mobile-nav-sheet bg-white flex flex-col h-full shadow-2xl border-l border-slate-200">
+      <!-- Drawer Header -->
+      <div class="px-4 py-3.5 border-b border-slate-200 flex items-center justify-between bg-slate-50 shrink-0">
+        <a
+          href="/"
+          class="flex items-center focus-visible:outline-2 focus-visible:outline-emerald-700 rounded"
+          aria-label="CubicYardKit.com Home"
+        >
+          <img
+            src="/cubicYardKit-header.svg"
+            alt="CubicYardKit.com"
+            width="154"
+            height="32"
+            class="h-7 w-auto object-contain"
+          />
+        </a>
+
+        <button
+          id="mobile-nav-close"
+          type="button"
+          autofocus
+          class="min-h-11 min-w-11 inline-flex items-center justify-center rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-200/70 focus-visible:outline-2 focus-visible:outline-emerald-700 transition-colors cursor-pointer"
+          aria-label="Close navigation menu"
+        >
+          <svg
+            class="w-5 h-5"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"
+            />
           </svg>
         </button>
       </div>
 
-    </div>
-  </div>
-
-  <!-- Mobile Drawer Backdrop Overlay -->
-  <div
-    id="mobile-nav-backdrop"
-    class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-300"
-    aria-hidden="true"
-  ></div>
-
-  <!-- Mobile Drawer Slide-Over Sheet -->
-  <aside
-    id="mobile-nav-drawer"
-    class="fixed top-0 right-0 bottom-0 w-[85vw] max-w-sm bg-white shadow-2xl z-50 flex flex-col translate-x-full transition-transform duration-300 ease-in-out border-l border-slate-200 overflow-hidden"
-    aria-label="Mobile Navigation"
-  >
-    <!-- Drawer Header -->
-    <div class="p-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-      <a href="/" class="flex items-center" aria-label="CubicYardKit.com Home">
-        <img
-          src="/cubicYardKit-header.svg"
-          alt="CubicYardKit.com"
-          width="154"
-          height="32"
-          class="h-7 w-auto object-contain"
-        />
-      </a>
-
-      <button
-        id="mobile-nav-close"
-        type="button"
-        class="p-1.5 rounded-md text-slate-500 hover:text-slate-900 hover:bg-slate-200/70 transition-colors cursor-pointer"
-        aria-label="Close navigation menu"
+      <!-- Drawer Body (Compact categorized list, cleanly scrollable) -->
+      <nav
+        aria-label="Mobile Navigation"
+        class="p-4 overflow-y-auto flex-1 space-y-5"
       >
-        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-        </svg>
-      </button>
-    </div>
-
-    <!-- Drawer Body -->
-    <div class="p-4 overflow-y-auto flex-1 space-y-6">
-      
-      <!-- Section 1: Universal Hub -->
-      <div>
-        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
-          Universal Hub
-        </div>
-        <a
-          href="/"
-          class={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
-            currentPath === '/'
-              ? 'bg-emerald-50 text-emerald-950 border-emerald-300 font-bold'
-              : 'bg-white text-slate-800 border-slate-200 hover:bg-slate-50'
-          }`}
-          aria-current={currentPath === '/' ? 'page' : undefined}
-        >
-          <div class="flex items-center gap-2.5">
-            <div class="w-6 h-6 rounded bg-emerald-700 text-white flex items-center justify-center text-xs font-bold">
-              yd³
-            </div>
-            <div>
-              <div class="text-xs font-bold text-slate-900">Cubic Yard Calculator</div>
-              <div class="text-[11px] text-slate-500">Universal L × W × D formula</div>
-            </div>
-          </div>
-          <span class="text-xs text-slate-600">→</span>
-        </a>
-      </div>
-
-      <!-- Section 2: Material-Specific Calculators -->
-      <div>
-        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center justify-between">
-          <span>Material Calculators</span>
-          <span class="text-[11px] text-emerald-700 font-bold">{materialCalculators.length} Tools</span>
-        </div>
-        <div class="space-y-1.5">
-          {materialCalculators.map((item) => {
-            const isActive = currentPath === item.href;
-            return (
-              <a
-                href={item.href}
-                class={`flex items-start gap-3 p-2.5 rounded-lg border transition-colors ${
-                  isActive
-                    ? 'bg-emerald-50 text-emerald-950 border-emerald-300 font-semibold'
-                    : 'bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50'
-                }`}
-                aria-current={isActive ? 'page' : undefined}
-              >
-                <div class={`w-6 h-6 rounded flex items-center justify-center shrink-0 border mt-0.5 ${item.iconColor}`}>
-                  {item.type === 'gravel' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <circle cx="7" cy="8" r="3" stroke-width="2"/>
-                      <circle cx="16" cy="7" r="2.5" stroke-width="2"/>
-                      <circle cx="12" cy="15" r="4" stroke-width="2"/>
-                    </svg>
-                  )}
-                  {item.type === 'dirt' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10l-2 1m0 0l-2-1m2 1v2.5M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
-                    </svg>
-                  )}
-                  {item.type === 'topsoil' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 2v8m0 0c-3 0-6 2-6 5a6 6 0 0012 0c0-3-3-5-6-5zm-5 7h10"/>
-                    </svg>
-                  )}
-                  {item.type === 'concrete' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
-                    </svg>
-                  )}
-                  {item.type === 'slab' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <rect x="3" y="5" width="18" height="14" rx="2" stroke-width="2"/>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M12 5v14"/>
-                    </svg>
-                  )}
-                  {item.type === 'driveway' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 19H5l3-14h8l3 14zM12 5v14"/>
-                    </svg>
-                  )}
-                  {item.type === 'block' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/>
-                      <line x1="3" y1="12" x2="21" y2="12" stroke-width="2"/>
-                      <line x1="12" y1="4" x2="12" y2="12" stroke-width="2"/>
-                      <line x1="8" y1="12" x2="8" y2="20" stroke-width="2"/>
-                      <line x1="16" y1="12" x2="16" y2="20" stroke-width="2"/>
-                    </svg>
-                  )}
-                  {item.type === 'brick' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <rect x="3" y="6" width="18" height="12" rx="1" stroke-width="2"/>
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12h18M9 6v6M15 12v6"/>
-                    </svg>
-                  )}
-                  {item.type === 'sand' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 4h14M5 20h14M7 4c0 4 5 7 5 7s5-3 5-7M7 20c0-4 5-7 5-7s5 3 5 7"/>
-                    </svg>
-                  )}
-                  {item.type === 'asphalt' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19L8 5m8 14l4-14M12 5v3m0 6v3"/>
-                    </svg>
-                  )}
-                  {item.type === 'paver' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <rect x="3" y="3" width="8" height="11" rx="1" stroke-width="2"/>
-                      <rect x="13" y="3" width="8" height="7" rx="1" stroke-width="2"/>
-                      <rect x="13" y="12" width="8" height="9" rx="1" stroke-width="2"/>
-                      <rect x="3" y="16" width="8" height="5" rx="0.5" stroke-width="2"/>
-                    </svg>
-                  )}
-                  {item.type === 'rebar' && (
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8h16M4 16h16M8 4v16M16 4v16"/>
-                    </svg>
-                  )}
-                </div>
-                <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-900">{item.label}</span>
-                    <span class="text-[11px] text-slate-500 font-medium bg-slate-100 px-1 py-0.2 rounded">
-                      {item.badge}
-                    </span>
-                  </div>
-                  <div class="text-[11px] text-slate-500 truncate mt-0.5">{item.desc}</div>
-                </div>
-              </a>
-            );
-          })}
-        </div>
-      </div>
-
-      <!-- Section 3: Project Planning & Pricing -->
-      <div>
-        <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
-          Project Tools
-        </div>
-        <div class="space-y-1.5">
+        <div>
           <a
-            href="/planner/"
-            class={`flex items-center justify-between p-2.5 rounded-lg border transition-colors ${
-              currentPath === '/planner/'
-                ? 'bg-emerald-50 text-emerald-950 border-emerald-300 font-semibold'
-                : 'bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50'
+            href="/"
+            aria-current={currentPath === "/" ? "page" : undefined}
+            class={`flex items-center justify-between p-3 rounded-xl border transition-colors ${
+              currentPath === "/"
+                ? "bg-emerald-50 text-emerald-950 border-emerald-600/60 font-bold"
+                : "bg-white text-slate-800 border-slate-200 hover:bg-slate-50"
             }`}
-            aria-current={currentPath === '/planner/' ? 'page' : undefined}
           >
-            <div>
-              <div class="text-xs font-bold text-slate-900">Patio Material Planner</div>
-              <div class="text-[11px] text-slate-500">Sub-base stone, bedding sand & edging</div>
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-md bg-emerald-700 text-white flex items-center justify-center text-xs font-bold">
+                yd³
+              </span>
+              <div>
+                <div class="text-xs font-bold text-slate-900">
+                  Cubic Yard Calculator
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  Universal volume &amp; weight hub
+                </div>
+              </div>
             </div>
-            <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
-              Multi-Layer
+            <span class="text-xs text-slate-600" aria-hidden="true">
+              →
             </span>
           </a>
-
-          <a
-            href="/quote-comparison/"
-            class={`flex items-center justify-between p-2.5 rounded-lg border transition-colors ${
-              currentPath === '/quote-comparison/'
-                ? 'bg-emerald-50 text-emerald-950 border-emerald-300 font-semibold'
-                : 'bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50'
-            }`}
-            aria-current={currentPath === '/quote-comparison/' ? 'page' : undefined}
-          >
-            <div>
-              <div class="text-xs font-bold text-slate-900">Supplier Quote Comparison</div>
-              <div class="text-[11px] text-slate-500">Normalize bulk yards, tons & bags</div>
-            </div>
-            <span class="text-xs text-slate-600">→</span>
-          </a>
         </div>
-      </div>
 
-    </div>
+        {calculatorCategories.map((category) => (
+          <div>
+            <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+              <span
+                class={`w-2 h-2 rounded-full ${category.accentDot}`}
+                aria-hidden="true"
+              ></span>
+              <span>{category.title}</span>
+            </div>
+            <ul class="grid grid-cols-1 gap-1.5">
+              {category.items.map((item) => {
+                const isActive = currentPath === item.href;
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      class={`flex items-center gap-2.5 p-2 rounded-lg border transition-colors ${
+                        isActive
+                          ? "bg-emerald-50 text-emerald-950 border-emerald-600/60 font-semibold"
+                          : "bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50"
+                      }`}
+                    >
+                      <span
+                        class={`w-6 h-6 rounded flex items-center justify-center shrink-0 border ${item.iconColor}`}
+                      >
+                        <svg
+                          class="w-3.5 h-3.5"
+                          fill="none"
+                          viewBox="0 0 24 24"
+                          stroke="currentColor"
+                          aria-hidden="true"
+                          set:html={item.svgPath}
+                        />
+                      </span>
+                      <span class="min-w-0 flex-1">
+                        <span class="text-xs font-bold text-slate-900 block leading-tight">
+                          {item.label}
+                        </span>
+                        <span class="text-[11px] text-slate-600 block truncate">
+                          {item.shortDesc}
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
 
-    <!-- Drawer Footer -->
-    <div class="p-4 border-t border-slate-200 bg-slate-50 space-y-2">
-      <a
-        href="/planner/"
-        class="flex items-center justify-center gap-2 w-full py-2.5 px-4 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs transition-colors shadow-xs"
-      >
-        <span>Start New Patio Plan</span>
-        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-        </svg>
-      </a>
-      <div class="text-center text-[11px] text-slate-600">
-        ASTM, ACI & NCMA Industry Standards
-      </div>
+        <div>
+          <div class="text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-2">
+            Project Planning
+          </div>
+          <div class="space-y-1.5">
+            <a
+              href="/planner/"
+              aria-current={currentPath === "/planner/" ? "page" : undefined}
+              class={`flex items-center justify-between p-2.5 rounded-lg border transition-colors ${
+                currentPath === "/planner/"
+                  ? "bg-emerald-50 text-emerald-950 border-emerald-600/60 font-semibold"
+                  : "bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50"
+              }`}
+            >
+              <div>
+                <div class="text-xs font-bold text-slate-900">
+                  Patio Material Planner
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  Sub-base, bedding sand &amp; BOM
+                </div>
+              </div>
+              <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">
+                BOM
+              </span>
+            </a>
+
+            <a
+              href="/quote-comparison/"
+              aria-current={
+                currentPath === "/quote-comparison/" ? "page" : undefined
+              }
+              class={`flex items-center justify-between p-2.5 rounded-lg border transition-colors ${
+                currentPath === "/quote-comparison/"
+                  ? "bg-emerald-50 text-emerald-950 border-emerald-600/60 font-semibold"
+                  : "bg-white text-slate-800 border-slate-200/80 hover:bg-slate-50"
+              }`}
+            >
+              <div>
+                <div class="text-xs font-bold text-slate-900">
+                  Supplier Quote Comparison
+                </div>
+                <div class="text-[11px] text-slate-600">
+                  Normalize yards, tons &amp; bags
+                </div>
+              </div>
+              <span class="text-xs text-slate-600" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </div>
+        </div>
+      </nav>
     </div>
-  </aside>
+  </dialog>
 </header>
 
-<script>
-  function setupMobileNav() {
-    const toggleBtn = document.getElementById('mobile-nav-toggle');
-    const closeBtn = document.getElementById('mobile-nav-close');
-    const backdrop = document.getElementById('mobile-nav-backdrop');
-    const drawer = document.getElementById('mobile-nav-drawer');
-
-    if (!toggleBtn || !drawer || !backdrop) return;
-
-    function openMenu() {
-      toggleBtn?.setAttribute('aria-expanded', 'true');
-      backdrop?.classList.remove('hidden');
-      requestAnimationFrame(() => {
-        backdrop?.classList.add('opacity-100');
-        backdrop?.classList.remove('opacity-0');
-        drawer?.classList.remove('translate-x-full');
-      });
-      document.body.classList.add('overflow-hidden');
-    }
-
-    function closeMenu() {
-      toggleBtn?.setAttribute('aria-expanded', 'false');
-      drawer?.classList.add('translate-x-full');
-      backdrop?.classList.add('opacity-0');
-      backdrop?.classList.remove('opacity-100');
-      setTimeout(() => {
-        backdrop?.classList.add('hidden');
-        document.body.classList.remove('overflow-hidden');
-      }, 300);
-    }
-
-    toggleBtn.addEventListener('click', openMenu);
-    closeBtn?.addEventListener('click', closeMenu);
-    backdrop.addEventListener('click', closeMenu);
-
-    // Escape key listener
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && !drawer.classList.contains('translate-x-full')) {
-        closeMenu();
-      }
-    });
-
-    // Close on any link clicked in drawer
-    drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', closeMenu);
-    });
+<style>
+  /* Desktop 3-column Mega-Menu Popover */
+  .calc-mega-menu {
+    inline-size: min(94vw, 720px);
+    overflow: visible;
   }
 
-  // Initialize on load and on Astro page transitions
-  setupMobileNav();
-  document.addEventListener('astro:page-load', setupMobileNav);
+  /* Prevent flash of unstyled open popover on older browsers without :popover-open */
+  @supports not selector(:popover-open) {
+    .calc-mega-menu:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .calc-mega-menu:not(:is(:popover-open, .\:popover-open)) {
+    display: none;
+  }
+
+  .calc-mega-menu:is(:popover-open, .\:popover-open) {
+    display: block;
+    overflow: visible;
+  }
+
+  /* Invisible hover bridge between trigger button and panel so moving pointer down stays smooth */
+  .calc-mega-menu::before {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    block-size: 0.65rem;
+  }
+
+  /* Anchor-based positioning where supported, else JS computes viewport-safe fixed top/left */
+  @supports (top: anchor(bottom)) {
+    #desktop-calc-trigger {
+      anchor-name: --calc-trigger;
+    }
+
+    .calc-mega-menu {
+      position: fixed;
+      position-anchor: --calc-trigger;
+      inset: auto 1rem;
+      top: calc(anchor(bottom) + 0.5rem);
+      justify-self: anchor-center;
+      margin: 0;
+      height: auto;
+    }
+  }
+
+  @supports not (top: anchor(bottom)) {
+    .calc-mega-menu {
+      position: fixed;
+      margin: 0;
+      height: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (@starting-style) {
+      .calc-mega-menu:is(:popover-open, .\:popover-open) {
+        opacity: 1;
+        translate: 0 0;
+        transition:
+          opacity 150ms ease,
+          translate 150ms ease,
+          display 150ms ease,
+          overlay 150ms ease;
+        transition-behavior: allow-discrete;
+
+        @starting-style {
+          opacity: 0;
+          translate: 0 -4px;
+        }
+      }
+    }
+  }
+
+  /* Modal Mobile Dialog Drawer */
+  .mobile-nav-dialog {
+    inset: 0;
+    margin: 0 0 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    width: min(86vw, 24rem);
+    max-width: 24rem;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .mobile-nav-dialog::backdrop {
+    background: rgb(15 23 42 / 0.55);
+    backdrop-filter: blur(2px);
+  }
+</style>
+
+<script>
+  function setupHeaderNav() {
+    // 1. Mobile Native <dialog> Drawer
+    const toggleBtn = document.getElementById(
+      "mobile-nav-toggle",
+    ) as HTMLButtonElement | null;
+    const closeBtn = document.getElementById(
+      "mobile-nav-close",
+    ) as HTMLButtonElement | null;
+    const drawer = document.getElementById(
+      "mobile-nav-drawer",
+    ) as HTMLDialogElement | null;
+
+    if (toggleBtn && drawer && !drawer.dataset.bound) {
+      drawer.dataset.bound = "true";
+
+      const syncDrawerState = () => {
+        toggleBtn.setAttribute("aria-expanded", String(drawer.open));
+      };
+
+      toggleBtn.addEventListener("click", () => {
+        if (!drawer.open) {
+          drawer.showModal();
+          syncDrawerState();
+        }
+      });
+
+      closeBtn?.addEventListener("click", () => {
+        drawer.close();
+        syncDrawerState();
+      });
+
+      drawer.addEventListener("close", syncDrawerState);
+
+      // Dismiss when clicking backdrop (outside the white sheet)
+      drawer.addEventListener("click", (e) => {
+        if (e.target === drawer) {
+          drawer.close();
+        }
+      });
+
+      drawer.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => drawer.close());
+      });
+    }
+
+    // 2. Desktop Mega-Menu (Popover + Hover Preview + Anchor Fallback)
+    const wrapper = document.getElementById("desktop-calc-wrapper");
+    const calcTrigger = document.getElementById(
+      "desktop-calc-trigger",
+    ) as HTMLButtonElement | null;
+    const calcMenu = document.getElementById(
+      "desktop-calc-menu",
+    ) as HTMLElement | null;
+    const calcChevron = document.getElementById("desktop-calc-chevron");
+
+    if (wrapper && calcTrigger && calcMenu && !wrapper.dataset.bound) {
+      wrapper.dataset.bound = "true";
+      const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+      let isHoverPreview = false;
+
+      const positionFallback = () => {
+        if (CSS.supports("top", "anchor(bottom)")) return;
+        const trigRect = calcTrigger.getBoundingClientRect();
+        const menuRect = calcMenu.getBoundingClientRect();
+        const pad = 16;
+        let top = trigRect.bottom + 8;
+        if (
+          top + menuRect.height > window.innerHeight - pad &&
+          trigRect.top > menuRect.height + pad
+        ) {
+          top = trigRect.top - menuRect.height - 8;
+        }
+        const idealCenterLeft =
+          trigRect.left + trigRect.width / 2 - menuRect.width / 2;
+        const left = Math.max(
+          pad,
+          Math.min(idealCenterLeft, window.innerWidth - menuRect.width - pad),
+        );
+        calcMenu.style.top = `${Math.round(top)}px`;
+        calcMenu.style.left = `${Math.round(left)}px`;
+      };
+
+      const setOpenUI = (isOpen: boolean) => {
+        calcTrigger.setAttribute("aria-expanded", String(isOpen));
+        calcChevron?.classList.toggle("rotate-180", isOpen);
+      };
+
+      if (supportsPopover) {
+        calcMenu.addEventListener("toggle", (e) => {
+          const open = (e as ToggleEvent).newState === "open";
+          setOpenUI(open);
+          if (open) {
+            positionFallback();
+          } else {
+            isHoverPreview = false;
+          }
+        });
+
+        // Subtle pointer hover preview when device has true hover cursor
+        wrapper.addEventListener("pointerenter", (e) => {
+          if (
+            e.pointerType !== "touch" &&
+            window.matchMedia("(hover: hover)").matches &&
+            !calcMenu.matches(":popover-open")
+          ) {
+            isHoverPreview = true;
+            try {
+              (calcMenu as any).showPopover({ source: calcTrigger });
+            } catch {
+              calcMenu.showPopover();
+            }
+          }
+        });
+
+        wrapper.addEventListener("pointerleave", () => {
+          if (isHoverPreview && calcMenu.matches(":popover-open")) {
+            isHoverPreview = false;
+            calcMenu.hidePopover();
+          }
+        });
+
+        // Clicking trigger pins menu open rather than immediately closing hover preview
+        calcTrigger.addEventListener("click", (e) => {
+          if (isHoverPreview) {
+            e.preventDefault();
+            isHoverPreview = false;
+          }
+        });
+
+        // Close on Tab navigation leaving the trigger/menu region
+        wrapper.addEventListener("focusout", (e) => {
+          const next = e.relatedTarget as Node | null;
+          if (
+            next &&
+            !wrapper.contains(next) &&
+            calcMenu.matches(":popover-open")
+          ) {
+            isHoverPreview = false;
+            calcMenu.hidePopover();
+          }
+        });
+      } else {
+        // Basic class fallback if browser lacks Popover API
+        const toggleManual = (open: boolean) => {
+          calcMenu.classList.toggle(":popover-open", open);
+          setOpenUI(open);
+          if (open) positionFallback();
+        };
+        calcTrigger.addEventListener("click", () => {
+          toggleManual(!calcMenu.classList.contains(":popover-open"));
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") toggleManual(false);
+        });
+        document.addEventListener("click", (e) => {
+          if (!wrapper.contains(e.target as Node)) toggleManual(false);
+        });
+      }
+
+      window.addEventListener("resize", () => {
+        if (
+          (supportsPopover && calcMenu.matches(":popover-open")) ||
+          calcMenu.classList.contains(":popover-open")
+        ) {
+          positionFallback();
+        }
+      });
+    }
+  }
+
+  setupHeaderNav();
+  document.addEventListener("astro:page-load", setupHeaderNav);
 </script>

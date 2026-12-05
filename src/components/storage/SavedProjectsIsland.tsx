@@ -56,7 +56,7 @@ export default function SavedProjectsIsland() {
                 Browser LocalStorage
               </Badge>
             </div>
-            <DialogDescription className="text-xs text-slate-600">
+            <DialogDescription className="text-xs text-slate-300">
               Your estimates and bills of materials stored locally for fast recall
             </DialogDescription>
           </DialogHeader>

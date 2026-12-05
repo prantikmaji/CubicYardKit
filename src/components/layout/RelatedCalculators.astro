@@ -73,6 +73,12 @@ const ALL_TOOLS: Record<string, ToolItem> = {
     badge: 'New & Replacement',
     desc: 'Estimate complete driveway cost: volume, demolition, base, rebar, delivery, and finishing.',
   },
+  concretePatioCost: {
+    href: '/concrete-patio-cost-calculator/',
+    title: 'Concrete Patio Cost',
+    badge: 'Finish & Budget',
+    desc: 'Estimate broom, stamped, and resurfaced patio concrete volume, sub-base, and contractor bids.',
+  },
   brick: {
     href: '/brick-calculator/',
     title: 'Brick & Mortar',
@@ -117,8 +123,9 @@ const RELATED_MAP: Record<string, string[]> = {
   '/asphalt-calculator/': ['concreteDriveway', 'gravel', 'quoteComparison'],
   '/paver-calculator/': ['sand', 'gravel', 'planner'],
   '/rebar-calculator/': ['concrete', 'concreteSlabCost', 'concreteBlock'],
-  '/concrete-slab-cost-calculator/': ['rebar', 'concreteDriveway', 'concrete'],
+  '/concrete-slab-cost-calculator/': ['concretePatioCost', 'rebar', 'concrete'],
   '/concrete-driveway-cost-calculator/': ['rebar', 'asphalt', 'concreteSlabCost'],
+  '/concrete-patio-cost-calculator/': ['concreteSlabCost', 'rebar', 'paver'],
   '/planner/': ['paver', 'gravel', 'sand'],
   '/quote-comparison/': ['planner', 'gravel', 'concrete'],
 };

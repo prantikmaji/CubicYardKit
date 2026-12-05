@@ -235,6 +235,30 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     launchPriority: 10,
     status: 'active' as const,
   },
+  concretePatioCost: {
+    path: '/concrete-patio-cost-calculator/',
+    canonicalUrl: `${SITE_ORIGIN}/concrete-patio-cost-calculator/`,
+    title: 'Concrete Patio Cost Calculator | Finish, Volume & Installed Budget | CubicYardKit',
+    metaDescription:
+      'Calculate concrete patio cubic yards, ready-mix order, bags, finish costs, and replacement or resurfacing budgets across broom and stamped patios.',
+    h1: 'Concrete Patio Cost Calculator',
+    primaryKeyword: {
+      keyword: 'concrete patio cost calculator',
+      volume: 2400,
+      kd: 14,
+      cpc: 3.25,
+    },
+    secondaryKeywords: [
+      { keyword: 'cost of concrete patio', volume: 1600, kd: 6, cpc: 3.24 },
+      { keyword: 'stamped concrete patio cost', volume: 1600, kd: 28, cpc: 2.99 },
+      { keyword: 'cost to install concrete patio', volume: 1000, kd: 31, cpc: 3.03 },
+      { keyword: 'concrete patio', volume: 590, kd: 21, cpc: 3.03 },
+    ],
+    searchIntent:
+      'Patio-specific concrete yardage, supplier order rounding, finish scope costing, replacement demolition, resurfacing overlay, and contractor bid normalization.',
+    launchPriority: 16,
+    status: 'active' as const,
+  },
   brick: {
     path: '/brick-calculator/',
     canonicalUrl: `${SITE_ORIGIN}/brick-calculator/`,

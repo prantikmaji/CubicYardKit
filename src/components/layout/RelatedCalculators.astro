@@ -79,6 +79,12 @@ const ALL_TOOLS: Record<string, ToolItem> = {
     badge: 'Finish & Budget',
     desc: 'Estimate broom, stamped, and resurfaced patio concrete volume, sub-base, and contractor bids.',
   },
+  concretePad: {
+    href: '/concrete-pad-calculator/',
+    title: 'Concrete Pad Calculator',
+    badge: 'Equipment & Utility',
+    desc: 'Estimate AC, generator, shed, hot tub, and circular pad yards, bags, and landed cost.',
+  },
   brick: {
     href: '/brick-calculator/',
     title: 'Brick & Mortar',
@@ -126,6 +132,7 @@ const RELATED_MAP: Record<string, string[]> = {
   '/concrete-slab-cost-calculator/': ['concretePatioCost', 'rebar', 'concrete'],
   '/concrete-driveway-cost-calculator/': ['rebar', 'asphalt', 'concreteSlabCost'],
   '/concrete-patio-cost-calculator/': ['concreteSlabCost', 'rebar', 'paver'],
+  '/concrete-pad-calculator/': ['concrete', 'concreteSlabCost', 'gravel'],
   '/planner/': ['paver', 'gravel', 'sand'],
   '/quote-comparison/': ['planner', 'gravel', 'concrete'],
 };

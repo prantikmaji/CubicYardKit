@@ -390,6 +390,32 @@ export const KEYWORD_MAP: Record<string, PageSEOConfig> = {
     launchPriority: 15,
     status: 'active' as const,
   },
+  concretePad: {
+    path: '/concrete-pad-calculator/',
+    canonicalUrl: `${SITE_ORIGIN}/concrete-pad-calculator/`,
+    title: 'Concrete Pad Calculator | Yards, Bags & Cost | CubicYardKit',
+    metaDescription:
+      'Calculate concrete pad cubic yards, bag counts, thickness, and optional cost for AC units, generators, sheds, hot tubs, and round utility pads.',
+    h1: 'Concrete Pad Calculator',
+    primaryKeyword: {
+      keyword: 'concrete pad calculator',
+      volume: 5400,
+      kd: 34,
+      cpc: 0,
+    },
+    secondaryKeywords: [
+      { keyword: 'concrete pad cost calculator', volume: 2400, kd: 24, cpc: 2.36 },
+      { keyword: 'concrete pad thickness calculator', volume: 480, kd: 22, cpc: 2.26 },
+      { keyword: 'concrete pad installation cost calculator', volume: 50, kd: 15, cpc: 0 },
+      { keyword: 'concrete calculator for circle pad', volume: 20, kd: 0, cpc: 0 },
+      { keyword: 'concrete pad calculator in yards', volume: 20, kd: 0, cpc: 0 },
+      { keyword: 'concrete pad estimate calculator', volume: 20, kd: 0, cpc: 2.62 },
+    ],
+    searchIntent:
+      'Non-engineered equipment, shed, hot tub, and utility pad take-offs: rectangular and circular volume, waste, supplier minimums, product-specific bag counts, and optional bagged vs ready-mix costs.',
+    launchPriority: 16,
+    status: 'active' as const,
+  },
   quoteComparison: {
     path: '/quote-comparison/',
     canonicalUrl: `${SITE_ORIGIN}/quote-comparison/`,

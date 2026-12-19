@@ -1,0 +1,249 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ConcretePadCalculator from '../components/calc/ConcretePadCalculator';
+import Breadcrumbs from '../components/seo/Breadcrumbs.astro';
+import RelatedCalculators from '../components/layout/RelatedCalculators.astro';
+
+const seo = {
+  title: 'Concrete Pad Calculator | Yards, Bags & Cost | CubicYardKit',
+  description:
+    'Calculate concrete pad cubic yards, bag counts, thickness, and optional cost for AC units, generators, sheds, hot tubs, and round utility pads.',
+  canonicalUrl: 'https://cubicyardkit.com/concrete-pad-calculator/',
+};
+
+const faqs = [
+  {
+    question: 'How do I calculate cubic yards for a concrete pad?',
+    answer:
+      'For a rectangular pad, multiply length (ft) × width (ft) × thickness (in) and divide by 324 to get net cubic yards, or calculate cubic feet first (L × W × thickness/12) and divide by 27. For a circular pad, use π × (diameter ÷ 2)² × (thickness ÷ 12) ÷ 27. Always apply waste allowance and supplier billing increments separately after computing net volume.',
+  },
+  {
+    question: 'How many bags of concrete do I need for an AC or generator pad?',
+    answer:
+      'Divide your waste-adjusted volume in cubic feet by the printed yield of the exact bag product you are buying (typically ~0.60 ft³ per 80-lb bag, ~0.45 ft³ per 60-lb bag, ~0.375 ft³ per 50-lb bag, or ~0.30 ft³ per 40-lb bag), then round up to a whole bag count. For an illustrative 3×3 ft pad at 4 in thick with 10% waste (3.30 ft³), you need 6 eighty-pound bags or 8 sixty-pound bags.',
+  },
+  {
+    question: 'How thick should a concrete equipment or shed pad be?',
+    answer:
+      'There is no single universal pad thickness. Light residential AC condensers, standby generators, small sheds, and filled hot tubs have very different point loads, frost considerations, and manufacturer requirements. Enter the thickness specified in your equipment manual, shed plan, or local building code. This calculator computes volume from your input and does not prescribe structural thickness.',
+  },
+  {
+    question: 'Can I calculate a circular concrete pad?',
+    answer:
+      'Yes. Switch any pad shape to Circle, enter the pad diameter in feet, inches, yards, meters, or centimeters, and enter thickness in inches or centimeters. The calculator uses π × r² for area, calculates circumference for perimeter formwork, and supports optional non-overlapping annular thickened edges.',
+  },
+  {
+    question: 'Is bagged concrete cheaper than ready-mix for a small pad?',
+    answer:
+      'Bagged concrete often avoids ready-mix minimum-order and short-load delivery charges for small pads under roughly 0.5 to 1.0 cubic yards, though it requires mixing labor and equipment. Enter your supplier ready-mix rate, delivery fee, short-load fee, and local bag price in the calculator to compare exact landed material totals side by side.',
+  },
+  {
+    question: 'What is the difference between a concrete pad and a structural pad footing?',
+    answer:
+      'A utility or equipment pad supports light non-structural items such as condensers, generators, sheds, or tanks at grade. A structural isolated pad footing transfers column or foundation loads into the soil and requires engineering checks for bearing pressure, punching shear, reinforcement, frost depth, and anchorage. Do not use this quantity estimator for structural footing design.',
+  },
+  {
+    question: 'Does this calculator avoid double-counting thickened edges?',
+    answer:
+      'Yes. Optional thickened edges are modeled strictly below the bottom plane of the uniform slab rather than from top of pad to bottom of edge. Full-perimeter rectangular and circular edges use exact annular area math so corner regions are never counted twice.',
+  },
+  {
+    question: 'Why are prices blank by default in the concrete pad cost calculator?',
+    answer:
+      'Ready-mix pricing, short-load fees, delivery zones, bag yields, and contractor installation labor vary sharply by US zip code and supplier. Leaving pricing blank prevents fabricated local estimates and ensures the calculator shows verified quantities first, letting you add your own quotes cleanly.',
+  },
+];
+
+const illustrativeExamples = [
+  { label: 'AC / Heat Pump (Illustrative)', dims: '3 × 3 ft × 4 in', area: '9.0 sq ft', net: '3.00 ft³ (0.11 yd³)', waste10: '3.30 ft³ (0.12 yd³)', bags80: '6 bags', bags60: '8 bags' },
+  { label: 'Standby Generator (Illustrative)', dims: '6 × 3 ft × 4 in', area: '18.0 sq ft', net: '6.00 ft³ (0.22 yd³)', waste10: '6.60 ft³ (0.24 yd³)', bags80: '11 bags', bags60: '15 bags' },
+  { label: 'Circular Pedestal / Tank (Illustrative)', dims: '4 ft dia × 4 in', area: '12.6 sq ft', net: '4.19 ft³ (0.16 yd³)', waste10: '4.61 ft³ (0.17 yd³)', bags80: '8 bags', bags60: '11 bags' },
+  { label: 'Small Shed Pad (Illustrative)', dims: '10 × 8 ft × 4 in', area: '80.0 sq ft', net: '26.67 ft³ (0.99 yd³)', waste10: '29.33 ft³ (1.09 yd³)', bags80: '49 bags', bags60: '66 bags' },
+  { label: 'Hot Tub Pad (Illustrative)', dims: '9 × 9 ft × 5 in', area: '81.0 sq ft', net: '33.75 ft³ (1.25 yd³)', waste10: '37.13 ft³ (1.38 yd³)', bags80: '62 bags', bags60: '83 bags' },
+];
+---
+
+<BaseLayout
+  title={seo.title}
+  description={seo.description}
+  canonicalUrl={seo.canonicalUrl}
+  faqs={faqs}
+  breadcrumbs={[{ name: 'Concrete Pad Calculator', item: seo.canonicalUrl }]}
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 sm:pt-7 pb-14 sm:pb-20">
+    <Breadcrumbs items={[{ name: 'Concrete Pad Calculator' }]} />
+
+    <!-- Hero Banner -->
+    <div class="rounded-2xl sm:rounded-3xl bg-slate-900 border border-slate-800 px-6 sm:px-8 lg:px-10 py-7 sm:py-9 mb-8 sm:mb-10 text-white shadow-md">
+      <div class="flex flex-wrap items-end justify-between gap-6 lg:gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 bg-emerald-950/80 border border-emerald-500/40 rounded-full px-3.5 py-1 text-xs font-semibold text-emerald-300 mb-3.5 sm:mb-4">
+            AC Units · Generators · Sheds · Hot Tubs · Utility Pads
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.08] mb-2.5 sm:mb-3">
+            Concrete Pad Calculator
+          </h1>
+          <p class="text-sm sm:text-base text-slate-200 max-w-xl leading-relaxed">
+            Estimate concrete pad volume in cubic yards, whole bag counts, optional site prep, and landed bagged vs. ready-mix costs for rectangular or circular pads.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 sm:gap-3 shrink-0 w-full sm:w-auto">
+          {[
+            { val: 'Rect / ○', unit: 'shapes', label: 'Multi-Pad Projects' },
+            { val: '40–80 lb', unit: 'bag yields', label: 'Custom Override' },
+            { val: 'US / SI', unit: 'units', label: 'ft, in, yd, m, cm' },
+          ].map((stat) => (
+            <div class="flex-1 sm:flex-initial bg-slate-800/90 border border-slate-700/80 rounded-xl px-3.5 sm:px-4 py-2.5 sm:py-3 text-center min-w-[85px] shadow-xs">
+              <div class="text-base sm:text-lg font-black text-white font-mono-numbers">{stat.val}</div>
+              <div class="text-[11px] text-emerald-400 font-bold uppercase tracking-wider">{stat.unit}</div>
+              <div class="text-[11px] text-slate-300 font-medium mt-0.5">{stat.label}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Calculator Island -->
+    <div class="mb-12 sm:mb-16">
+      <ConcretePadCalculator client:load />
+    </div>
+
+    <!-- Educational & Reference Sections -->
+    <div class="space-y-10 mb-14">
+      <!-- Illustrative Examples Table -->
+      <section id="examples" class="scroll-mt-20 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Illustrative Sizing Examples
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            Example Concrete Pad Quantities (10% Waste Allowance)
+          </h2>
+          <p class="text-sm text-slate-600 mt-1">
+            These dimensions are illustrative math examples only — never universal design recommendations. Always verify required pad dimensions, thickness, and clearance against your equipment manual and local code.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <caption class="sr-only">Illustrative concrete pad volume and bag count examples assuming 10 percent waste</caption>
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-700 bg-slate-50">
+                <th scope="col" class="py-2.5 px-3 font-bold">Example Pad</th>
+                <th scope="col" class="py-2.5 px-3 font-bold">Dimensions</th>
+                <th scope="col" class="py-2.5 px-3 font-bold text-right">Area</th>
+                <th scope="col" class="py-2.5 px-3 font-bold text-right">Net Volume</th>
+                <th scope="col" class="py-2.5 px-3 font-bold text-right">Order (+10%)</th>
+                <th scope="col" class="py-2.5 px-3 font-bold text-right">80-lb Bags</th>
+                <th scope="col" class="py-2.5 px-3 font-bold text-right">60-lb Bags</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 font-mono-numbers">
+              {illustrativeExamples.map((ex) => (
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 font-sans font-semibold text-slate-900">{ex.label}</td>
+                  <td class="py-2.5 px-3 text-slate-700 whitespace-nowrap">{ex.dims}</td>
+                  <td class="py-2.5 px-3 text-right text-slate-700 whitespace-nowrap">{ex.area}</td>
+                  <td class="py-2.5 px-3 text-right text-slate-700 whitespace-nowrap">{ex.net}</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-emerald-800 whitespace-nowrap">{ex.waste10}</td>
+                  <td class="py-2.5 px-3 text-right text-slate-900 whitespace-nowrap">{ex.bags80}</td>
+                  <td class="py-2.5 px-3 text-right text-slate-900 whitespace-nowrap">{ex.bags60}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="text-xs text-slate-600">
+          Bag counts use typical US pre-mixed concrete yields (0.60 ft³ per 80-lb bag; 0.45 ft³ per 60-lb bag). Always check the printed yield on your specific bag product label. Ready-mix orders may be subject to supplier minimums (often 1–3 yd³), quarter-yard billing increments, and short-load fees.
+        </p>
+      </section>
+
+      <!-- Formulas & Separation of Quantities -->
+      <section id="formula" class="scroll-mt-20 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Calculation Method
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            How Concrete Pad Estimates Work
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">1. Rectangular &amp; Circular Volume</h3>
+            <p class="text-xs leading-relaxed">
+              Rectangle: <code class="font-mono text-emerald-900">Area = L × W</code>. Circle: <code class="font-mono text-emerald-900">Area = π × (D ÷ 2)²</code>. Net concrete volume equals plan area multiplied by pad thickness in feet (<code class="font-mono text-emerald-900">thickness ÷ 12</code>), then divided by <code class="font-mono text-emerald-900">27</code> for cubic yards.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">2. Waste vs. Supplier Billing</h3>
+            <p class="text-xs leading-relaxed">
+              Waste allowance is applied to net volume first (<code class="font-mono text-emerald-900">net × (1 + waste%)</code>). Ready-mix supplier minimums, billing increments, and short-load thresholds are tracked separately so rounding padding is never hidden inside waste.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">3. Bagged Yield &amp; Weight</h3>
+            <p class="text-xs leading-relaxed">
+              Whole bag count equals <code class="font-mono text-emerald-900">ceiling(order cu ft ÷ yield per bag)</code>. Dry bag mass (lb or kg) is kept separate from wet poured concrete weight (<code class="font-mono text-emerald-900">volume × editable density</code>, default 150 lb/ft³ reference).
+            </p>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <h3 class="font-bold text-slate-900">4. Base, Excavation &amp; Formwork</h3>
+            <p class="text-xs leading-relaxed">
+              Sub-base depth and compaction/loose order percentage, excavation dig depth, spoil swell, and exposed formwork perimeter are calculated independently so the same adjustment factor is never applied twice.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Utility Pad vs Structural Footing Boundary -->
+      <section class="bg-amber-50 border border-amber-200 p-6 rounded-2xl space-y-3">
+        <h2 class="text-lg font-black text-amber-950">
+          Equipment &amp; Utility Pads vs. Structural Isolated Pad Footings
+        </h2>
+        <p class="text-sm text-amber-950/90 leading-relaxed">
+          This tool is built specifically for <strong>non-engineered utility and equipment pads</strong> (such as residential condensers, generators, small sheds, and utility bases). If your project involves a structural column, load-bearing pier, retaining wall, or engineered isolated pad footing, material volume alone does not confirm safety. Please consult approved project drawings and a qualified structural or geotechnical engineer for soil bearing pressure, punching shear, reinforcement sizing, frost depth, and anchor embedment.
+        </p>
+        <p class="text-xs text-amber-900">
+          Need a larger flatwork budget? See our{' '}
+          <a href="/concrete-slab-cost-calculator/" class="font-bold underline hover:text-amber-950">Concrete Slab Cost Calculator</a>,{' '}
+          <a href="/concrete-patio-cost-calculator/" class="font-bold underline hover:text-amber-950">Concrete Patio Cost Calculator</a>, or{' '}
+          <a href="/concrete-calculator/" class="font-bold underline hover:text-amber-950">Concrete Calculator (Slabs &amp; Footings)</a>.
+        </p>
+      </section>
+
+      <!-- Visible FAQ Section -->
+      <section class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-2xs space-y-5">
+        <div class="border-b border-slate-100 pb-4">
+          <span class="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md uppercase tracking-wider">
+            Frequently Asked Questions
+          </span>
+          <h2 class="text-2xl font-black text-slate-900 mt-2">
+            Concrete Pad Estimating FAQs
+          </h2>
+        </div>
+
+        <div class="divide-y divide-slate-100">
+          {faqs.map((faq) => (
+            <details class="group py-4">
+              <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm text-slate-900 hover:text-emerald-800 focus-visible:outline-2 focus-visible:outline-emerald-700 focus-visible:outline-offset-2 rounded">
+                <span>{faq.question}</span>
+                <span class="text-slate-400 group-open:rotate-180 transition-transform shrink-0" aria-hidden="true">
+                  ▼
+                </span>
+              </summary>
+              <p class="text-sm text-slate-600 leading-relaxed mt-2.5 pr-6">
+                {faq.answer}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <RelatedCalculators currentPath="/concrete-pad-calculator/" />
+  </div>
+</BaseLayout>

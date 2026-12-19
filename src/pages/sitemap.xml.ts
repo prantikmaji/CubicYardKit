@@ -15,6 +15,7 @@ export const GET: APIRoute = async () => {
     '/concrete-slab-cost-calculator/': '2026-11-05',
     '/concrete-driveway-cost-calculator/': '2026-11-05',
     '/concrete-patio-cost-calculator/': '2026-12-05',
+    '/concrete-pad-calculator/':      '2026-12-19',
     '/brick-calculator/':             '2026-11-07',
     '/sand-calculator/':              '2026-11-07',
     '/asphalt-calculator/':           '2026-11-16',

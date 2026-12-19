@@ -11,6 +11,11 @@ import {
   calculateConcretePatio,
   evaluatePatioContractorQuotes,
 } from '../../src/lib/calc/concrete-patio-cost';
+import {
+  calculateConcretePads,
+  createDefaultConcretePadInput,
+  createDefaultPadEntry,
+} from '../../src/lib/calc/concrete-pad';
 import { evaluateSupplierQuotes } from '../../src/lib/calc/quotes';
 import type { SupplierQuote } from '../../src/lib/calc/quotes';
 
@@ -2097,6 +2102,293 @@ describe('Concrete Patio Cost Calculator', () => {
     expect(ext.baseEstimatedTons).toBeCloseTo(1.6, 4);
     expect(ext.baseAndReinforcementSubtotal).toBeCloseTo(80, 2);
     expect(ext.grandTotal).toBeCloseTo(200, 2);
+  });
+});
+
+describe('Concrete Pad Calculator (TEA-288)', () => {
+  it('1. Calculates rectangular AC pad net, waste, billed volume, and 80-lb bags without fabricated prices', () => {
+    const input = createDefaultConcretePadInput();
+    // Default: 3x3 ft x 4 in, 10% waste, 80-lb @ 0.60 ft³, 0.25 yd³ increment
+    const res = calculateConcretePads(input);
+    expect(res.valid).toBe(true);
+    expect(res.totalAreaSqFt).toBeCloseTo(9, 5);
+    expect(res.netCuFt).toBeCloseTo(3, 5);
+    expect(res.netCuYd).toBeCloseTo(3 / 27, 5);
+    expect(res.wasteCuFt).toBeCloseTo(0.3, 5);
+    expect(res.orderTargetCuFt).toBeCloseTo(3.3, 5);
+    expect(res.orderTargetCuYd).toBeCloseTo(3.3 / 27, 5);
+    expect(res.billedCuYd).toBeCloseTo(0.25, 5);
+    expect(res.supplierRoundingApplied).toBe(true);
+    expect(res.bags.available).toBe(true);
+    expect(res.bags.exactBags).toBeCloseTo(5.5, 5);
+    expect(res.bags.bagCount).toBe(6);
+    expect(res.bags.leftoverCuFt).toBeCloseTo(0.3, 5);
+    // Dry bag mass (6 * 80 = 480 lb) is distinct from wet poured weight (3.3 * 150 = 495 lb)
+    expect(res.bags.dryBagWeightLbs).toBeCloseTo(480, 4);
+    expect(res.wetOrderWeightLbs).toBeCloseTo(495, 4);
+    // Quantity-only mode by default (no fabricated prices)
+    expect(res.costs.hasAnyPrice).toBe(false);
+    expect(res.costs.installedTotal).toBeNull();
+  });
+
+  it('2. Calculates circular pad accurately and matches imperial/metric parity', () => {
+    const imperial = createDefaultConcretePadInput();
+    imperial.wastePercent = 0;
+    imperial.supplier.orderIncrementYards = null;
+    imperial.pads = [
+      {
+        ...createDefaultPadEntry('c1', 'circle', 'Round Pad'),
+        shape: 'circle',
+        unit: 'feet',
+        diameter: 4,
+        thicknessUnit: 'inches',
+        thickness: 4,
+        equipmentEnabled: false,
+      },
+    ];
+    const metric = createDefaultConcretePadInput();
+    metric.wastePercent = 0;
+    metric.supplier.orderIncrementYards = null;
+    metric.pads = [
+      {
+        ...createDefaultPadEntry('c2', 'circle', 'Round Pad Metric'),
+        shape: 'circle',
+        unit: 'meters',
+        diameter: 4 / 3.280839895,
+        thicknessUnit: 'centimeters',
+        thickness: 4 * 2.54,
+        equipmentEnabled: false,
+      },
+    ];
+    const ri = calculateConcretePads(imperial);
+    const rm = calculateConcretePads(metric);
+    expect(ri.totalAreaSqFt).toBeCloseTo(Math.PI * 4, 4);
+    expect(ri.totalGrossPerimeterFt).toBeCloseTo(Math.PI * 4, 4);
+    expect(ri.netCuFt).toBeCloseTo((Math.PI * 4) / 3, 4);
+    expect(rm.netCuFt).toBeCloseTo(ri.netCuFt, 3);
+    expect(rm.totalAreaSqFt).toBeCloseTo(ri.totalAreaSqFt, 3);
+  });
+
+  it('3. Aggregates multiple identical pads and distinct mixed pads accurately', () => {
+    const input = createDefaultConcretePadInput();
+    input.wastePercent = 10;
+    input.pads = [
+      {
+        ...createDefaultPadEntry('p1', 'ac_heat_pump', 'AC Pads'),
+        length: 3,
+        width: 3,
+        thickness: 4,
+        quantity: 2,
+      },
+      {
+        ...createDefaultPadEntry('p2', 'shed', 'Shed Pad'),
+        length: 10,
+        width: 8,
+        thickness: 4,
+        quantity: 1,
+      },
+    ];
+    const res = calculateConcretePads(input);
+    // 2 * 9 + 80 = 98 sq ft; net = (2*3) + (80/3) = 32.6667 ft³
+    expect(res.totalPadCount).toBe(3);
+    expect(res.totalAreaSqFt).toBeCloseTo(98, 4);
+    expect(res.netCuFt).toBeCloseTo(6 + 80 / 3, 4);
+    expect(res.orderTargetCuFt).toBeCloseTo((6 + 80 / 3) * 1.1, 4);
+    expect(res.padResults).toHaveLength(2);
+  });
+
+  it('4. Models thickened edge strictly below slab soffit with exact annular (no corner double-count) math', () => {
+    const input = createDefaultConcretePadInput();
+    input.wastePercent = 0;
+    input.pads = [
+      {
+        ...createDefaultPadEntry('te1', 'shed', 'Thickened Shed Pad'),
+        length: 10,
+        width: 10,
+        thickness: 4,
+        thicknessUnit: 'inches',
+        thickenedEdgeEnabled: true,
+        thickenedEdgeDepthBelowSlab: 6, // 0.5 ft below slab bottom
+        thickenedEdgeWidth: 12, // 1 ft inward
+        thickenedEdgePerimeterMode: 'full',
+      },
+    ];
+    const res = calculateConcretePads(input);
+    // Slab = 100 * (4/12) = 33.3333 ft³
+    // Annular edge area = 10*10 - 8*8 = 36 sq ft (NOT 4*10*1 = 40!)
+    // Edge volume = 36 * 0.5 = 18 ft³
+    expect(res.totalSlabNetCuFt).toBeCloseTo(100 / 3, 4);
+    expect(res.totalThickenedEdgeCuFt).toBeCloseTo(18, 4);
+    expect(res.netCuFt).toBeCloseTo(100 / 3 + 18, 4);
+  });
+
+  it('5. Computes equipment clearance border readout and warns without auto-sizing pad', () => {
+    const input = createDefaultConcretePadInput();
+    input.pads[0].length = 3;
+    input.pads[0].width = 3;
+    input.pads[0].equipmentEnabled = true;
+    input.pads[0].equipmentLength = 3.5; // bigger than pad!
+    input.pads[0].equipmentWidth = 2.5;
+    const res = calculateConcretePads(input);
+    // Pad remains 3x3 (never auto-resized)
+    expect(res.totalAreaSqFt).toBeCloseTo(9, 4);
+    expect(res.padResults[0].clearance?.exceedsPad).toBe(true);
+    expect(res.padResults[0].clearance?.lengthSideInches).toBeCloseTo(-3, 4);
+    expect(res.validationWarnings.some((w) => w.includes('exceeds pad'))).toBe(true);
+  });
+
+  it('6. Applies supplier minimum order, increment, and short-load threshold separately from waste', () => {
+    const input = createDefaultConcretePadInput();
+    input.wastePercent = 10;
+    input.pads = [
+      {
+        ...createDefaultPadEntry('g1', 'hot_tub', 'Hot Tub'),
+        length: 9,
+        width: 9,
+        thickness: 5,
+        equipmentEnabled: false,
+      },
+    ];
+    input.supplier = {
+      minOrderYards: 2,
+      orderIncrementYards: 0.5,
+      shortLoadThresholdYards: 3,
+      truckCapacityYards: 10,
+    };
+    const res = calculateConcretePads(input);
+    // Net = 81 * 5 / 12 = 33.75 ft³ = 1.25 yd³; +10% = 1.375 yd³; min = 2.0 yd³; short load (<3)
+    expect(res.netCuYd).toBeCloseTo(1.25, 4);
+    expect(res.orderTargetCuYd).toBeCloseTo(1.375, 4);
+    expect(res.minimumOrderApplied).toBe(true);
+    expect(res.billedCuYd).toBeCloseTo(2.0, 4);
+    expect(res.shortLoadApplied).toBe(true);
+    expect(res.truckloadsNeeded).toBe(1);
+  });
+
+  it('7. Handles custom bag yields and reports unavailable state when yield is unknown', () => {
+    const missing = createDefaultConcretePadInput();
+    missing.bagSize = 'custom';
+    missing.bagYieldOverrideCuFt = null;
+    const rMissing = calculateConcretePads(missing);
+    expect(rMissing.bags.available).toBe(false);
+    expect(rMissing.bags.bagCount).toBeNull();
+    expect(rMissing.bags.unavailableReason).toContain('yield');
+
+    const custom = createDefaultConcretePadInput();
+    custom.bagSize = 'custom';
+    custom.bagYieldOverrideCuFt = 0.5;
+    custom.customBagWeightLbs = 70;
+    const rCustom = calculateConcretePads(custom);
+    // 3.3 ft³ / 0.5 = 6.6 -> 7 bags * 70 lb = 490 lb dry
+    expect(rCustom.bags.available).toBe(true);
+    expect(rCustom.bags.bagCount).toBe(7);
+    expect(rCustom.bags.dryBagWeightLbs).toBeCloseTo(490, 4);
+  });
+
+  it('8. Computes independent sub-base, excavation, swell, formwork deduction, and anchor bolts', () => {
+    const input = createDefaultConcretePadInput();
+    input.pads = [
+      {
+        ...createDefaultPadEntry('s1', 'shed', 'Shed'),
+        length: 10,
+        width: 8,
+        thickness: 4,
+        unformedEdgeLength: 10, // 10 ft side against wall -> 36 - 10 = 26 lin ft exposed
+      },
+    ];
+    input.sitePrep = {
+      ...input.sitePrep,
+      baseEnabled: true,
+      baseDepth: 6,
+      baseOverhangPerSide: 0,
+      baseCompactionPercent: 20,
+      baseDensityLbsPerCuYd: 2700,
+      excavationEnabled: true,
+      excavationDepth: 9,
+      soilSwellPercent: 10,
+      anchorBoltsEnabled: true,
+      anchorBoltCount: 8,
+    };
+    const res = calculateConcretePads(input);
+    // Base: 80 * 0.5 = 40 ft³ = 1.4815 yd³ compacted; * 1.2 = 1.7778 yd³ loose; * 2700/2000 = 2.4 tons
+    expect(res.sitePrep.baseCompactedCuYd).toBeCloseTo(40 / 27, 4);
+    expect(res.sitePrep.baseLooseOrderCuYd).toBeCloseTo((40 / 27) * 1.2, 4);
+    expect(res.sitePrep.baseEstimatedTons).toBeCloseTo(2.4, 4);
+    // Excavation: 80 * 0.75 = 60 ft³ = 2.2222 bank yd³; * 1.1 = 2.4444 loose yd³
+    expect(res.sitePrep.excavationBankCuYd).toBeCloseTo(60 / 27, 4);
+    expect(res.sitePrep.disposalLooseCuYd).toBeCloseTo((60 / 27) * 1.1, 4);
+    expect(res.sitePrep.formworkLinFt).toBeCloseTo(26, 4);
+    expect(res.sitePrep.anchorBoltCount).toBe(8);
+  });
+
+  it('9. Compares bagged vs ready-mix landed totals including delivery and short-load fees', () => {
+    const input = createDefaultConcretePadInput();
+    // 3x3x4" + 10% -> 6 bags (80lb), billed 0.25 yd³
+    input.supplier.shortLoadThresholdYards = 3;
+    input.costs.bagPricePerBag = 7; // 6 * 7 = $42
+    input.costs.readyMixRate = 180; // 0.25 * 180 = $45
+    input.costs.deliveryFee = 75;
+    input.costs.shortLoadFee = 50; // Total RM = 45 + 75 + 50 = $170
+    const res = calculateConcretePads(input);
+    expect(res.procurement.comparable).toBe(true);
+    expect(res.procurement.baggedTotalCost).toBeCloseTo(42, 2);
+    expect(res.procurement.readyMixTotalCost).toBeCloseTo(170, 2);
+    expect(res.procurement.lowerOption).toBe('bagged');
+    expect(res.procurement.savingsAmount).toBeCloseTo(128, 2);
+  });
+
+  it('10. Prevents double counting in turnkey mode and rejects invalid non-positive dimensions', () => {
+    const turnkey = createDefaultConcretePadInput();
+    turnkey.pads = [{ ...createDefaultPadEntry('t1', 'shed', 'Shed'), length: 10, width: 10, thickness: 4 }];
+    turnkey.costs.pricingMode = 'turnkey';
+    turnkey.costs.turnkeyQuoteType = 'per_sq_ft';
+    turnkey.costs.turnkeyRatePerSqFt = 12; // $1,200
+    // Stale itemized rates must NOT be added on top of turnkey quote
+    turnkey.costs.readyMixRate = 180;
+    turnkey.costs.deliveryFee = 100;
+    turnkey.costs.placementAndFinishLaborPerSqFt = 5;
+    const rt = calculateConcretePads(turnkey);
+    expect(rt.costs.installedTotal).toBeCloseTo(1200, 2);
+    expect(rt.costs.installedCostPerSqFt).toBeCloseTo(12, 2);
+    expect(rt.costs.lineItems).toHaveLength(1);
+
+    const invalid = createDefaultConcretePadInput();
+    invalid.pads[0].length = 0;
+    invalid.pads[0].thickness = -4;
+    const ri = calculateConcretePads(invalid);
+    expect(ri.valid).toBe(false);
+    expect(ri.validationErrors.length).toBeGreaterThanOrEqual(2);
+    expect(Number.isNaN(ri.netCuYd)).toBe(false);
+  });
+
+  it('11. Surfaces warnings for custom thickened edge overflow, high waste, blank prep depths, and combined min+increment billing', () => {
+    const input = createDefaultConcretePadInput();
+    input.wastePercent = 40;
+    input.pads[0].length = 3;
+    input.pads[0].width = 3;
+    input.pads[0].thickenedEdgeEnabled = true;
+    input.pads[0].thickenedEdgePerimeterMode = 'custom';
+    input.pads[0].thickenedEdgeCustomLength = 10;
+    input.pads[0].thickenedEdgeWidth = 24; // 2 ft wide * 10 ft = 20 sq ft > 9 sq ft pad
+    input.pads[0].thickenedEdgeDepthBelowSlab = 4;
+    input.sitePrep.baseEnabled = true;
+    input.sitePrep.baseDepth = null;
+    input.sitePrep.excavationEnabled = true;
+    input.sitePrep.excavationDepth = 0;
+    input.supplier.minOrderYards = 1.1;
+    input.supplier.orderIncrementYards = 0.25;
+    input.costs.readyMixRate = 0;
+    input.costs.deliveryFee = 0;
+    const res = calculateConcretePads(input);
+    expect(res.validationWarnings.some((w) => w.includes('unusually high'))).toBe(true);
+    expect(res.validationWarnings.some((w) => w.includes('exceeds total pad area'))).toBe(true);
+    expect(res.validationWarnings.some((w) => w.includes('base depth is blank'))).toBe(true);
+    expect(res.validationWarnings.some((w) => w.includes('dig depth is blank'))).toBe(true);
+    expect(res.minimumOrderApplied).toBe(true);
+    expect(res.supplierRoundingApplied).toBe(true);
+    expect(res.billedCuYd).toBeCloseTo(1.25, 4);
+    expect(res.costs.materialOnlyTotal).toBe(0);
+    expect(res.costs.deliveredMaterialTotal).toBe(0);
   });
 });
 
